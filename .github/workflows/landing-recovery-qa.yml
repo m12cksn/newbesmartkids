@@ -1,0 +1,39 @@
+name: Landing Recovery QA
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - "public/landing/**"
+      - "scripts/landing/**"
+      - "scripts/build-landing-recovery.mjs"
+      - "scripts/smoke-landing-recovery.mjs"
+      - ".github/workflows/landing-recovery-qa.yml"
+  push:
+    branches: [master]
+    paths:
+      - "public/landing/**"
+      - "scripts/landing/**"
+      - "scripts/build-landing-recovery.mjs"
+      - "scripts/smoke-landing-recovery.mjs"
+  workflow_dispatch:
+jobs:
+  landing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npm install --no-save playwright
+      - run: npx playwright install chromium
+      - name: Browser QA (aset recovery sinkron dengan reguler, hero dan harga recovery, form, promo berakhir)
+        run: node scripts/smoke-landing-recovery.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: landing-recovery-screenshots
+          path: /tmp/landing-recovery-screenshots
+          if-no-files-found: ignore
