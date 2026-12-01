@@ -19,12 +19,13 @@ export function SiteHeader() {
             <li><Link href="/#kelas">Kelas</Link></li>
             <li><Link href="/#materi-terbaru">Materi terbaru</Link></li>
             <li><Link href="/#latihan-harian">Latihan harian</Link></li>
+            <li><Link href="/simulasi-tka">Simulasi TKA</Link></li>
             <li><Link href="/#cara-belajar">Cara belajar</Link></li>
             <li><Link href="/panduan">Panduan</Link></li>
           </ul>
           <div className="flex items-center gap-1">
             <AccountLink />
-            <Link href="/#kelas" className="btn btn-success btn-sm sm:btn-md" aria-label="Mulai belajar"><span className="max-[379px]:hidden">Mulai belajar</span><span className="min-[380px]:hidden">Mulai</span></Link>
+            <Link href="/simulasi-tka" className="btn btn-success btn-sm sm:btn-md" aria-label="Mulai Simulasi TKA"><span className="max-[379px]:hidden">Simulasi TKA</span><span className="min-[380px]:hidden">TKA</span></Link>
           </div>
         </nav>
       </header>
