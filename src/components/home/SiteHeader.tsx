@@ -25,7 +25,7 @@ export function SiteHeader() {
           </ul>
           <div className="flex items-center gap-1">
             <AccountLink />
-            <Link href="/simulasi-tka" className="btn btn-success btn-sm sm:btn-md" aria-label="Mulai Simulasi TKA"><span className="max-[379px]:hidden">Simulasi TKA</span><span className="min-[380px]:hidden">TKA</span></Link>
+            <Link href="/#kelas" className="btn btn-success btn-sm sm:btn-md" aria-label="Mulai belajar"><span className="max-[379px]:hidden">Mulai belajar</span><span className="min-[380px]:hidden">Mulai</span></Link>
           </div>
         </nav>
       </header>
