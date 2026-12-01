@@ -6,6 +6,7 @@ import { HowItWorks } from "@/components/home/HowItWorks";
 import { LatestMaterials } from "@/components/home/LatestMaterials";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { SiteHeader } from "@/components/home/SiteHeader";
+import { TkaSimulationCard } from "@/components/home/TkaSimulationCard";
 import { materials } from "@/data/materials";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
       <HeroSection />
       <HowItWorks />
       <LatestMaterials />
+      <TkaSimulationCard />
       <ClassExplorer counts={counts} />
       <DailyPracticeCard />
       <CallToAction />

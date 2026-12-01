@@ -19,6 +19,7 @@ export function SiteHeader() {
             <li><Link href="/#kelas">Kelas</Link></li>
             <li><Link href="/#materi-terbaru">Materi terbaru</Link></li>
             <li><Link href="/#latihan-harian">Latihan harian</Link></li>
+            <li><Link href="/simulasi-tka">Simulasi TKA</Link></li>
             <li><Link href="/#cara-belajar">Cara belajar</Link></li>
             <li><Link href="/panduan">Panduan</Link></li>
           </ul>
