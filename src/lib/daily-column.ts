@@ -4,7 +4,8 @@
  */
 export type ColOp = "tambah" | "kurang" | "kali" | "bagi" | "cerita";
 export type Calc = "tambah" | "kurang" | "kali" | "bagi";
-export type ColLevel = 1 | 2 | 3;
+/** 0 = Dasar (Kelas 1): hanya tambah dan kurang, tanpa simpanan dan pinjaman. */
+export type ColLevel = 0 | 1 | 2 | 3;
 /** Pembagian: answer = hasil bagi, rem = sisa, withRem = kotak sisa ditampilkan, long = porogapit (bersusun panjang). */
 export type ColQuestion = { calc: Calc; a: number; b: number; answer: number; rem?: number; withRem?: boolean; long?: boolean; story?: string; storyUnit?: string };
 
@@ -13,8 +14,10 @@ export const COL_OPS: { id: ColOp; name: string; sign: string }[] = [
   { id: "bagi", name: "Bagi", sign: ":" }, { id: "cerita", name: "Soal cerita", sign: "?" },
 ];
 export const COL_LEVELS: { id: ColLevel; name: string; grade: string }[] = [
-  { id: 1, name: "Mudah", grade: "Kelas 2–3" }, { id: 2, name: "Sedang", grade: "Kelas 3–4" }, { id: 3, name: "Sulit", grade: "Kelas 4–6" },
+  { id: 0, name: "Dasar", grade: "Kelas 1" }, { id: 1, name: "Mudah", grade: "Kelas 2–3" }, { id: 2, name: "Sedang", grade: "Kelas 3–4" }, { id: 3, name: "Sulit", grade: "Kelas 4–6" },
 ];
+/** Tingkat Dasar hanya tersedia untuk tambah dan kurang. */
+export const levelsFor = (op: ColOp) => COL_LEVELS.filter(l => l.id > 0 || op === "tambah" || op === "kurang");
 export const SIGN: Record<Calc, string> = { tambah: "+", kurang: "−", kali: "×", bagi: ":" };
 export const COUNT = 7;
 
@@ -28,19 +31,20 @@ const digits = (n: number) => String(n).split("").map(Number);
 export const carries = (a: number, b: number) => { let c = 0, n = 0; const x = digits(a).reverse(), y = digits(b).reverse(); for (let i = 0; i < Math.max(x.length, y.length); i++) { const s = (x[i] ?? 0) + (y[i] ?? 0) + c; c = s >= 10 ? 1 : 0; n += c; } return n; };
 export const borrows = (a: number, b: number) => { let br = 0, n = 0; const x = digits(a).reverse(), y = digits(b).reverse(); for (let i = 0; i < x.length; i++) { const d = x[i] - (y[i] ?? 0) - br; br = d < 0 ? 1 : 0; n += br; } return n; };
 
-const RANGE: Record<Calc, Record<ColLevel, () => [number, number, number, number]>> = {
-  tambah: { 1: () => [10, 89, 10, 89], 2: () => [100, 899, 100, 899], 3: () => [1000, 8999, 1000, 8999] },
-  kurang: { 1: () => [30, 99, 10, 89], 2: () => [300, 999, 100, 899], 3: () => [3000, 9999, 1000, 8999] },
+const RANGE: Record<Calc, Partial<Record<ColLevel, () => [number, number, number, number]>>> = {
+  tambah: { 0: () => [11, 88, 1, 88], 1: () => [10, 89, 10, 89], 2: () => [100, 899, 100, 899], 3: () => [1000, 8999, 1000, 8999] },
+  kurang: { 0: () => [12, 99, 1, 88], 1: () => [30, 99, 10, 89], 2: () => [300, 999, 100, 899], 3: () => [3000, 9999, 1000, 8999] },
   kali: { 1: () => [12, 49, 2, 5], 2: () => [102, 499, 3, 9], 3: () => [12, 99, 12, 49] },
   bagi: { 1: () => [11, 40, 2, 5], 2: () => [21, 199, 3, 9], 3: () => [12, 399, 4, 25] },
 };
 /** Satu soal hitung: penjumlahan dan pengurangan selalu memuat simpanan atau pinjaman agar kotak simpanan terpakai. */
 function makeCalc(calc: Calc, level: ColLevel, r: () => number): ColQuestion {
-  const [a0, a1, b0, b1] = RANGE[calc][level]();
+  const range = RANGE[calc][level]; if (!range) throw new Error("Tingkat tidak tersedia untuk operasi ini");
+  const [a0, a1, b0, b1] = range();
   for (let k = 0; k < 400; k++) {
     let a = int(r, a0, a1), b = int(r, b0, b1);
-    if (calc === "tambah") { if (carries(a, b) >= (level === 1 ? 1 : 2)) return { calc, a, b, answer: a + b }; continue; }
-    if (calc === "kurang") { if (b > a) [a, b] = [b, a]; if (a - b >= 10 && borrows(a, b) >= (level === 1 ? 1 : 2)) return { calc, a, b, answer: a - b }; continue; }
+    if (calc === "tambah") { if (level === 0) { if (carries(a, b) === 0 && a + b <= 99 && (a > 9 || b > 9)) return { calc, a, b, answer: a + b }; continue; } if (carries(a, b) >= (level === 1 ? 1 : 2)) return { calc, a, b, answer: a + b }; continue; }
+    if (calc === "kurang") { if (level === 0) { if (b < a && borrows(a, b) === 0 && a > 9) return { calc, a, b, answer: a - b }; continue; } if (b > a) [a, b] = [b, a]; if (a - b >= 10 && borrows(a, b) >= (level === 1 ? 1 : 2)) return { calc, a, b, answer: a - b }; continue; }
     if (calc === "kali") { if (a % 10 !== 0 && b % 10 !== 0) return { calc, a, b, answer: a * b }; continue; }
     // Bagi: a adalah hasil bagi. Tingkat Mudah selalu habis dibagi; Sedang dan Sulit kadang bersisa.
     // Sulit memakai porogapit dengan pembagi satu angka atau dua angka (11 sampai 25).
@@ -76,6 +80,7 @@ const REM_STORIES: Story[] = [
 
 export function dailyColumn(date: string, op: ColOp, level: ColLevel): ColQuestion[] {
   if (!validDate(date)) throw new Error("Tanggal tidak valid");
+  if (level === 0 && op !== "tambah" && op !== "kurang") throw new Error("Tingkat Dasar hanya untuk tambah dan kurang");
   const day = Math.floor(Date.parse(date) / 86400000), opIndex = COL_OPS.findIndex(o => o.id === op);
   const r = rng(day * 7919 + opIndex * 104729 + level * 1301);
   const out: ColQuestion[] = [], seen = new Set<string>();

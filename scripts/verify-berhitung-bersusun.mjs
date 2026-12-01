@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
-import { dailyColumn, COL_OPS, COL_LEVELS, carries, borrows, steps, partials, answerWidth, isCorrect, readColumn, emptyColumn, COUNT, longDivision, borrowTops, longLayout } from "../src/lib/daily-column.ts";
+import { dailyColumn, COL_OPS, levelsFor, carries, borrows, steps, partials, answerWidth, isCorrect, readColumn, emptyColumn, COUNT, longDivision, borrowTops, longLayout } from "../src/lib/daily-column.ts";
 
 // Soal berhitung bersusun: 7 soal per jenis dan level, ditentukan tanggal (WIB), kunci benar, dan berganti setiap hari.
 const days = Array.from({ length: 60 }, (_, i) => new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10));
 let n = 0;
-for (const op of COL_OPS.map(o => o.id)) for (const level of COL_LEVELS.map(l => l.id)) {
+for (const op of COL_OPS.map(o => o.id)) for (const level of levelsFor(op).map(l => l.id)) {
   let prev = null;
   for (const d of days) {
     const qs = dailyColumn(d, op, level);
@@ -28,8 +28,8 @@ for (const op of COL_OPS.map(o => o.id)) for (const level of COL_LEVELS.map(l =>
       if (q.calc === "kurang") { const t = borrowTops(q.a, q.b), top = String(q.a).split("").map((d, i) => t[i] ?? Number(d)), bot = String(q.b).padStart(String(q.a).length, "0").split("").map(Number);
         assert.ok(top.every((v, i) => v >= bot[i] && v <= 19), `pinjaman ${q.a}-${q.b}`); assert.equal(Number(top.map((v, i) => v - bot[i]).reduce((s, d) => s * 10 + d, 0)), q.answer, "pinjaman menghasilkan jawaban"); }
       assert.equal(q.answer, exp, JSON.stringify(q)); assert.ok(Number.isInteger(q.answer) && q.answer > 0);
-      if (q.calc === "tambah") assert.ok(carries(q.a, q.b) >= 1, "ada simpanan");
-      if (q.calc === "kurang") assert.ok(borrows(q.a, q.b) >= 1, "ada pinjaman");
+      if (q.calc === "tambah") { if (level === 0) { assert.equal(carries(q.a, q.b), 0, "Dasar: tanpa simpanan"); assert.ok(q.a + q.b <= 99 && q.a <= 99 && q.b <= 99, "Dasar: sampai 99"); } else assert.ok(carries(q.a, q.b) >= 1, "ada simpanan"); }
+      if (q.calc === "kurang") { if (level === 0) { assert.equal(borrows(q.a, q.b), 0, "Dasar: tanpa pinjaman"); assert.ok(q.a <= 99 && q.a > q.b, "Dasar: sampai 99"); } else assert.ok(borrows(q.a, q.b) >= 1, "ada pinjaman"); }
       if (q.calc === "kali" && q.b >= 10) assert.equal(partials(q).reduce((s, x) => s + x, 0), q.answer);
       assert.ok(steps(q).length >= 1);
       const remOk = String(q.rem ?? 0);
@@ -46,6 +46,8 @@ for (const op of COL_OPS.map(o => o.id)) for (const level of COL_LEVELS.map(l =>
 // Tingkat: bilangan makin besar.
 const avg = (op, l) => dailyColumn("2026-11-16", op, l).reduce((s, q) => s + q.a, 0);
 for (const op of ["tambah", "kurang", "bagi"]) assert.ok(avg(op, 1) < avg(op, 2) && avg(op, 2) < avg(op, 3), `tingkat ${op}`);
+for (const op of ["tambah", "kurang"]) { assert.ok(avg(op, 0) < avg(op, 1), `Dasar lebih mudah dari Mudah: ${op}`); assert.ok(levelsFor(op).some(l => l.id === 0)); }
+for (const op of ["kali", "bagi", "cerita"]) { assert.ok(!levelsFor(op).some(l => l.id === 0), `${op}: tanpa Dasar`); assert.throws(() => dailyColumn("2026-11-16", op, 0)); }
 assert.ok(dailyColumn("2026-11-16", "kali", 3).every(q => q.b >= 10), "Sulit: pengali dua angka");
 // Contoh dari pengguna dan pinjam berantai.
 assert.deepEqual(borrowTops(71, 46), [6, 11]);
@@ -63,4 +65,4 @@ assert.ok(days.flatMap(d => dailyColumn(d, "cerita", 2)).some(q => q.rem && /ter
 // Penyimpanan.
 assert.deepEqual(readColumn(JSON.stringify(emptyColumn("2026-11-16"))), emptyColumn("2026-11-16"));
 assert.equal(readColumn("rusak"), null);
-console.log(`Berhitung bersusun valid: ${n} soal dalam ${days.length} hari, 5 jenis × 3 level.`);
+console.log(`Berhitung bersusun valid: ${n} soal dalam ${days.length} hari, 5 jenis, tambah dan kurang dengan 4 level, lainnya 3 level.`);

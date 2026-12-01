@@ -99,6 +99,21 @@ try {
     assert.equal(await card(0).getByRole("textbox", { name: "Soal 1, sisa pembagian" }).inputValue(), String(qs[0].rem ?? 0), "papan angka mengisi sisa");
     await card(0).getByRole("button", { name: "Periksa" }).click(); await card(0).getByText(/Tepat!/).waitFor();
     await fit("bagi"); if (width === 390 || width === 1280) await page.screenshot({ path: `${folder}/${width}-bagi.png`, fullPage: true });
+    // Dasar (Kelas 1): hanya tambah dan kurang, tanpa kotak simpanan atau pinjaman.
+    for (const [nm, calc] of [["Tambah", "tambah"], ["Kurang", "kurang"]]) {
+      await page.getByRole("radiogroup", { name: "Jenis soal" }).getByRole("radio", { name: nm }).click(); await page.getByRole("radio", { name: /Dasar/ }).click();
+      await page.getByRole("heading", { level: 2, name: `${nm}, Dasar` }).waitFor();
+      assert.equal(await page.getByText(/^Kotak (simpanan|pinjaman)$/).count(), 0, `Dasar ${calc}: tanpa kotak bantu`);
+      assert.equal(await card(0).getByRole("textbox", { name: /kotak (simpanan|pinjaman)/ }).count(), 0, `Dasar ${calc}: tanpa kotak simpanan/pinjaman`);
+      const d = dailyColumn(day, calc, 0); await card(0).getByText(`${d[0].a} ${calc === "tambah" ? "+" : "\u2212"} ${d[0].b}`).waitFor();
+      await typeRtl(0, String(d[0].answer)); await card(0).getByRole("button", { name: "Periksa" }).click(); await card(0).getByText(/Tepat!/).waitFor();
+      await fit(`dasar ${calc}`); if (width === 390) await page.screenshot({ path: `${folder}/${width}-dasar-${calc}.png`, fullPage: true });
+    }
+    await page.getByRole("radiogroup", { name: "Jenis soal" }).getByRole("radio", { name: "Kali" }).click();
+    assert.equal(await page.getByRole("radio", { name: /Dasar/ }).count(), 0, "Kali tanpa tingkat Dasar");
+    await page.getByRole("radiogroup", { name: "Jenis soal" }).getByRole("radio", { name: "Tambah" }).click(); await page.getByRole("radio", { name: /Dasar/ }).click();
+    await page.getByRole("radiogroup", { name: "Jenis soal" }).getByRole("radio", { name: "Bagi" }).click();
+    await page.getByRole("heading", { level: 2, name: "Bagi, Mudah" }).waitFor();
     assert.deepEqual(errors, []); await page.close();
     console.log(`PASS berhitung bersusun ${width}px: tautan beranda, ketik kanan ke kiri, periksa, pembahasan, tersimpan, kotak pinjaman dua angka dan coretan, bantu satu langkah, soal cerita, kali dua angka dengan simpanan per baris, porogapit dengan sisa lewat papan angka`);
   }

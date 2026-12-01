@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, 
 import { SaveResult } from "@/components/auth/SaveResult";
 import { BrandMark } from "@/components/home/BrandMark";
 import {
-  answerWidth, borrowTops, COL_LEVELS, COL_OPS, columnKey, COUNT, dailyColumn, emptyColumn, isCorrect, longLayout, partials, readColumn, SIGN, steps, wibDate,
+  answerWidth, borrowTops, COL_LEVELS, COL_OPS, columnKey, COUNT, dailyColumn, emptyColumn, isCorrect, levelsFor, longLayout, partials, readColumn, SIGN, steps, wibDate,
   type Calc, type LongCell, type ColLevel, type ColOp, type ColQuestion, type SavedColumn,
 } from "@/lib/daily-column";
 
@@ -35,6 +35,12 @@ const GUIDE: Record<ColOp, string[]> = {
   kali: ["Kalikan angka bawah dengan setiap angka atas, mulai dari satuan.", "Jika hasilnya 10 atau lebih, tulis satuannya dan simpan puluhannya di kotak simpanan.", "Tambahkan simpanan setelah mengalikan kolom berikutnya.", "Untuk pengali dua angka: kalikan dengan satuan dulu, lalu dengan puluhan (geser satu kolom, tulis 0 di satuan), lalu jumlahkan."],
   bagi: ["Porogapit dikerjakan langkah demi langkah. Kursor pindah sendiri ke kotak berikutnya, dan petunjuk biru menyebut apa yang harus dihitung.", "Contoh 72 : 4. 7 : 4 = 1, tulis 1 di atas. 1 × 4 = 4, tulis di bawah 7. 7 − 4 = 3. Turunkan 2 sehingga menjadi 32.", "32 : 4 = 8, tulis 8 di atas. 8 × 4 = 32, tulis di bawah. 32 − 32 = 0. Hasilnya 18.", "Angka paling bawah adalah sisa. Jika ada kotak Sisa, tulis angka itu (0 jika habis dibagi). Di tingkat Mudah dan Sedang semua kotak langkah wajib diisi; di tingkat Sulit boleh langsung menulis hasil."],
   cerita: ["Baca soal sampai selesai, lalu cari bilangan-bilangannya.", "Tentukan operasinya: digabung atau ditambah berarti +, sisa atau berkurang berarti −, setiap atau masing-masing berarti × atau :.", "Setelah memilih operasi, kolom hitung bersusun muncul.", "Kerjakan bersusun seperti biasa, lalu periksa apakah jawabannya masuk akal."],
+};
+
+/** Tingkat Dasar (Kelas 1): bilangan sampai 99, tanpa simpanan dan pinjaman. */
+const GUIDE_DASAR: Partial<Record<ColOp, string[]>> = {
+  tambah: ["Tulis kedua bilangan rata kanan: satuan di bawah satuan, puluhan di bawah puluhan.", "Mulai dari kolom paling kanan (satuan): jumlahkan, lalu tulis hasilnya di bawah garis.", "Pindah ke kolom puluhan dan jumlahkan lagi.", "Di tingkat ini hasil tiap kolom tidak pernah lebih dari 9, jadi belum perlu menyimpan."],
+  kurang: ["Tulis bilangan yang lebih besar di atas, rata kanan.", "Mulai dari kolom satuan: kurangkan angka atas dengan angka bawah, tulis hasilnya di bawah garis.", "Pindah ke kolom puluhan dan kurangkan lagi.", "Di tingkat ini angka atas selalu cukup besar, jadi belum perlu meminjam."],
 };
 
 /* ---------- Kotak isian ---------- */
@@ -178,7 +184,8 @@ export default function ColumnPractice() {
   const carry = helpers[op] ?? true, setCarry = (c: boolean) => setHelpers(h => ({ ...h, [op]: c }));
   // Lembar soal baru dibuat setelah halaman berjalan di browser, karena jawaban tersimpan di perangkat.
   const ready = useSyncExternalStore(noop, () => true, () => false);
-  return ready ? <Sheet key={`${op}-${level}`} op={op} level={level} setOp={setOp} setLevel={setLevel} carry={carry} setCarry={setCarry} /> : <Sheet op={op} level={level} setOp={setOp} setLevel={setLevel} carry={carry} setCarry={setCarry} loading />;
+  const changeOp = (o: ColOp) => { setOp(o); if (level === 0 && o !== "tambah" && o !== "kurang") setLevel(1); };
+  return ready ? <Sheet key={`${op}-${level}`} op={op} level={level} setOp={changeOp} setLevel={setLevel} carry={carry} setCarry={setCarry} /> : <Sheet op={op} level={level} setOp={changeOp} setLevel={setLevel} carry={carry} setCarry={setCarry} loading />;
 }
 
 function Sheet({ op, level, setOp, setLevel, carry, setCarry, loading = false }: { op: ColOp; level: ColLevel; setOp: (o: ColOp) => void; setLevel: (l: ColLevel) => void; carry: boolean; setCarry: (c: boolean) => void; loading?: boolean }) {
@@ -204,17 +211,17 @@ function Sheet({ op, level, setOp, setLevel, carry, setCarry, loading = false }:
         style={vars(o.id)} className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold transition-colors lg:rounded-lg lg:py-2 ${o.id === op ? "bg-[var(--c)] text-white" : "bg-[var(--s)] text-[var(--c)] hover:ring-1 hover:ring-[var(--c)]"}`}>
         {OP_ICON[o.id]}<span>{o.name}</span></button>)}
     </div>
-    <div role="radiogroup" aria-label="Tingkat" className="mt-3 grid grid-cols-3 overflow-hidden rounded-lg ring-1 ring-[#dbe7e1]">
-      {COL_LEVELS.map(l => <button key={l.id} type="button" role="radio" aria-checked={l.id === level} onClick={() => setLevel(l.id)}
+    <div role="radiogroup" aria-label="Tingkat" className={`mt-3 grid overflow-hidden rounded-lg ring-1 ring-[#dbe7e1] ${levelsFor(op).length === 4 ? "grid-cols-4" : "grid-cols-3"}`}>
+      {levelsFor(op).map(l => <button key={l.id} type="button" role="radio" aria-checked={l.id === level} onClick={() => setLevel(l.id)}
         className={`border-s border-[#dbe7e1] px-1 py-1.5 text-center first:border-s-0 ${l.id === level ? "bg-[var(--c)] text-white" : "bg-white"}`}><span className="block text-sm font-bold">{l.name}</span><span className={`block text-[11px] ${l.id === level ? "text-white/85" : "text-[#5b6f66]"}`}>{l.grade}</span></button>)}
     </div>
     <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 lg:flex-col">
-      {op !== "bagi" && <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold"><input type="checkbox" className="toggle toggle-sm [--tglbg:white] checked:border-[var(--c)] checked:bg-[var(--c)] checked:text-white" checked={carry} onChange={e => setCarry(e.target.checked)} />{op === "kurang" ? "Kotak pinjaman" : "Kotak simpanan"}</label>}
+      {op !== "bagi" && level > 0 && <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold"><input type="checkbox" className="toggle toggle-sm [--tglbg:white] checked:border-[var(--c)] checked:bg-[var(--c)] checked:text-white" checked={carry} onChange={e => setCarry(e.target.checked)} />{op === "kurang" ? "Kotak pinjaman" : "Kotak simpanan"}</label>}
       <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold"><input type="checkbox" className="toggle toggle-sm [--tglbg:white] checked:border-[var(--c)] checked:bg-[var(--c)] checked:text-white" checked={pad} onChange={e => setPad(e.target.checked)} />Papan angka</label>
     </div>
     <details className="group mt-3 rounded-lg bg-[var(--s)]">
       <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2 text-sm font-bold"><BookOpen className="size-4 text-[var(--c)]" aria-hidden="true" />Cara menghitung {op === "cerita" ? "soal cerita" : opName.toLowerCase()}<ChevronDown className="ms-auto size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" /></summary>
-      <ol className="list-decimal space-y-1 px-3 pb-3 ps-8 text-sm leading-6">{GUIDE[op].map(g => <li key={g}>{g}</li>)}</ol>
+      <ol className="list-decimal space-y-1 px-3 pb-3 ps-8 text-sm leading-6">{(level === 0 ? GUIDE_DASAR[op] ?? GUIDE[op] : GUIDE[op]).map(g => <li key={g}>{g}</li>)}</ol>
     </details>
   </>;
 
@@ -273,7 +280,7 @@ function Sheet({ op, level, setOp, setLevel, carry, setCarry, loading = false }:
             {!chosen && <p className="mt-2 text-sm text-[#4b5f57]">Pilih operasi dulu untuk menampilkan kolom hitung.</p>}</>}
           {chosen && <div className={`mt-3 flex justify-center overflow-x-auto rounded-xl px-2 py-3 ring-1 ring-[var(--g)] ${GRID_PAPER}`}>
             <Column key={chosen} id={String(i + 1)} q={shown} pad={pad} rem={save.rems[i]} setRem={r => upd(i, s => ({ rems: setAt(s.rems, i, r) }))}
-              cells={save.answers[i]} setCells={c => upd(i, s => ({ answers: setAt(s.answers, i, c) }))} checked={checked} carry={carry}
+              cells={save.answers[i]} setCells={c => upd(i, s => ({ answers: setAt(s.answers, i, c) }))} checked={checked} carry={carry && level > 0}
               work={save.work[i]} setWork={w => upd(i, s => ({ work: setAt(s.work, i, w) }))} />
           </div>}
           {chosen && <div className="mt-3 flex flex-wrap items-center gap-2">
