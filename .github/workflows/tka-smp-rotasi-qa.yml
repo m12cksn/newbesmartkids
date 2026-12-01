@@ -1,0 +1,37 @@
+name: Simulasi TKA SMP QA
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+jobs:
+  tka-smp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: node --experimental-strip-types scripts/verify-tka-smp-rotasi.mjs
+      - run: npx eslint src/lib/tka-smp-rotasi.ts src/lib/tka-types.ts src/components/tka src/app/simulasi-tka scripts/smoke-tka-smp-rotasi.mjs
+      - run: npm run build
+      - run: npm install --no-save playwright
+      - run: npx playwright install chromium
+      - name: Browser QA
+        run: |
+          npm run start -- --hostname 127.0.0.1 > /tmp/next-tka.log 2>&1 &
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:3000/ > /dev/null; then break; fi
+            sleep 2
+          done
+          node --experimental-strip-types scripts/smoke-tka-smp-rotasi.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tka-smp-screenshots
+          path: /tmp/tka-smp-screenshots
+          if-no-files-found: ignore
