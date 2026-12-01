@@ -33,6 +33,7 @@ const fps = +opt('fps', 30), W = +opt('w', 1080), H = +opt('h', 1920), musik = o
     const fs = require('fs'); const titik = Array.from({ length: 12 }, (_, i) => +(i * detik / 12 + detik / 24).toFixed(2));
     const dir = out.replace(/\.mp4$/, '') + '-draft'; fs.mkdirSync(dir, { recursive: true });
     for (const t of titik) fs.writeFileSync(`${dir}/t${String(t).padStart(5, '0')}.jpg`, await shot(t));
+    try { require('child_process').spawnSync('python3', [path.join(__dirname, 'lembar.py'), dir], { stdio: 'inherit' }); } catch (e) {}  // lembar kontak: <dir>/lembar.jpg
     console.log('draft', dir, titik.join(', ')); await b.close(); return;
   }
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',

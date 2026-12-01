@@ -79,3 +79,9 @@ body { font-family: Poppins, system-ui, sans-serif; color: var(--tinta); positio
 
 /* Zona aman Reels/TikTok: hindari teks penting di 250 px bawah dan 120 px kanan. */
 .debug-aman::after { content: ""; position: absolute; left: 60px; right: 120px; top: 120px; bottom: 250px; outline: 4px dashed red; pointer-events: none; }
+
+/* Dip antar-adegan: <div class="dip krem" style="--d:3.4"></div> menutup layar sebentar saat ganti adegan.
+   Lapisan penuh layar, memucat ke krem lalu terbuka (0,55 detik), puncak tepat di --d + 0,2. Ikut seek renderer (CSS animation). */
+.dip { position: absolute; inset: 0; z-index: 90; pointer-events: none; opacity: 0; background: #f6efdc; animation: dip .55s ease-in-out both; animation-delay: calc(var(--d, 0) * 1s); }
+.dip.putih { background: #fff; }
+@keyframes dip { 0% { opacity: 0 } 35% { opacity: 1 } 100% { opacity: 0 } }

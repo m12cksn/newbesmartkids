@@ -79,7 +79,13 @@ Perintah (jalankan dari folder skill):
 NODE_PATH=$(npm root -g) node scripts/render.cjs <iklan.html> <keluar.mp4> --draft
 NODE_PATH=$(npm root -g) node scripts/render.cjs <iklan.html> <keluar.mp4>
 ```
-`--draft` membuat 12 frame contoh. Gabungkan jadi lembar kontak (`ffmpeg ... tile=6x2`) dan **lihat** sebelum render penuh. Untuk gambar statis: render HTML 1080×1350 dengan Playwright `page.screenshot`.
+`--draft` membuat 12 frame contoh. Lihat `<keluar>-draft/lembar.jpg` (dibuat otomatis) dan **lihat** sebelum render penuh. Untuk gambar statis: render HTML 1080×1350 dengan Playwright `page.screenshot`.
+
+## Peningkatan alat (dari tinjauan skill pihak lain)
+- **Lembar kontak otomatis:** `--draft` kini juga membuat `<keluar>-draft/lembar.jpg` (berlabel waktu), jadi tidak perlu `ffmpeg tile` manual.
+- **Pemeriksa iklan:** `python3 scripts/periksa_iklan.py <iklan.html>` (peringatan, bukan penghalang): durasi 10 sampai 15 dtk, hook maksimal 7 kata di detik 0, tanpa emoji, tanpa panah teks atau rantai titik tengah, tanpa klaim terlarang (simulasi, terbukti, dijamin, video pembelajaran, dan sejenisnya), tanpa angka pengguna atau rating, harga lama Rp69.000 ditandai, hitungan di layar dicek benar, ada penutup di 2,5 dtk terakhir. Jalankan sebelum render.
+- **Dip antar-adegan (CSS):** tambahkan `<div class="dip krem" style="--d:4.2"></div>` pada detik pergantian adegan; layar memucat ke krem sebentar (0,55 dtk, puncak di `--d` + 0,2). `class="dip putih"` untuk putih.
+- **Kurva waktu mulus untuk JS:** `kit/waktu.js` (`warpU`, `jalur`) untuk gerak yang dihitung di `window.seek(detik)`, mis. `const [z, y] = jalur([[1,0],[1.25,-40]], [0, 4], t);`. Mulus dan diam di awal dan akhir.
 
 ## 5. Periksa sebelum menyerahkan
 
