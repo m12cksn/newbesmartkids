@@ -211,9 +211,9 @@ function Sheet({ op, level, setOp, setLevel, carry, setCarry, loading = false }:
         style={vars(o.id)} className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold transition-colors lg:rounded-lg lg:py-2 ${o.id === op ? "bg-[var(--c)] text-white" : "bg-[var(--s)] text-[var(--c)] hover:ring-1 hover:ring-[var(--c)]"}`}>
         {OP_ICON[o.id]}<span>{o.name}</span></button>)}
     </div>
-    <div role="radiogroup" aria-label="Tingkat" className={`mt-3 grid overflow-hidden rounded-lg ring-1 ring-[#dbe7e1] ${levelsFor(op).length === 4 ? "grid-cols-4" : "grid-cols-3"}`}>
+    <div role="radiogroup" aria-label="Tingkat" className={`mt-3 grid gap-1.5 ${levelsFor(op).length === 4 ? "grid-cols-2 sm:grid-cols-4 lg:grid-cols-2" : "grid-cols-3"}`}>
       {levelsFor(op).map(l => <button key={l.id} type="button" role="radio" aria-checked={l.id === level} onClick={() => setLevel(l.id)}
-        className={`border-s border-[#dbe7e1] px-1 py-1.5 text-center first:border-s-0 ${l.id === level ? "bg-[var(--c)] text-white" : "bg-white"}`}><span className="block text-sm font-bold">{l.name}</span><span className={`block text-[11px] ${l.id === level ? "text-white/85" : "text-[#5b6f66]"}`}>{l.grade}</span></button>)}
+        className={`rounded-lg px-2 py-1.5 text-center ring-1 ${l.id === level ? "bg-[var(--c)] text-white ring-[var(--c)]" : "bg-white ring-[#dbe7e1] hover:ring-[var(--c)]"}`}><span className="block text-sm font-bold leading-5">{l.name}</span><span className={`block whitespace-nowrap text-[11px] leading-4 ${l.id === level ? "text-white/85" : "text-[#5b6f66]"}`}>{l.grade}</span></button>)}
     </div>
     <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 lg:flex-col">
       {op !== "bagi" && level > 0 && <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold"><input type="checkbox" className="toggle toggle-sm [--tglbg:white] checked:border-[var(--c)] checked:bg-[var(--c)] checked:text-white" checked={carry} onChange={e => setCarry(e.target.checked)} />{op === "kurang" ? "Kotak pinjaman" : "Kotak simpanan"}</label>}
