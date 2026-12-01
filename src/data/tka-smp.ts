@@ -2,6 +2,7 @@ export type TkaQuestion = {
   prompt: string;
   options: [string, string, string, string];
   answer: number;
+  answerIndices?: number[];
   explanation: string;
   format?: "single" | "multiple" | "statements";
   visual?: "brick" | "chart" | "geometry" | "grid";
@@ -42,7 +43,7 @@ export const tkaQuestions: TkaQuestion[] = [
   { prompt: "Sebuah jaket seharga Rp150.000 mendapat diskon 20%, lalu harga setelah diskon mendapat potongan tambahan 10%. Harga akhirnya adalah ...", options: ["Rp105.000", "Rp108.000", "Rp112.500", "Rp120.000"], answer: 1, explanation: "Setelah diskon pertama: Rp150.000 × 80% = Rp120.000. Setelah diskon kedua: Rp120.000 × 90% = Rp108.000." },,
 
   {
-    prompt: "Perhatikan susunan batu bata pada gambar. Pola berulang membentuk barisan tingkat 1, 2, 3, dan seterusnya.",
+    prompt: "Perhatikan susunan batu bata pada gambar. Jika pola dilanjutkan hingga tingkat ke-10, berapa jumlah batu bata pada tingkat ke-10?",
     options: ["10 batu bata", "11 batu bata", "20 batu bata", "21 batu bata"],
     answer: 3,
     explanation: "Pada tingkat ke-n, banyak batu bata adalah 2n + 1. Tingkat ke-10 memuat 2(10) + 1 = 21 batu bata.",
@@ -53,6 +54,7 @@ export const tkaQuestions: TkaQuestion[] = [
     prompt: "Data pengunjung perpustakaan selama empat hari ditampilkan pada diagram. Pilih semua pernyataan yang benar.",
     options: ["Selasa memiliki pengunjung terbanyak.", "Jumlah pengunjung Senin dan Rabu adalah 43 orang.", "Selisih pengunjung Kamis dan Selasa adalah 5 orang.", "Jumlah seluruh pengunjung adalah 110 orang."],
     answer: 0,
+    answerIndices: [0, 2],
     format: "multiple",
     visual: "chart",
     explanation: "Dari diagram: Senin 24, Selasa 31, Rabu 19, Kamis 36. Pernyataan benar adalah Selasa terbanyak dan selisih Kamis-Selasa 5 orang. Pilih A dan C.",
@@ -75,6 +77,7 @@ export const tkaQuestions: TkaQuestion[] = [
     prompt: "Pada gambar koordinat, titik P berada di (2, 3). Titik tersebut dicerminkan terhadap sumbu X, lalu ditranslasikan 3 satuan ke kanan. Tentukan semua pernyataan yang benar.",
     options: ["Bayangan setelah pencerminan adalah (2, −3).", "Koordinat akhir adalah (5, −3).", "Jarak titik akhir dari sumbu X adalah 5 satuan.", "Koordinat akhir berada di kuadran IV."],
     answer: 0,
+    answerIndices: [0, 1, 3],
     format: "multiple",
     visual: "grid",
     explanation: "Pencerminan sumbu X mengubah (2,3) menjadi (2,−3). Translasi 3 ke kanan menghasilkan (5,−3). Jarak ke sumbu X adalah 3 dan titik berada di kuadran IV. Jadi pernyataan benar A, B, dan D.",
@@ -84,6 +87,7 @@ export const tkaQuestions: TkaQuestion[] = [
     prompt: "Sebuah taman berbentuk persegi panjang berukuran 12 m × 8 m. Di salah satu sisi bagian dalam dibuat jalan selebar 1 m seperti pada gambar. Pilih semua pernyataan yang benar.",
     options: ["Luas taman sebelum dibuat jalan adalah 96 m².", "Luas jalan adalah 12 m².", "Luas area taman yang tersisa adalah 84 m².", "Keliling taman semula adalah 40 m."],
     answer: 0,
+    answerIndices: [0, 1, 2, 3],
     format: "multiple",
     visual: "geometry",
     explanation: "Luas taman = 12 × 8 = 96 m². Luas jalan = 12 × 1 = 12 m², sisa 84 m². Keliling = 2(12 + 8) = 40 m. Semua pernyataan benar.",
