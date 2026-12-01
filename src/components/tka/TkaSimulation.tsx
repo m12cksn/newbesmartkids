@@ -6,7 +6,7 @@ import { tkaQuestions } from "@/data/tka-smp";
 
 const DURATION_SECONDS = 60 * 60;
 function formatTime(seconds: number) {
-  return \`\${String(Math.floor(seconds / 60)).padStart(2, "0")}:\${String(seconds % 60).padStart(2, "0")}\`;
+  return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
 export function TkaSimulation() {
@@ -118,7 +118,7 @@ export function TkaSimulation() {
       <article className="rounded-3xl border border-base-300 bg-base-100 p-5 shadow-lg sm:p-9">
         <div className="flex items-center justify-between gap-3">
           <span className="badge badge-success badge-outline">Soal {current + 1}</span>
-          <button type="button" onClick={() => setMarked(items => items.includes(current) ? items.filter(item => item !== current) : [...items, current])} className={\`btn btn-sm \${marked.includes(current) ? "btn-warning" : "btn-ghost"}\`} aria-pressed={marked.includes(current)}>
+          <button type="button" onClick={() => setMarked(items => items.includes(current) ? items.filter(item => item !== current) : [...items, current])} className={`btn btn-sm ${marked.includes(current) ? "btn-warning" : "btn-ghost"}`} aria-pressed={marked.includes(current)}>
             <Flag className="size-4" aria-hidden="true" />{marked.includes(current) ? "Ditandai" : "Tandai"}
           </button>
         </div>
@@ -126,8 +126,8 @@ export function TkaSimulation() {
         <div className="mt-7 grid gap-3 sm:grid-cols-2">
           {question.options.map((option, index) => {
             const selected = answers[current] === index;
-            return <button key={option} type="button" onClick={() => setAnswers(items => ({ ...items, [current]: index }))} aria-pressed={selected} className={\`flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-medium transition hover:border-success \${selected ? "border-success bg-success/10" : "border-base-300 bg-base-100"}\`}>
-              <span className={\`grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold \${selected ? "bg-success text-success-content" : "bg-base-200"}\`}>{String.fromCharCode(65 + index)}</span><span>{option}</span>
+            return <button key={option} type="button" onClick={() => setAnswers(items => ({ ...items, [current]: index }))} aria-pressed={selected} className={`flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-medium transition hover:border-success ${selected ? "border-success bg-success/10" : "border-base-300 bg-base-100"}`}>
+              <span className={`grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold ${selected ? "bg-success text-success-content" : "bg-base-200"}`}>{String.fromCharCode(65 + index)}</span><span>{option}</span>
             </button>;
           })}
         </div>
@@ -142,7 +142,7 @@ export function TkaSimulation() {
       <div className="mt-5 rounded-2xl border border-base-300 bg-base-100 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-bold">Nomor soal</h2><p className="text-sm text-base-content/60">{Object.keys(answers).length} terjawab · {unanswered} belum dijawab</p></div>
         <div className="mt-3 grid grid-cols-6 gap-2 sm:grid-cols-10">
-          {tkaQuestions.map((_, index) => <button key={index} type="button" onClick={() => setCurrent(index)} aria-label={\`Buka soal \${index + 1}\`} aria-current={current === index ? "step" : undefined} className={\`relative grid aspect-square place-items-center rounded-xl border text-sm font-bold \${current === index ? "border-success bg-success text-success-content" : answers[index] !== undefined ? "border-success/40 bg-success/10 text-success" : "border-base-300 bg-base-100"} \${marked.includes(index) ? "ring-2 ring-warning" : ""}\`}>{index + 1}</button>)}
+          {tkaQuestions.map((_, index) => <button key={index} type="button" onClick={() => setCurrent(index)} aria-label={`Buka soal ${index + 1}`} aria-current={current === index ? "step" : undefined} className={`relative grid aspect-square place-items-center rounded-xl border text-sm font-bold ${current === index ? "border-success bg-success text-success-content" : answers[index] !== undefined ? "border-success/40 bg-success/10 text-success" : "border-base-300 bg-base-100"} ${marked.includes(index) ? "ring-2 ring-warning" : ""}`}>{index + 1}</button>)}
         </div>
         <p className="mt-3 text-xs text-base-content/55">Nomor berwarna hijau sudah dijawab. Tanda kuning berarti soal ditandai untuk ditinjau.</p>
       </div>
