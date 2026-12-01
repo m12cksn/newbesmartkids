@@ -2,7 +2,12 @@ export type TkaQuestion = {
   prompt: string;
   options: [string, string, string, string];
   answer: number;
+  answerIndices?: number[];
   explanation: string;
+  format?: "single" | "multiple" | "statements";
+  visual?: "brick" | "chart" | "geometry" | "grid";
+  statements?: { text: string; correct: boolean }[];
+  indicator?: { element: string; subelement: string; competency: string; indicator: string };
 };
 
 export const tkaQuestions: TkaQuestion[] = [
@@ -36,4 +41,57 @@ export const tkaQuestions: TkaQuestion[] = [
   { prompt: "Data pengunjung perpustakaan selama empat hari adalah: Senin 24 orang, Selasa 31 orang, Rabu 19 orang, dan Kamis 36 orang. Pengunjung terbanyak datang pada hari ...", options: ["Senin", "Selasa", "Rabu", "Kamis"], answer: 3, explanation: "Jumlah terbesar adalah 36 orang, yaitu pada hari Kamis." },
   { prompt: "Pola jumlah batang korek api membentuk persegi berjajar. Satu persegi memerlukan 4 batang dan setiap persegi tambahan berbagi satu sisi sehingga menambah 3 batang. Banyak batang untuk 10 persegi berjajar adalah ...", options: ["27", "30", "31", "40"], answer: 2, explanation: "Banyak batang = 4 + 3 × (10 − 1) = 4 + 27 = 31 batang." },
   { prompt: "Sebuah jaket seharga Rp150.000 mendapat diskon 20%, lalu harga setelah diskon mendapat potongan tambahan 10%. Harga akhirnya adalah ...", options: ["Rp105.000", "Rp108.000", "Rp112.500", "Rp120.000"], answer: 1, explanation: "Setelah diskon pertama: Rp150.000 × 80% = Rp120.000. Setelah diskon kedua: Rp120.000 × 90% = Rp108.000." },
+
+  {
+    prompt: "Perhatikan susunan batu bata pada gambar. Jika pola dilanjutkan hingga tingkat ke-10, berapa jumlah batu bata pada tingkat ke-10?",
+    options: ["10 batu bata", "11 batu bata", "20 batu bata", "21 batu bata"],
+    answer: 3,
+    explanation: "Pada tingkat ke-n, banyak batu bata adalah 2n + 1. Tingkat ke-10 memuat 2(10) + 1 = 21 batu bata.",
+    visual: "brick",
+    indicator: { element: "Aljabar", subelement: "Barisan dan Deret", competency: "Menganalisis pola bilangan dan konfigurasi objek.", indicator: "Menentukan suku berikutnya dari pola konfigurasi objek." }
+  },
+  {
+    prompt: "Data pengunjung perpustakaan selama empat hari ditampilkan pada diagram. Pilih semua pernyataan yang benar.",
+    options: ["Selasa memiliki pengunjung terbanyak.", "Jumlah pengunjung Senin dan Rabu adalah 43 orang.", "Selisih pengunjung Kamis dan Selasa adalah 5 orang.", "Jumlah seluruh pengunjung adalah 110 orang."],
+    answer: 0,
+    answerIndices: [0, 2],
+    format: "multiple",
+    visual: "chart",
+    explanation: "Dari diagram: Senin 24, Selasa 31, Rabu 19, Kamis 36. Pernyataan benar adalah Selasa terbanyak dan selisih Kamis-Selasa 5 orang. Pilih A dan C.",
+    indicator: { element: "Data dan Ketidakpastian", subelement: "Penyajian Data", competency: "Membaca dan menafsirkan data dalam diagram.", indicator: "Membandingkan informasi dari diagram batang." }
+  },
+  {
+    prompt: "Pada bentuk aljabar 2ab − b² + 3a²b + ab² − 5, tentukan benar atau salah untuk setiap pernyataan.",
+    options: ["", "", "", ""],
+    answer: 0,
+    format: "statements",
+    statements: [
+      { text: "Terdapat dua variabel, yaitu a dan b.", correct: true },
+      { text: "Konstanta pada bentuk aljabar tersebut adalah 5.", correct: false },
+      { text: "Bilangan 2, −1, 3, dan 1 merupakan koefisien.", correct: true }
+    ],
+    explanation: "Variabelnya a dan b. Konstanta adalah −5, bukan 5. Koefisien suku-sukunya berturut-turut 2, −1, 3, dan 1.",
+    indicator: { element: "Aljabar", subelement: "Bentuk Aljabar", competency: "Memahami dan menerapkan unsur bentuk aljabar.", indicator: "Mengidentifikasi variabel, konstanta, dan koefisien." }
+  },
+  {
+    prompt: "Pada gambar koordinat, titik P berada di (2, 3). Titik tersebut dicerminkan terhadap sumbu X, lalu ditranslasikan 3 satuan ke kanan. Tentukan semua pernyataan yang benar.",
+    options: ["Bayangan setelah pencerminan adalah (2, −3).", "Koordinat akhir adalah (5, −3).", "Jarak titik akhir dari sumbu X adalah 5 satuan.", "Koordinat akhir berada di kuadran IV."],
+    answer: 0,
+    answerIndices: [0, 1, 3],
+    format: "multiple",
+    visual: "grid",
+    explanation: "Pencerminan sumbu X mengubah (2,3) menjadi (2,−3). Translasi 3 ke kanan menghasilkan (5,−3). Jarak ke sumbu X adalah 3 dan titik berada di kuadran IV. Jadi pernyataan benar A, B, dan D.",
+    indicator: { element: "Geometri dan Pengukuran", subelement: "Transformasi Geometri", competency: "Menggunakan koordinat untuk menganalisis transformasi.", indicator: "Menentukan bayangan titik melalui gabungan transformasi." }
+  },
+  {
+    prompt: "Sebuah taman berbentuk persegi panjang berukuran 12 m × 8 m. Di salah satu sisi bagian dalam dibuat jalan selebar 1 m seperti pada gambar. Pilih semua pernyataan yang benar.",
+    options: ["Luas taman sebelum dibuat jalan adalah 96 m².", "Luas jalan adalah 12 m².", "Luas area taman yang tersisa adalah 84 m².", "Keliling taman semula adalah 40 m."],
+    answer: 0,
+    answerIndices: [0, 1, 2, 3],
+    format: "multiple",
+    visual: "geometry",
+    explanation: "Luas taman = 12 × 8 = 96 m². Luas jalan = 12 × 1 = 12 m², sisa 84 m². Keliling = 2(12 + 8) = 40 m. Semua pernyataan benar.",
+    indicator: { element: "Geometri dan Pengukuran", subelement: "Luas dan Keliling", competency: "Menerapkan konsep luas dan keliling pada masalah kontekstual.", indicator: "Menghitung ukuran area dari representasi gambar." }
+  }
+
 ];
