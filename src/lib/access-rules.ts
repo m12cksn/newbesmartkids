@@ -18,6 +18,9 @@ export const freeMaterialSlugs: ReadonlySet<string> = (() => {
   return new Set(materials.filter(m => m.chapter === first.get(m.classId)).map(m => m.slug));
 })();
 
+/** Simulasi TKA SMP memakai akses Kelas 7 (paket SMP mencakup Kelas 7 sampai 9). */
+export const TKA_CLASS_ID = 7;
+
 export const classIdBySlug = (slug: string) => classes.find(c => c.slug === slug)?.id;
 
 export type Requirement =
@@ -31,6 +34,8 @@ export function requirementFor(pathname: string): Requirement {
   const parts = pathname.split("/").filter(Boolean);
   if (parts[0] === "admin") return { kind: "admin" };
   if (parts[0]?.startsWith("mastering-")) return { kind: "any" };
+  // Simulasi TKA SMP: untuk pemilik paket SMP (Kelas 7 sampai 9), paket Keluarga, atau admin.
+  if (parts[0] === "simulasi-tka") return { kind: "class", classId: TKA_CLASS_ID, free: false };
   if (parts[0] === "kelas" && parts.length >= 3) {
     const classId = classIdBySlug(parts[1]);
     if (!classId) return { kind: "public" };

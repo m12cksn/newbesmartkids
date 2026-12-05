@@ -5,6 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { ClassHero, ChapterPath } from "@/components/class/ClassHero";
 import { MaterialCard } from "@/components/class/MaterialCard";
+import { TkaClassLink } from "@/components/tka/TkaClassLink";
 import { freeMaterialSlugs } from "@/lib/access-rules";
 import { classes } from "@/components/home/home-data";
 import { SiteFooter } from "@/components/home/SiteFooter";
@@ -42,6 +43,7 @@ async function ClassPageContent({ params }: { params: Promise<{ slug: string }> 
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-10">
       <Link href="/#kelas" className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-base-content/60 hover:text-success"><ArrowLeft className="size-4" aria-hidden="true" />Semua kelas</Link>
       <ClassHero id={classItem.id} slug={classItem.slug} tag={classItem.tag} phase={classItem.phase} list={classMaterials} free={free} />
+      {classItem.id >= 7 && classItem.id <= 9 && <TkaClassLink />}
       <section id="daftar-bab" aria-labelledby="judul-bab" className="mt-12 scroll-mt-20 sm:mt-16">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <h2 id="judul-bab" className="text-3xl font-extrabold sm:text-4xl">Bab di Kelas {classItem.id}</h2>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { CheckCircle2, Clock3, Flag, Layers3, RotateCcw, XCircle } from "lucide-react";
 import type { TkaQuestion } from "@/lib/tka-types";
 import { TkaFigureView } from "./TkaFigures";
+import { TkaReport, type TkaReviewItem } from "./TkaReport";
 
 const DURATION_SECONDS = 75 * 60;
 const letters = ["A", "B", "C", "D"];
@@ -84,6 +85,7 @@ export function TkaSimulation({ questions, period }: { questions: TkaQuestion[];
   const [multiAnswers, setMultiAnswers] = useState<Record<number, number[]>>({});
   const [statementAnswers, setStatementAnswers] = useState<Record<number, boolean[]>>({});
   const [marked, setMarked] = useState<number[]>([]);
+  const [attemptId, setAttemptId] = useState(0);
 
   useEffect(() => {
     if (phase !== "quiz") return;
@@ -108,9 +110,19 @@ export function TkaSimulation({ questions, period }: { questions: TkaQuestion[];
       ? (statementAnswers[index]?.length === item.statements?.length && statementAnswers[index]?.every(value => value !== undefined))
       : answers[index] !== undefined;
   const answeredCount = tkaQuestions.filter(isAnswered).length;
+  /** Ringkasan jawaban dan kunci tiap soal untuk laporan dan riwayat akun. */
+  const reviewItems = (): TkaReviewItem[] => tkaQuestions.map((item, index) => {
+    const lt = (i: number) => letters[i] + (item.optionFigures ? "" : ". " + item.options[i]);
+    const labels = item.optionLabels || ["Benar", "Salah"];
+    const submitted = item.format === "multiple" ? ((multiAnswers[index] || []).slice().sort().map(lt).join("; ") || "(tidak dijawab)")
+      : item.format === "statements" ? (item.statements || []).map((st, i) => "Pernyataan " + (i + 1) + ": " + (statementAnswers[index]?.[i] === undefined ? "-" : labels[statementAnswers[index][i] ? 0 : 1])).join("; ")
+      : answers[index] === undefined ? "(tidak dijawab)" : lt(answers[index]);
+    const expected = item.format === "multiple" ? (item.answerIndices || []).map(lt).join("; ") : item.format === "statements" ? (item.statements || []).map((st, i) => "Pernyataan " + (i + 1) + ": " + labels[st.correct ? 0 : 1]).join("; ") : lt(item.answer);
+    return { number: index + 1, prompt: item.prompt, submitted, expected, explanation: item.explanation, correct: isCorrect(item, index), options: item.format === "statements" || item.optionFigures ? undefined : item.options };
+  });
 
   function startAgain() {
-    setCurrent(0); setSeconds(DURATION_SECONDS); setAnswers({}); setMultiAnswers({}); setStatementAnswers({}); setMarked([]); setPhase("intro");
+    setAttemptId(0); setCurrent(0); setSeconds(DURATION_SECONDS); setAnswers({}); setMultiAnswers({}); setStatementAnswers({}); setMarked([]); setPhase("intro");
   }
   function toggleMulti(index: number, optionIndex: number) {
     setMultiAnswers(existing => {
@@ -129,7 +141,7 @@ export function TkaSimulation({ questions, period }: { questions: TkaQuestion[];
         </div>
       </div>
       <div className="grid gap-8 p-6 sm:grid-cols-[1.2fr_.8fr] sm:p-10">
-        <div><p className="text-xs font-extrabold uppercase tracking-[.16em] text-emerald-700">Sebelum mulai</p><h2 className="mt-2 text-2xl font-extrabold text-slate-900">Kerjakan seperti simulasi sungguhan</h2><p className="mt-3 leading-7 text-slate-600">Pilih satu jawaban untuk soal pilihan ganda, beberapa jawaban untuk pilihan ganda kompleks, dan tandai Benar atau Salah pada setiap pernyataan. Kamu bisa menandai soal dan meninjau kembali sebelum selesai.</p><button type="button" className="mt-6 inline-flex min-h-12 items-center justify-center rounded-xl bg-emerald-700 px-6 font-bold text-white shadow-lg shadow-emerald-900/15 transition hover:bg-emerald-800" onClick={() => setPhase("quiz")}>Mulai simulasi <span className="ml-2">→</span></button><p className="mt-3 text-xs text-slate-500">Latihan mandiri BeSmartKids, bukan naskah resmi TKA.</p></div>
+        <div><p className="text-xs font-extrabold uppercase tracking-[.16em] text-emerald-700">Sebelum mulai</p><h2 className="mt-2 text-2xl font-extrabold text-slate-900">Kerjakan seperti simulasi sungguhan</h2><p className="mt-3 leading-7 text-slate-600">Pilih satu jawaban untuk soal pilihan ganda, beberapa jawaban untuk pilihan ganda kompleks, dan tandai Benar atau Salah pada setiap pernyataan. Kamu bisa menandai soal dan meninjau kembali sebelum selesai.</p><button type="button" className="mt-6 inline-flex min-h-12 items-center justify-center rounded-xl bg-emerald-700 px-6 font-bold text-white shadow-lg shadow-emerald-900/15 transition hover:bg-emerald-800" onClick={() => { setAttemptId(Date.now()); setPhase("quiz"); }}>Mulai simulasi <span className="ml-2">→</span></button><p className="mt-3 text-xs text-slate-500">Latihan mandiri BeSmartKids, bukan naskah resmi TKA.</p></div>
         <aside className="rounded-2xl border border-slate-200 bg-slate-50 p-5"><h3 className="font-bold text-slate-900">Yang akan kamu temui</h3><ul className="mt-4 space-y-3 text-sm leading-6 text-slate-600"><li>✓ Soal kontekstual dan penalaran</li><li>✓ Diagram, grafik, koordinat, dan sketsa</li><li>✓ Pilihan ganda kompleks</li><li>✓ Kategori Benar/Salah per pernyataan</li><li>✓ Hasil dan pembahasan setiap nomor</li></ul></aside>
       </div>
     </section>
@@ -138,6 +150,7 @@ export function TkaSimulation({ questions, period }: { questions: TkaQuestion[];
   if (view === "result") {
     const score = Math.round((correctCount / tkaQuestions.length) * 100);
     return <section className="mx-auto max-w-6xl"><div className="rounded-[28px] border border-emerald-100 bg-white p-6 shadow-xl sm:p-10"><div className="mx-auto max-w-2xl text-center"><div className="mx-auto grid size-16 place-items-center rounded-2xl bg-emerald-50 text-emerald-700"><CheckCircle2 className="size-9"/></div><p className="mt-5 text-xs font-extrabold uppercase tracking-[.16em] text-emerald-700">Simulasi selesai</p><h1 className="mt-2 text-3xl font-extrabold text-slate-900">Hasil latihanmu</h1><p className="mt-3 text-slate-600">Tinjau kembali langkah penyelesaian dan tipe soal yang perlu dilatih.</p><div className="mt-7 grid grid-cols-3 gap-3"><div className="rounded-2xl bg-emerald-50 p-4"><p className="text-xs text-slate-500">Nilai</p><p className="mt-1 text-3xl font-extrabold text-emerald-700">{score}</p></div><div className="rounded-2xl bg-slate-50 p-4"><p className="text-xs text-slate-500">Benar</p><p className="mt-1 text-3xl font-extrabold">{correctCount}</p></div><div className="rounded-2xl bg-slate-50 p-4"><p className="text-xs text-slate-500">Belum benar</p><p className="mt-1 text-3xl font-extrabold">{tkaQuestions.length-correctCount}</p></div></div><button type="button" onClick={startAgain} className="mt-6 inline-flex items-center gap-2 rounded-xl border border-slate-300 px-5 py-3 font-bold text-slate-700 hover:bg-slate-50"><RotateCcw className="size-4"/> Ulangi simulasi</button></div></div>
+      <TkaReport review={reviewItems()} usedSeconds={DURATION_SECONDS - seconds} period={period} attemptKey={`${period?.number ?? 0}-${attemptId}`} />
       <div className="mt-9 space-y-4"><h2 className="text-2xl font-extrabold text-slate-900">Tinjau soal dan pembahasan</h2>{tkaQuestions.map((item,index)=>{const correct=isCorrect(item,index);return <article key={index} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"><div className="flex gap-3">{correct?<CheckCircle2 className="mt-1 size-5 shrink-0 text-emerald-600"/>:<XCircle className="mt-1 size-5 shrink-0 text-rose-600"/>}<div className="min-w-0 flex-1"><p className="text-sm font-bold text-emerald-700">Soal {index+1} · {item.format==="multiple"?"Pilihan Ganda Kompleks":item.format==="statements"?"Kategori Benar/Salah":"Pilihan Ganda"}</p><p className="mt-2 whitespace-pre-line font-semibold leading-7 text-slate-900">{item.prompt}</p>{item.visual&&<div className="mt-4"><QuestionVisual type={item.visual}/></div>}{item.figure&&<div className="mt-4"><TkaFigureView figure={item.figure}/></div>}{item.format==="statements"?<div className="mt-4 space-y-2">{item.statements?.map((s,i)=><p key={i} className="rounded-lg bg-slate-50 p-3 text-sm">{s.text} <b>· Jawaban: {(item.optionLabels||["Benar","Salah"])[s.correct?0:1]}</b></p>)}</div>:<p className="mt-3 text-sm text-slate-600">Jawaban benar: <b>{item.format==="multiple"?item.options.filter((_,i)=>(item.answerIndices||[]).includes(i)).map(o=>letters[item.options.indexOf(o)]+(item.optionFigures?"":". "+o)).join(", "):letters[item.answer]+(item.optionFigures?"":". "+item.options[item.answer])}</b></p>}<p className="mt-4 rounded-xl border border-emerald-100 bg-emerald-50/70 p-4 text-sm leading-6 text-slate-700">{item.explanation}</p></div></div></article>})}</div></section>;
   }
 
