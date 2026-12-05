@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { tkaPackage, periodInfo, periodIndex, TKA_COUNT, TKA_INDICATORS } from "../src/lib/tka-smp-rotasi.ts";
+import { analyzeAttempt, elementStats, focusIndicators, indicatorStats, masteryOf, packageNumberOf, progressSummary, STUDY_TARGETS, studyLink, TKA_ELEMENTS } from "../src/lib/tka-progress.ts";
 
 // Paket Simulasi TKA SMP: 30 soal per periode 10 hari, satu soal per indikator, deterministik, kunci benar.
 const periods = Array.from({ length: 80 }, (_, p) => new Date(Date.UTC(2026, 0, 1) + p * 10 * 86400000).toISOString().slice(0, 10));
@@ -54,4 +56,20 @@ assert.ok(dist.every(x => x > 0.15 && x < 0.38), `sebaran posisi kunci ${dist.ma
 assert.ok(fmt.single > 0 && fmt.multiple > 0 && fmt.statements > 0);
 assert.ok(figs / total > 0.8, "sebagian besar soal bergambar"); assert.ok(optFigs > 0);
 const info = periodInfo("2026-12-05"); assert.equal(info.number, periodIndex("2026-12-05") + 1);
+// Laporan: pemetaan bab, analisis per elemen dan indikator, perbandingan percobaan.
+const metas = readdirSync("src/chapters").filter(d => /^kelas-\d+-/.test(d)).map(d => readFileSync(`src/chapters/${d}/meta.ts`, "utf8"));
+for (const t of STUDY_TARGETS) assert.ok(metas.some(m => m.includes(`classId: ${t.classId}`) && m.includes(`slug: "${t.slug}"`)), `bab ${t.slug} kelas ${t.classId} ada`);
+for (let n = 1; n <= 30; n++) { const l = studyLink(n); if (l) assert.match(l.href, /^\/kelas\/[a-z0-9-]+\/materi\/[a-z0-9-]+$/); }
+assert.equal(studyLink(19).label, "Teorema Pythagoras");
+{ const a = analyzeAttempt([1, 5, 19]); assert.equal(a.score, 90); assert.equal(a.indicators.filter(i => i.right === 0).map(i => i.no).join(), "1,5,19");
+  assert.equal(a.elements.map(e => e.element).join(), TKA_ELEMENTS.join()); assert.equal(a.elements.reduce((s, e) => s + e.total, 0), 30);
+  assert.equal(a.elements.reduce((s, e) => s + e.right, 0), 27); }
+{ const at = (score, wrong, i) => ({ part: "Paket ke-34, x", correct: 30 - wrong.length, total: 30, score, at: `2026-12-0${i}T10:00:00Z`, wrong });
+  const list = [at(100, [], 3), at(80, [1, 5, 12, 19, 23, 30], 2), at(70, [1, 2, 3, 4, 5, 6, 7, 8, 9], 1)]; // terbaru dulu
+  const s = progressSummary(list); assert.deepEqual([s.count, s.best, s.last, s.avg3, s.delta], [3, 100, 100, 83, 20]);
+  const st = indicatorStats(list); assert.equal(st[0].tries, 3); assert.equal(st[0].right, 1); assert.equal(st[19].pct, 100);
+  const f = focusIndicators(list, 3); assert.equal(f[0].no, 1); assert.ok(f.every(x => x.pct < 100));
+  const el = elementStats(st); assert.ok(el.every(e => e.total > 0)); assert.equal(masteryOf(80), "kuat"); assert.equal(masteryOf(79), "cukup"); assert.equal(masteryOf(59), "latih");
+  assert.equal(indicatorStats([{ ...list[0], wrong: null }]).every(x => x.tries === 0), true, "percobaan tanpa data salah diabaikan"); }
+assert.equal(packageNumberOf("Paket ke-34, 27 November 2026 sampai 6 Desember 2026"), 34);
 console.log(`Simulasi TKA SMP valid: ${periods.length} periode x ${TKA_COUNT} soal (${total}); format ${JSON.stringify(fmt)}; bergambar ${figs}; pilihan bergambar ${optFigs}; posisi kunci ${dist.map(x => x.toFixed(2)).join("/")}`);

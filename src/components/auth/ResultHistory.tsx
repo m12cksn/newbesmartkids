@@ -36,7 +36,7 @@ export function ResultHistory() {
         const best = g.evals.length ? Math.max(...g.evals.map(e => e.score)) : null, last = g.evals[0], kelas = classOf(g.path);
         const avg = g.practices.length ? Math.round(g.practices.reduce((a, p) => a + p.score, 0) / g.practices.length) : null;
         return <li key={g.path} className="rounded-2xl border border-base-300 bg-base-100 p-5 shadow-[0_8px_24px_-24px_rgba(23,53,42,.7)] transition-transform hover:-translate-y-0.5">
-          <p className="text-xs font-semibold text-base-content/60">{kelas ? `Kelas ${kelas}` : "Latihan harian"}</p>
+          <p className="text-xs font-semibold text-base-content/60">{kelas ? `Kelas ${kelas}` : g.path === "/simulasi-tka" ? "Simulasi TKA SMP" : "Latihan harian"}</p>
           <Link href={g.path} className="mt-0.5 block font-extrabold leading-snug hover:underline">{g.title || "Bab"}</Link>
           <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
             <div><dt className="flex items-center gap-1 text-base-content/60"><ClipboardCheck className="size-4" aria-hidden="true" />Evaluasi terbaik</dt><dd className={`text-lg font-extrabold ${best === null ? "text-base-content/40" : tone(best)}`}>{best === null ? "Belum" : `${best}/100`}</dd></div>
