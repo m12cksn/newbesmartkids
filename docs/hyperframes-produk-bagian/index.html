@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id" data-resolution="square">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root{--ground:#14614a;--cell:#1b7658;--line:#2f9a76;--yel:#facc6b;--wht:#f4fbf7}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1080px;overflow:hidden;background:var(--ground)}
+#root{position:relative;width:1080px;height:1080px;font-family:Poppins,"DejaVu Sans",sans-serif;color:var(--wht)}
+.cell{position:absolute;width:120px;height:120px;border-radius:18px;background:var(--cell);border:4px solid var(--line)}
+.dot{position:absolute;width:88px;height:88px;border-radius:50%}
+.y{background:var(--yel)}.w{background:var(--wht)}
+.tick{position:absolute;top:760px;width:4px;height:30px;background:var(--line)}
+.num{position:absolute;top:800px;width:60px;margin-left:-28px;text-align:center;font-weight:700;font-size:34px;color:#8fd0b8}
+#nl{position:absolute;left:100px;top:773px;width:880px;height:6px;background:var(--line);border-radius:3px;transform-origin:left}
+#eq{position:absolute;left:0;right:0;top:900px;text-align:center;font-weight:800;font-size:118px;letter-spacing:-.02em}
+#eq .a{color:var(--yel)}
+svg{position:absolute;left:0;top:0}
+#hop{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--yel);border:6px solid var(--ground);left:78px;top:752px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1080">
+<div id="grid"></div>
+<div id="dots"></div>
+<div id="nl"></div><div id="ticks"></div>
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" fill="none">
+ <path id="arc1" d="M100 765 Q 232 640 364 765" stroke="#facc6b" stroke-width="10" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+ <path id="arc2" d="M364 765 Q 540 610 716 765" stroke="#f4fbf7" stroke-width="10" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+</svg>
+<div id="hop"></div>
+<div id="eq"><span class="a">3</span> + 4 = 7</div>
+</div>
+<script>
+const R=document.getElementById("root"),g=document.getElementById("grid"),d=document.getElementById("dots"),t=document.getElementById("ticks");
+const X0=140,Y0=130,S=160; const cells=[],dots=[];
+for(let i=0;i<10;i++){const c=document.createElement("div");c.className="cell";const col=i%5,row=Math.floor(i/5);c.style.left=(X0+col*S)+"px";c.style.top=(Y0+row*S)+"px";g.appendChild(c);cells.push(c);
+ const p=document.createElement("div");p.className="dot "+(i<3?"y":"w");p.style.left=(X0+col*S+16)+"px";p.style.top=(Y0+row*S+16)+"px";p.style.opacity=0;d.appendChild(p);dots.push(p)}
+const nx=n=>100+n*88;
+for(let n=0;n<=10;n++){const k=document.createElement("div");k.className="tick";k.style.left=(nx(n)-2)+"px";k.style.opacity=0;t.appendChild(k);
+ const m=document.createElement("div");m.className="num";m.style.left=nx(n)+"px";m.textContent=n;m.style.opacity=0;t.appendChild(m)}
+const tl=gsap.timeline({paused:true});
+tl.from(cells,{scale:.6,opacity:0,duration:.35,stagger:.04,ease:"back.out(2)"},0);
+dots.slice(0,3).forEach((p,i)=>tl.fromTo(p,{opacity:0,scale:.2},{opacity:1,scale:1,duration:.35,ease:"back.out(2.4)"},.9+i*.3));
+dots.slice(3,7).forEach((p,i)=>tl.fromTo(p,{opacity:0,scale:.2},{opacity:1,scale:1,duration:.35,ease:"back.out(2.4)"},2.0+i*.3));
+tl.from("#nl",{scaleX:0,duration:.6,ease:"power3.out"},3.4);
+tl.to("#ticks > *",{opacity:1,duration:.3,stagger:.03},3.5);
+tl.fromTo("#hop",{opacity:0,x:0},{opacity:1,duration:.2},4.0);
+tl.to("#arc1",{strokeDashoffset:0,duration:.8,ease:"power2.inOut"},4.2);
+tl.to("#hop",{x:nx(3)-nx(0),duration:.8,ease:"power2.inOut"},4.2);
+tl.to("#hop",{y:-70,duration:.4,ease:"power2.out",yoyo:true,repeat:1},4.2);
+tl.to("#arc2",{strokeDashoffset:0,duration:1,ease:"power2.inOut"},5.2);
+tl.to("#hop",{x:nx(7)-nx(0),duration:1,ease:"power2.inOut"},5.2);
+tl.to("#hop",{y:-110,duration:.5,ease:"power2.out",yoyo:true,repeat:1},5.2);
+tl.from("#eq",{opacity:0,y:30,duration:.45,ease:"power3.out"},6.3);
+tl.to("#root > *",{opacity:0,duration:.5,ease:"power1.in"},8.5);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+</script>
+</body>
+</html>
