@@ -15,6 +15,7 @@ export async function proxy(request: NextRequest) {
   to.searchParams.set("lanjut", pathname + search);
   if (session) to.searchParams.set("alasan", req.kind === "admin" ? "admin" : "paket");
   if (req.kind === "class") to.searchParams.set("kelas", String(req.classId));
+  if (req.kind === "product") to.searchParams.set("produk", req.product);
   return NextResponse.redirect(to);
 }
 

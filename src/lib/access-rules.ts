@@ -1,6 +1,8 @@
 import { classes } from "@/components/home/home-data";
 import { materials } from "@/data/materials";
 
+export type Product = "tka" | "harian";
+
 /** Data sesi yang aman dikirim ke browser (tanpa token). */
 export type SessionInfo = {
   username: string;
@@ -8,6 +10,8 @@ export type SessionInfo = {
   role: "student" | "admin";
   all: boolean;
   classes: number[];
+  /** Produk terpisah yang aktif: Simulasi TKA ('tka') dan Latihan Soal Harian ('harian'). */
+  products?: Product[];
   expiresAt: string | null;
 };
 
@@ -18,24 +22,22 @@ export const freeMaterialSlugs: ReadonlySet<string> = (() => {
   return new Set(materials.filter(m => m.chapter === first.get(m.classId)).map(m => m.slug));
 })();
 
-/** Simulasi TKA SMP memakai akses Kelas 7 (paket SMP mencakup Kelas 7 sampai 9). */
-export const TKA_CLASS_ID = 7;
 
 export const classIdBySlug = (slug: string) => classes.find(c => c.slug === slug)?.id;
 
 export type Requirement =
   | { kind: "public" }
   | { kind: "admin" }
-  | { kind: "any" }
+  | { kind: "product"; product: Product }
   | { kind: "class"; classId: number; free: boolean };
 
 /** Aturan akses berdasarkan alamat halaman. */
 export function requirementFor(pathname: string): Requirement {
   const parts = pathname.split("/").filter(Boolean);
   if (parts[0] === "admin") return { kind: "admin" };
-  if (parts[0]?.startsWith("mastering-")) return { kind: "any" };
-  // Simulasi TKA SMP: untuk pemilik paket SMP (Kelas 7 sampai 9), paket Keluarga, atau admin.
-  if (parts[0] === "simulasi-tka") return { kind: "class", classId: TKA_CLASS_ID, free: false };
+  // Latihan Soal Harian dan Simulasi TKA dijual sebagai produk sendiri.
+  if (parts[0]?.startsWith("mastering-")) return { kind: "product", product: "harian" };
+  if (parts[0] === "simulasi-tka") return { kind: "product", product: "tka" };
   if (parts[0] === "kelas" && parts.length >= 3) {
     const classId = classIdBySlug(parts[1]);
     if (!classId) return { kind: "public" };
@@ -46,13 +48,13 @@ export function requirementFor(pathname: string): Requirement {
 }
 
 export const hasClass = (s: SessionInfo | null, classId: number) => Boolean(s && (s.all || s.role === "admin" || s.classes.includes(classId)));
-export const hasAny = (s: SessionInfo | null) => Boolean(s && (s.all || s.role === "admin" || s.classes.length > 0));
+export const hasProduct = (s: SessionInfo | null, p: Product) => Boolean(s && (s.role === "admin" || s.products?.includes(p)));
 
 /** Boleh membuka halaman (proxy). Evaluasi di bab gratis diperiksa terpisah di browser. */
 export function canOpen(req: Requirement, s: SessionInfo | null) {
   if (req.kind === "public") return true;
   if (req.kind === "admin") return s?.role === "admin";
-  if (req.kind === "any") return hasAny(s);
+  if (req.kind === "product") return hasProduct(s, req.product);
   return req.free || hasClass(s, req.classId);
 }
 

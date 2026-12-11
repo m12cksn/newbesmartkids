@@ -32,7 +32,7 @@ try {
       return creds;
     };
     await login("admin", "111111"); await page.goto(`${origin}/admin`);
-    const sd = await order("Paket Jenjang SD", `Ibu Rina ${width}`, ["Dika"]);
+    const sd = await order("Jenjang SD", `Ibu Rina ${width}`, ["Dika"]);
     assert.match(sd[0][0], /^dika\d{3}$/); // username dari nama anak, bukan pembeli
     await page.getByText(sd[0][0]).first().waitFor();
     // Ubah data akun: perbaiki nama dan username yang salah ketik.

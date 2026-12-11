@@ -88,7 +88,7 @@ const detail = {
     extra: "",
   }),
 };
-const faqFor = k => `<section class="bp-sec"><div class="wrap"><h2>Pertanyaan umum</h2><div class="bp-acc">
+const faqFor = () => `<section class="bp-sec"><div class="wrap"><h2>Pertanyaan umum</h2><div class="bp-acc">
 <details class="tc t0"><summary>Bagaimana cara mendapatkan akses?<svg aria-hidden="true" width="20" height="20"><use href="#i-down"/></svg></summary><p>${aksesNote}</p></details>
 <details class="tc t1"><summary>Apakah ada biaya berlangganan?<svg aria-hidden="true" width="20" height="20"><use href="#i-down"/></svg></summary><p>Tidak. Pembayaran sekali untuk masa akses 12 bulan. Setelah itu akses bisa diperpanjang bila diperlukan.</p></details>
 <details class="tc t2"><summary>Bagaimana kalau ingin bagian lain juga?<svg aria-hidden="true" width="20" height="20"><use href="#i-down"/></svg></summary><p>Setiap bagian dipesan terpisah. Lihat semua pilihan di <a href="${BASE}${HUB.slug}">halaman Pilih Bagian</a>.</p></details>
@@ -123,7 +123,7 @@ function detailBody(k) {
 <h1>${esc(p.title)}</h1>${harga}<p class="lead">${esc(d.lead)}</p>
 <a href="#order" class="cta">Pesan sekarang</a></div></section>
 <section class="bp-sec"><div class="wrap"><h2>Yang Anda dapatkan</h2>${checks(d.points.map(esc))}</div></section>
-${d.extra}${faqFor(k)}${formHtml(k)}</main>`;
+${d.extra}${faqFor()}${formHtml(k)}</main>`;
 }
 
 function hubBody() {

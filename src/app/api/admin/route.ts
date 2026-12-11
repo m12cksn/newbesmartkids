@@ -1,10 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE } from "@/lib/access-rules";
-import { offerById } from "@/lib/packages";
+import { grantsFor, offerById } from "@/lib/packages";
 import { authEnabled, rpc, RpcError } from "@/lib/supabase-rpc";
 
 const str = (v: unknown, max = 80) => (typeof v === "string" ? v.trim().slice(0, max) : "");
-const pkg = (v: unknown) => (v === "semua" ? "semua" : "kelas");
+const pkg = (v: unknown) => (v === "semua" || v === "tka" || v === "harian" ? v : "kelas");
 const cls = (v: unknown) => { const n = Number(v); return Number.isInteger(n) && n >= 1 && n <= 12 ? n : null; };
 
 type Created = { error?: string; username: string; pin: string; account: unknown };
@@ -18,17 +18,19 @@ async function createBundle(token: string, b: Record<string, unknown>) {
   const phone = str(b.phone, 30), note = str(b.note, 200);
   const names = Array.isArray(b.names) ? b.names.map(x => str(x)).slice(0, offer.accounts) : [];
   if (names.length < offer.accounts || names.some(n => !/[a-z0-9]/i.test(n.normalize("NFD")))) return { error: "bad_name" };
-  const [first, ...rest] = offer.classes === "all" ? [null] : offer.classes;
+  const grants = grantsFor(offer, cls(b.classId));
+  if (!grants) return { error: "bad_class" };
+  const [first, ...rest] = grants;
   const out: { username: string; pin: string; displayName: string }[] = [];
   for (const displayName of names) {
     let r: Created | null = null;
     for (let attempt = 0; attempt < 5; attempt++) {
-      r = await rpc<Created>("bsk_admin_create", { p_token: token, p_username: `${baseName(displayName)}${Math.floor(100 + Math.random() * 900)}`, p_display_name: displayName, p_phone: phone, p_note: note || offer.name, p_package: offer.classes === "all" ? "semua" : "kelas", p_class: first });
+      r = await rpc<Created>("bsk_admin_create", { p_token: token, p_username: `${baseName(displayName)}${Math.floor(100 + Math.random() * 900)}`, p_display_name: displayName, p_phone: phone, p_note: note || offer.name, p_package: first.package, p_class: first.classId });
       if (r.error !== "taken") break; // username sudah dipakai: coba angka lain
     }
     if (!r || r.error) return { error: r?.error ?? "taken", created: out };
     const id = (r.account as { id: string }).id;
-    for (const c of rest) await rpc("bsk_admin_extend", { p_token: token, p_account: id, p_package: "kelas", p_class: c });
+    for (const g of rest) await rpc("bsk_admin_extend", { p_token: token, p_account: id, p_package: g.package, p_class: g.classId });
     out.push({ username: r.username, pin: r.pin, displayName });
   }
   return { offer: offer.id, created: out };

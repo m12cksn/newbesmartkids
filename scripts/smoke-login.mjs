@@ -49,6 +49,10 @@ try {
     const pin = await page.getByTestId("new-pin").textContent(); assert.match(pin, /^\d{6}$/);
     assert.equal(await page.getByTestId("new-username").textContent(), user);
     await page.getByText(`Kelas 7 s.d.`).first().waitFor();
+    // Latihan Soal Harian dijual terpisah: beri akses harian lewat API admin (sama seperti tombol Perpanjang).
+    const granted = await page.evaluate(async u => { const post = b => fetch("/api/admin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).then(r => r.json());
+      const id = (await post({ action: "list" })).find(a => a.username === u)?.id; const r = await post({ action: "extend", account: id, package: "harian" }); return r.entitlements.some(e => e.package === "harian"); }, user);
+    assert.equal(granted, true);
     await fit("admin"); await shot("admin");
     await single.getByLabel("Nama anak").fill("Ganda"); await single.getByLabel("Username").fill(user); await single.getByRole("button", { name: "Buat akun dan PIN" }).click();
     await page.getByText("Username sudah dipakai").waitFor();

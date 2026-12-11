@@ -1,5 +1,5 @@
 /** Pengingat perpanjangan paket: siapa yang paketnya segera berakhir atau baru saja berakhir. */
-export type RenewEnt = { package: "kelas" | "semua"; classId: number | null; expiresAt: string };
+export type RenewEnt = { package: "kelas" | "semua" | "tka" | "harian"; classId: number | null; expiresAt: string };
 export type RenewAccount = { id: string; username: string; displayName: string; phone: string; role: string; disabled: boolean; entitlements: RenewEnt[] };
 export type Reminder = { account: RenewAccount; label: string; expiresAt: string; days: number; status: "segera" | "berakhir" };
 
@@ -7,7 +7,7 @@ export const SOON_DAYS = 14, GRACE_DAYS = 30;
 const DAY = 864e5;
 /** Selisih hari kalender (dibulatkan ke atas): 0 berarti berakhir hari ini. */
 export const daysLeft = (iso: string, now = Date.now()) => Math.ceil((new Date(iso).getTime() - now) / DAY);
-export const pkgLabel = (e: { package: string; classId: number | null }) => (e.package === "semua" ? "Semua kelas" : `Kelas ${e.classId}`);
+export const pkgLabel = (e: { package: string; classId: number | null }) => (e.package === "semua" ? "Semua kelas" : e.package === "tka" ? "Simulasi TKA" : e.package === "harian" ? "Latihan Harian" : `Kelas ${e.classId}`);
 
 /** "Kelas 3", "Kelas 1–6", atau "Kelas 2, 5". */
 export function classesLabel(ids: number[]) {
@@ -28,12 +28,15 @@ export function reminders(accounts: RenewAccount[], now = Date.now()): Reminder[
     const groups = new Map<string, RenewEnt[]>();
     for (const e of latest.values()) {
       if (hasSemua && e.package === "kelas") continue;
-      const k = e.package === "semua" ? "semua" : `kelas-${e.expiresAt.slice(0, 10)}`;
+      const k = e.package === "kelas" ? `kelas-${e.expiresAt.slice(0, 10)}` : e.package;
       groups.set(k, [...(groups.get(k) ?? []), e]);
     }
+    // TKA dan Latihan Harian bawaan paket lama berakhir bersamaan dengan paketnya: cukup satu pengingat.
+    const materi = new Set([...groups.values()].filter(g => g[0].package === "kelas" || g[0].package === "semua").map(g => g[0].expiresAt.slice(0, 10)));
     for (const es of groups.values()) {
       const e = es[0], d = daysLeft(e.expiresAt, now);
-      if (d <= SOON_DAYS && d >= -GRACE_DAYS) out.push({ account: a, label: e.package === "semua" ? "Semua kelas" : classesLabel(es.map(x => x.classId!)), expiresAt: e.expiresAt, days: d, status: d >= 0 ? "segera" : "berakhir" });
+      if ((e.package === "tka" || e.package === "harian") && materi.has(e.expiresAt.slice(0, 10))) continue;
+      if (d <= SOON_DAYS && d >= -GRACE_DAYS) out.push({ account: a, label: e.package === "kelas" ? classesLabel(es.map(x => x.classId!)) : pkgLabel(e), expiresAt: e.expiresAt, days: d, status: d >= 0 ? "segera" : "berakhir" });
     }
   }
   return out.sort((x, y) => x.days - y.days);
