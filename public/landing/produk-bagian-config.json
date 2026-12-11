@@ -22,13 +22,13 @@
         {
           "uid": "bpo_eMntbgpjaI5ZxqiovvHU9GkB",
           "name": "Jenjang SD",
-          "desc": "Kelas 1 sampai 6, akses 12 bulan",
+          "desc": "Kelas 1 sampai 6, 40 bab",
           "price": 24900
         },
         {
           "uid": "bpo_ClHi4BTdTba0Z3Qfs00FH2Rc",
           "name": "Jenjang SMP",
-          "desc": "Kelas 7 sampai 9, akses 12 bulan",
+          "desc": "Kelas 7 sampai 9, 16 bab",
           "price": 24900
         }
       ]
@@ -40,55 +40,55 @@
         {
           "uid": "bpo_XPrB4ZgEH6e6mZi1lNhA-0Ev",
           "name": "Kelas 1",
-          "desc": "8 bab, akses 12 bulan",
+          "desc": "8 bab",
           "price": 12900
         },
         {
           "uid": "bpo_Omj7MIBY66TSANSFWqyaD5jp",
           "name": "Kelas 2",
-          "desc": "8 bab, akses 12 bulan",
+          "desc": "8 bab",
           "price": 12900
         },
         {
           "uid": "bpo_UsQaXXSL1GF8sKgmcM6RphNA",
           "name": "Kelas 3",
-          "desc": "5 bab, akses 12 bulan",
+          "desc": "5 bab",
           "price": 12900
         },
         {
           "uid": "bpo_6LmuYQniW3HVi63jjVC-uhOe",
           "name": "Kelas 4",
-          "desc": "6 bab, akses 12 bulan",
+          "desc": "6 bab",
           "price": 12900
         },
         {
           "uid": "bpo_ByrX7oHquk-lgLA9UVLoZ3yO",
           "name": "Kelas 5",
-          "desc": "9 bab, akses 12 bulan",
+          "desc": "9 bab",
           "price": 12900
         },
         {
           "uid": "bpo_2kZlBRQnUNl4FoOy3lSKd4FN",
           "name": "Kelas 6",
-          "desc": "4 bab, akses 12 bulan",
+          "desc": "4 bab",
           "price": 12900
         },
         {
           "uid": "bpo_B0P1YDiZsP4-jiqxyfIO_1Nh",
           "name": "Kelas 7",
-          "desc": "6 bab, akses 12 bulan",
+          "desc": "6 bab",
           "price": 12900
         },
         {
           "uid": "bpo_zydG-pat99Sze0OdTH41DKM4",
           "name": "Kelas 8",
-          "desc": "6 bab, akses 12 bulan",
+          "desc": "6 bab",
           "price": 12900
         },
         {
           "uid": "bpo_lqsmK7spBTLxFVktf8V4KxQP",
           "name": "Kelas 9",
-          "desc": "4 bab, akses 12 bulan",
+          "desc": "4 bab",
           "price": 12900
         }
       ]

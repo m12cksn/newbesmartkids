@@ -60,7 +60,7 @@ const nb = s => s.replace(/ /g, " ");
 // 1. Hub: lima pilihan, tautan absolut ke halaman Scalev.
 {
   const { ctx, page } = await open("produk-bagian-hub", 390);
-  const cards = await page.$$eval(".bp-card", a => a.map(x => ({ href: x.getAttribute("href"), h: x.querySelector("h2").textContent, price: x.querySelector(".bp-cp").textContent.replace(/\s+/g, " ").trim() })));
+  const cards = await page.$$eval(".opt", a => a.map(x => ({ href: x.getAttribute("href"), h: x.querySelector("strong").textContent, price: x.querySelector(".op").textContent.replace(/\s+/g, " ").trim() })));
   assert.deepEqual(cards, [
     { href: "https://be-smart-kids.myscalev.com/bagian-semua-kelas", h: "Semua Kelas", price: "Rp49.000" },
     { href: "https://be-smart-kids.myscalev.com/bagian-jenjang", h: "Per Jenjang", price: "mulai Rp24.900" },
@@ -79,8 +79,10 @@ for (const k of keys) {
   const { ctx, page } = await open(`produk-bagian-${k}`, 390);
   const pg = cfg.pages[k];
   assert.equal((await page.textContent("h1")).trim(), pg.title);
-  assert.equal(await page.getAttribute(".bp-back", "href"), "https://be-smart-kids.myscalev.com/besmartkids-pilih-bagian");
-  assert.ok((await page.$$(".bp-list li")).length >= 3, `${k}: daftar isi`);
+  assert.equal(await page.getAttribute(".back", "href"), "https://be-smart-kids.myscalev.com/besmartkids-pilih-bagian");
+  assert.ok((await page.$$(".pts li")).length >= 2, `${k}: daftar isi`);
+  const tinggi = await page.evaluate(() => document.documentElement.scrollHeight);
+  assert.ok(tinggi < 1800, `${k}: halaman terlalu panjang di ponsel (${tinggi}px)`);
   const opts = await page.$$eval("#co-pkgs .co-opt .n", e => e.map(x => x.textContent.trim()));
   assert.deepEqual(opts, pg.pkgs.map(p => p.name), `${k}: pilihan paket`);
   assert.equal(await page.$$eval("#co-pkgs input:checked", e => e.length), 1);
@@ -98,11 +100,14 @@ for (const k of keys) {
   assert.equal(order.paymentMethod, "qris");
   const teks = await page.evaluate(() => document.body.innerText);
   assert.ok(!/4\.8\/5|1\.200\+|10\.000\+|Garansi|promo|Promo/.test(teks), `${k}: klaim karangan atau sisa promo`);
-  if (k === "tka") assert.ok(/bukan produk resmi/.test(teks), "keterangan bukan produk resmi TKA");
+  if (k === "tka") assert.ok(/bukan produk resmi/i.test(teks), "keterangan bukan produk resmi TKA");
   if (k === "kelas") {
-    const n = await page.$$eval(".bp-acc details", d => d.length); assert.equal(n, 9 + 3);
-    await page.locator(".bp-acc details").first().locator("summary").click();
-    assert.ok((await page.locator(".bp-acc details").first().locator("li").count()) >= 5, "daftar bab Kelas 1");
+    assert.equal(await page.$$eval(".more > details.row", d => d.length), 4);
+    assert.equal(await page.$$eval(".kl details", d => d.length), 9);
+    await page.locator(".more > details.row > summary").first().click();
+    await page.locator(".kl details > summary").first().click();
+    assert.ok((await page.locator(".kl details").first().locator("li").count()) >= 5, "daftar bab Kelas 1");
+    assert.equal(await page.$$eval("#co-pkgs.co-grid .co-opt", e => e.length), 9, "pilih kelas berupa kisi 3 kolom");
   }
   await ctx.close();
 }
@@ -117,6 +122,21 @@ for (const k of keys) {
   await page.click("#co-btn");
   assert.match(await page.textContent("#co-err"), /WhatsApp/);
   assert.equal(await page.evaluate(() => window.__orders.length), 0);
+  await ctx.close();
+}
+
+// 3b. Desktop: panel hijau di kiri, form di kanan, tombol pesan terlihat tanpa gulir (satu layar).
+for (const k of keys) {
+  const { ctx, page } = await open(`produk-bagian-${k}`, 1280, 800);
+  const side = await page.locator(".side").boundingBox(), form = await page.locator("#bsk-co").boundingBox();
+  assert.ok(side.x === 0 && form.x > side.x + side.width, `${k}: tata letak dua kolom`);
+  if (k !== "kelas") { const b = await page.locator("#co-btn").boundingBox(); assert.ok(b.y + b.height <= 800, `${k}: tombol pesan di luar layar pertama (${Math.round(b.y + b.height)})`); }
+  await ctx.close();
+}
+{
+  const { ctx, page } = await open("produk-bagian-hub", 1280, 800);
+  const h = await page.evaluate(() => document.documentElement.scrollHeight);
+  assert.ok(h <= 800, `hub: satu layar di desktop (${h}px)`);
   await ctx.close();
 }
 
