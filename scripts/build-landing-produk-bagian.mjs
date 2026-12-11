@@ -101,12 +101,12 @@ function formHtml(k) {
   const grid = P[k].pkgs.length > 3 ? " co-grid" : "";
   return `<form class="fcard" id="bsk-co" novalidate>
 <div class="fh"><h2>Pesan sekarang</h2><p>Akun dikirim lewat WhatsApp maksimal 1 × 24 jam setelah pembayaran.</p></div>
-${multi ? `<p class="st">${k === "jenjang" ? "Pilih jenjang" : "Pilih kelas"}</p>` : ""}<div id="co-pkgs" class="${grid.trim()}" role="radiogroup" aria-label="Pilihan"></div>
-<p class="st">Data orang tua</p>
+${multi ? `<p class="st"><b class="sn">1</b>${k === "jenjang" ? "Pilih jenjang" : "Pilih kelas"}</p>` : ""}<div id="co-pkgs" class="${grid.trim()}" role="radiogroup" aria-label="Pilihan"></div>
+<p class="st"><b class="sn">${multi ? 2 : 1}</b>Data orang tua</p>
 <div class="two"><label class="f">Nama lengkap<input name="name" autocomplete="name" required></label>
 <label class="f">No. WhatsApp<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="081234567890" required></label></div>
 <label class="f" id="co-email" hidden>Email (isi jika diminta)<input name="email" type="email" autocomplete="email" placeholder="nama@email.com"></label>
-<p class="st">Pembayaran</p>
+<p class="st"><b class="sn">${multi ? 3 : 2}</b>Pembayaran</p>
 <div id="co-pay" role="radiogroup" aria-label="Metode pembayaran"><p class="muted">Memuat metode pembayaran…</p></div>
 <div class="sum" aria-live="polite"><div id="co-lines"></div><div id="co-fees"></div><div class="co-row co-total"><span>Total</span><span id="co-total">–</span></div></div>
 <p class="err" id="co-err" role="alert" hidden></p>
@@ -125,9 +125,9 @@ function detailBody(k) {
 }
 
 function hubBody() {
-  const rows = ORDER.map(k => {
+  const rows = ORDER.map((k, i) => {
     const p = P[k];
-    return `<a class="opt" href="${BASE}${p.slug}"><span class="ot"><strong>${esc(p.title)}</strong><span>${esc(p.hub)}</span></span><span class="op">${p.pkgs.length > 1 ? "<small>mulai</small> " : ""}${rupiah(p.price)}</span>${ico("right", 20)}</a>`;
+    return `<a class="opt${i === 0 ? " top" : ""}" href="${BASE}${p.slug}"><span class="ot"><strong>${esc(p.title)}</strong><span>${esc(p.hub)}</span>${i === 0 ? `<em class="rec">Paling lengkap</em>` : ""}</span><span class="op">${p.pkgs.length > 1 ? "<small>mulai</small> " : ""}${rupiah(p.price)}</span>${ico("right", 20)}</a>`;
   }).join("");
   return `${sprite}<div class="pg">${side(`<div class="ttl"><h1>Pilih bagian BeSmartKids</h1><p class="lead">Matematika interaktif Kelas 1 sampai 9. Pilih yang anak butuhkan, bayar sekali, akses 12 bulan.</p></div>${video}`, false)}
 <main class="main hub"><h2 class="hh">Lima pilihan</h2><nav class="opts" aria-label="Pilihan bagian">${rows}</nav><p class="note">Akun dikirim lewat WhatsApp maksimal 1 × 24 jam setelah pembayaran diterima.</p>${foot}</main></div>`;
@@ -159,7 +159,7 @@ if (/bskRecoveryDeadline|sticky|onScroll|data-pick/.test(co)) throw new Error("S
 
 const extraCss = `
 /* BeSmartKids: halaman Pilih Bagian dan halaman produk. Berdiri sendiri, tidak memakai paket-belajar.css. */
-:root{--g:#18785a;--gd:#0f4f3b;--gg:#14614a;--y:#facc6b;--ink:#10261e;--mut:#4d6258;--line:#d3e3da;--bg:#f5faf7;--soft:#e8f4ee;--bad:#b42318}
+:root{--g:#18785a;--gd:#0f4f3b;--gg:#14614a;--y:#facc6b;--ink:#10261e;--mut:#4d6258;--line:#d3e3da;--bg:#fdf6e3;--cream:#fdf6e3;--soft:#e8f4ee;--bad:#b42318}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;font-size:16px;line-height:1.55}
 #bsk-app,#bsk-app *{box-sizing:border-box}
@@ -173,19 +173,20 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-u
 .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#fff;font-weight:600;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
 .ttl{grid-area:ttl}
 .side h1{font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.08;font-weight:800;letter-spacing:-.025em}
-.price{margin-top:8px;font-size:.88rem;color:#cfeade}
-.price strong{font-size:1.7rem;line-height:1;font-weight:800;color:var(--y);letter-spacing:-.02em}
+.price{margin-top:12px;display:inline-block;padding:8px 14px 9px;border-radius:12px;background:var(--y);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.2}
+.price strong{display:inline;font-size:1.75rem;line-height:1;font-weight:800;letter-spacing:-.03em}
 .lead{margin-top:8px;font-size:.95rem;color:#e6f5ee;max-width:42ch}
-.vis{grid-area:vis;display:block;width:112px;height:112px;border-radius:12px;background:var(--gg);object-fit:cover}
+.vis{grid-area:vis;display:block;width:112px;height:112px;border-radius:14px;background:var(--gg);object-fit:cover;box-shadow:0 0 0 3px rgba(250,204,107,.9)}
 .pts{grid-area:pts;list-style:none;padding:0;display:grid;gap:6px;font-size:.88rem;color:#e6f5ee}
 .pts li{display:flex;gap:8px;align-items:flex-start}
 .pts svg{flex-shrink:0;margin-top:3px;color:var(--y)}
 .main{padding:20px 16px 32px;max-width:720px;margin:0 auto}
-.fcard{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:18px 16px}
-.fh h2{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.fcard{background:#fff;border:0;border-radius:16px;padding:20px 16px 16px;box-shadow:0 1px 0 rgba(16,38,30,.06),0 12px 32px -12px rgba(16,38,30,.22)}
+.fh h2{font-size:1.4rem;font-weight:800;letter-spacing:-.015em}
 .fh p{font-size:.85rem;color:var(--mut);margin-top:2px}
 .fh{margin-bottom:4px}
-.st{margin:20px 0 8px;font-size:.88rem;font-weight:700}
+.st{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-size:1rem;font-weight:700}
+.sn{display:inline-grid;place-items:center;flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;font-size:.8rem;font-weight:700}
 #co-pkgs{display:grid;gap:8px}
 .co-opt{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
 .co-opt.on{border-color:var(--g);background:var(--soft)}
@@ -214,17 +215,18 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-u
 #co-more[hidden]{display:none}
 .co-toggle{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--g);font:inherit;font-weight:700;font-size:.88rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .muted{font-size:.85rem;color:var(--mut)}
-.sum{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1.5px solid var(--line);font-size:.88rem}
+.sum{margin-top:18px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:.88rem}
 .co-row{display:flex;justify-content:space-between;gap:12px}
-.co-total{margin-top:6px;padding-top:6px;border-top:1.5px solid var(--line);font-weight:800;font-size:1rem}
+.co-total{margin-top:6px;padding-top:8px;border-top:1.5px solid var(--line);font-weight:800;font-size:1.35rem;color:var(--gd)}
 .err{margin-top:12px;color:var(--bad);font-size:.88rem;font-weight:600}
-.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:14px;padding:12px 16px;border:0;border-radius:10px;background:var(--y);color:var(--ink);font:inherit;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 3px 0 #c99a2e}
-.cta:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #c99a2e}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:16px;padding:12px 16px;border:0;border-radius:12px;background:var(--g);color:#fff;font:inherit;font-weight:800;font-size:1.08rem;cursor:pointer;box-shadow:0 0 0 5px #fff,0 8px 20px -6px rgba(15,79,59,.6)}
+.cta:hover:not(:disabled){background:var(--gd)}
+.cta:active:not(:disabled){transform:translateY(2px)}
 .cta:disabled{opacity:.6;cursor:not-allowed}
 .secure{margin-top:10px;font-size:.76rem;color:var(--mut);text-align:center}
 .secure svg{display:inline;vertical-align:-2px}
-.more{margin-top:20px;border-top:1.5px solid var(--line)}
-.row{border-bottom:1.5px solid var(--line)}
+.more{margin-top:20px;border-top:1.5px solid #e6d9b3}
+.row{border-bottom:1.5px solid #e6d9b3}
 .row>summary,.kl summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 2px;font-weight:600;font-size:.92rem;cursor:pointer;list-style:none}
 .row>summary::-webkit-details-marker,.kl summary::-webkit-details-marker{display:none}
 .row>summary svg,.kl summary svg{margin-left:auto;flex-shrink:0;transition:transform .2s}
@@ -236,9 +238,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-u
 .kl summary span{font-weight:400;font-size:.8rem;color:var(--mut)}
 .kl ol{padding:0 0 10px 22px;display:grid;gap:3px;font-size:.88rem;color:var(--mut)}
 .hh{font-size:1.25rem;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
-.opts{display:grid;border-top:1.5px solid var(--line)}
-.opt{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:4px 12px;align-items:center;padding:14px 2px;border-bottom:1.5px solid var(--line);text-decoration:none;color:var(--ink);min-height:64px}
-.opt:hover{background:var(--soft)}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:4px 12px;align-items:center;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:0 1px 0 rgba(16,38,30,.06);text-decoration:none;color:var(--ink);min-height:68px}
+.opt:hover{box-shadow:0 0 0 2px var(--g)}
+#bsk-app .opt.top{background:var(--gg);color:#fff;padding:18px 16px}
+.opt.top .ot span,.opt.top .op small{color:#d6efe4}
+.opt.top .op{color:var(--y);font-size:1.25rem}
+.opt.top svg{color:#fff}
+.rec{justify-self:start;margin-top:6px;padding:1px 9px;border-radius:99px;background:var(--y);color:var(--ink);font-size:.72rem;font-style:normal;font-weight:700}
 .ot{display:grid;gap:1px}
 .ot strong{font-size:1.05rem;font-weight:700}
 .ot span{font-size:.82rem;color:var(--mut);line-height:1.4}
@@ -251,18 +258,20 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-u
 @media(max-width:359px){.side{grid-template-columns:minmax(0,1fr) 84px}.vis{width:84px;height:84px}.side h1{font-size:1.75rem}}
 @media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
 @media(min-width:900px){
+ .cta{position:sticky;bottom:12px;z-index:2}
  .pg{display:grid;grid-template-columns:minmax(360px,5fr) 7fr}
  .side{position:sticky;top:0;height:100vh;padding:32px 40px 40px;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;grid-template-areas:"nav" "ttl" "vis" "pts";align-items:start;gap:24px}
  .side h1{font-size:clamp(2.4rem,3.6vw,3.4rem)}
  .price strong{font-size:2.2rem}
  .lead{font-size:1.02rem}
- .vis{width:min(100%,300px);height:auto;aspect-ratio:1;align-self:center;justify-self:start;border-radius:16px}
+ .vis{width:min(100%,380px);height:auto;aspect-ratio:1;align-self:center;justify-self:start;border-radius:22px;box-shadow:0 0 0 4px rgba(250,204,107,.9)}
  .pts{font-size:.92rem}
  .main{padding:48px 48px 48px;margin:0;max-width:none}
  .main>*{max-width:600px;margin-left:auto;margin-right:auto}
  .main.hub{display:flex;flex-direction:column;justify-content:center;min-height:100vh}
  .main.hub>*{width:100%}
- .opt{padding:20px 4px}
+ .opt{padding:20px 22px}
+ .opt.top{padding:24px 22px}
  .fcard{padding:24px}
  .hh{font-size:1.5rem}
 }
