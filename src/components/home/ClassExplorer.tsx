@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ClassCardArt } from "./ClassCardArt";
-import { classes, phases, type Phase } from "./home-data";
+import { shownClasses as classes, shownPhases as phases, type Phase } from "./home-data";
 
 export function ClassExplorer({ counts }: { counts: Record<number, number> }) {
   const [activePhase, setActivePhase] = useState<Phase>("Semua kelas");

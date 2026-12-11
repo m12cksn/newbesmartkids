@@ -14,6 +14,7 @@ import "./affiliate-page.css";
 
 export const metadata: Metadata = {
   title: "Program affiliate",
+  robots: { index: false },
   description: `Bagikan link BeSmartKids dan dapatkan komisi sampai ${rupiah(AFF_COMMISSION_KELUARGA)} per penjualan. Cair ke e-wallet mulai ${rupiah(AFF_MIN_PAYOUT)}.`,
 };
 

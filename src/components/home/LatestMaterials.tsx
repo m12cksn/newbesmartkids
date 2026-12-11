@@ -1,13 +1,13 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { materials } from "@/data/materials";
-import { classes } from "./home-data";
+import { MAX_SHOWN_CLASS, shownClasses as classes } from "./home-data";
 import { ArrowRight } from "lucide-react";
 import { TopicIcon } from "./TopicIcon";
 
 /** Materi terbaru: daftar materi di materials.ts sudah tersusun dari yang terbaru. */
 export function LatestMaterials() {
-  const latest = materials.slice(0, 6);
+  const latest = materials.filter(m => m.classId <= MAX_SHOWN_CLASS).slice(0, 6);
   return (
     <section id="materi-terbaru" aria-labelledby="materi-terbaru-title" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-16 sm:px-8 sm:py-20">
       <div className="bsk-reveal flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
