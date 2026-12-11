@@ -4,15 +4,15 @@ import { LegalPage } from "@/components/legal/LegalPage";
 export const metadata: Metadata = { title: "Syarat Layanan", description: "Aturan pemakaian BeSmartKids: paket, akun, masa aktif, pembayaran, dan penggunaan materi." };
 
 export default function Page() {
-  return <LegalPage title="Syarat Layanan" updated="13 November 2026"
+  return <LegalPage title="Syarat Layanan" updated="11 Desember 2026"
     intro="Syarat ini berlaku untuk semua orang yang memakai BeSmartKids, termasuk siswa dan orang tua yang membeli paket. Dengan membeli paket atau masuk ke akun, Anda menyetujui syarat di bawah ini."
     sections={[
-      { id: "layanan", title: "Layanan", body: <p>BeSmartKids menyediakan materi matematika interaktif, latihan, evaluasi, latihan harian, dan laporan belajar untuk kelas 1 sampai 12. Bab pertama setiap kelas boleh dicoba gratis. Video pembelajaran sebagian masih disiapkan dan akan ditambahkan bertahap.</p> },
+      { id: "layanan", title: "Layanan", body: <p>BeSmartKids menyediakan materi matematika interaktif, latihan, evaluasi, latihan harian, dan laporan belajar untuk kelas 1 sampai 9. Bab pertama setiap kelas boleh dicoba gratis. Video pembelajaran sebagian masih disiapkan dan akan ditambahkan bertahap.</p> },
       { id: "paket", title: "Paket dan masa aktif", body: <ul>
-        <li>Paket Jenjang berisi 1 akun dan membuka semua bab di satu jenjang (SD kelas 1–6, SMP kelas 7–9, atau SMA kelas 10–12) selama 12 bulan sejak diaktifkan.</li><li>Paket Keluarga berisi 2 akun dan membuka semua bab di semua kelas selama 12 bulan sejak diaktifkan.</li><li>Pembayaran dilakukan melalui Scalev. Username dan PIN dikirim lewat WhatsApp setelah pembayaran diterima.</li>
+        <li>Setiap pilihan berisi 1 akun dan berlaku 12 bulan sejak diaktifkan: Semua Kelas (semua bab kelas 1–9), Per Jenjang (SD kelas 1–6 atau SMP kelas 7–9), Per Kelas (semua bab di satu kelas), Simulasi TKA, atau Latihan Soal Harian.</li><li>Paket yang dibeli sebelum pilihan ini berlaku tetap aktif sesuai isi dan masa aktifnya.</li><li>Pembayaran dilakukan melalui Scalev. Username dan PIN dikirim lewat WhatsApp setelah pembayaran diterima.</li>
         <li>Jika paket diperpanjang sebelum berakhir, masa aktif baru dihitung setelah masa aktif lama habis.</li><li>Setelah masa aktif berakhir, akun tetap dapat masuk dan riwayat belajar tetap tersimpan, tetapi bab berbayar terkunci kembali.</li></ul> },
       { id: "pembayaran", title: "Pembayaran", body: <>
-        <p>Harga paket diinformasikan oleh admin sebelum pembelian. Akun dan PIN dikirim setelah pembayaran diterima.</p>
+        <p>Harga setiap pilihan tercantum di halaman pembelian Scalev sebelum membayar. Akun dan PIN dikirim setelah pembayaran diterima.</p>
         <p>Jika paket belum aktif dalam 1 × 24 jam setelah pembayaran, hubungi admin. Pengembalian dana dapat diajukan dalam 7 hari sejak paket aktif jika materi kelas yang dibeli tidak dapat dibuka karena masalah dari pihak kami.</p></> },
       { id: "akun", title: "Akun dan PIN", body: <ul>
         <li>Satu akun untuk satu siswa. Akun dapat dipakai di paling banyak dua perangkat sekaligus; masuk di perangkat ketiga akan mengeluarkan perangkat yang paling lama.</li>
