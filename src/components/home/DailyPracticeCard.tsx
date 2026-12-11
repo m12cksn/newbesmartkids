@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 
-const practices = [
+export const practices = [
   { title: "Mastering Penjumlahan & Pengurangan", symbols: ["+", "−"], sample: "48 + ? = 75", href: "/mastering-penjumlahan-pengurangan/level-1", button: "Latihan penjumlahan & pengurangan" },
   { title: "Mastering Perkalian & Pembagian", symbols: ["×", "÷"], sample: "? × 6 = 42", href: "/mastering-perkalian-pembagian/level-1", button: "Mulai latihan harian" },
   { title: "Berhitung Bersusun", symbols: ["+", "×"], sample: "47 + 38 = 85", href: "/mastering-berhitung-bersusun", button: "Latihan berhitung bersusun", text: "Tambah, kurang, kali, bagi, dan soal cerita bersusun. Tujuh soal per jenis setiap hari." },

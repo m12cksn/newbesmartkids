@@ -7,7 +7,7 @@ export function TkaSimulationCard() {
       <div className="mx-auto grid max-w-7xl items-center gap-8 rounded-3xl bg-success/5 p-6 sm:p-10 lg:grid-cols-[1fr_auto]">
         <div>
           <h2 id="tka-card-title" className="text-3xl font-extrabold sm:text-4xl">Coba Simulasi TKA SMP</h2>
-          <p className="mt-3 max-w-2xl leading-7 text-base-content/70">30 soal orisinal untuk tiap indikator, dengan timer, pembahasan, dan laporan progres. Paket soal berganti setiap 10 hari. Untuk pemilik paket SMP atau paket Keluarga.</p>
+          <p className="mt-3 max-w-2xl leading-7 text-base-content/70">30 soal orisinal untuk tiap indikator, dengan timer, pembahasan, dan laporan progres. Paket soal berganti setiap 10 hari. Termasuk dalam paket Simulasi TKA.</p>
           <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold text-base-content/70">
             <span className="inline-flex items-center gap-2"><ClipboardCheck className="size-4 text-success" aria-hidden="true" />30 soal, tiga bentuk soal</span>
             <span className="inline-flex items-center gap-2"><Clock3 className="size-4 text-success" aria-hidden="true" />75 menit latihan</span>

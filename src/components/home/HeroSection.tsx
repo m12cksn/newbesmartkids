@@ -1,5 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { materials } from "@/data/materials";
+import { accessUrl } from "@/lib/packages";
+import { practices } from "./DailyPracticeCard";
 import { HeroPlayground } from "./HeroPlayground";
 import { MathOrnaments } from "./MathOrnaments";
 
@@ -21,7 +23,7 @@ export function HeroSection() {
             </span>
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-8 text-base-content/65">
-            Video singkat, peraga yang bisa digeser dan diketuk, serta latihan bertahap. Anak memahami konsep, bukan hanya menghafal jawaban.
+            Peraga yang bisa digeser dan diketuk, serta latihan bertahap. Anak memahami konsep, bukan hanya menghafal jawaban.
           </p>
           <div className="mt-6 flex items-center gap-3 text-base font-bold text-base-content/70">
             <span>Hari ini:</span>
@@ -38,8 +40,12 @@ export function HeroSection() {
             </a>
             <a href="#latihan-harian" className="btn btn-outline btn-success btn-lg">Latihan harian</a>
           </div>
+          <p className="mt-4 text-sm text-base-content/65">
+            Bab pertama setiap kelas bisa dicoba gratis tanpa akun. Untuk membuka semua bab,{" "}
+            <a href={accessUrl()} target="_blank" rel="noopener noreferrer" className="link font-semibold text-success">lihat paket belajar</a>.
+          </p>
           <dl className="mt-10 grid max-w-md grid-cols-3 gap-3 text-center">
-            {[[String(materials.length), "materi interaktif"], ["2", "latihan harian"], ["3", "level per latihan"]].map(([n, label]) => (
+            {[[String(materials.length), "materi interaktif"], [String(practices.length), "latihan harian"], ["3", "level per latihan"]].map(([n, label]) => (
               <div key={label} className="rounded-box border border-base-300 bg-base-100 px-2 py-3">
                 <dt className="sr-only">{label}</dt>
                 <dd className="text-2xl font-extrabold text-success">{n}</dd>

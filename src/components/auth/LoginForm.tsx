@@ -41,7 +41,12 @@ export function LoginForm({ next, reason, classId, product = null }: { next: str
     </div>
     {reason === "paket" && <p role="alert" className="mt-5 rounded-xl bg-warning/15 p-3 text-sm">Akun Anda belum memiliki paket {classId ? `Kelas ${classId}` : product === "tka" ? "Simulasi TKA" : product === "harian" ? "Latihan Soal Harian" : "untuk halaman ini"}. <a href={accessUrl()} target="_blank" rel="noopener noreferrer" className="link font-semibold">Dapatkan akses</a> untuk bagian ini, atau masuk dengan akun lain.</p>}
     {reason === "admin" && <p role="alert" className="mt-5 rounded-xl bg-warning/15 p-3 text-sm">Halaman ini hanya untuk admin.</p>}
-    {reason === null && classId && <p className="mt-5 rounded-xl bg-info/10 p-3 text-sm">Bab ini termasuk paket Kelas {classId}. Bab pertama setiap kelas dapat dicoba tanpa akun.</p>}
+    {reason === null && classId && <div className="mt-5 rounded-2xl border border-success/30 bg-success/5 p-4 text-center">
+      <p className="font-bold">Bab ini termasuk paket Kelas {classId}.</p>
+      <p className="mt-1 text-sm text-base-content/70">Bab pertama setiap kelas bisa dicoba gratis. Buka semua bab dengan paket belajar: bayar sekali, akses 12 bulan.</p>
+      <a href={accessUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-success mt-3 h-12 w-full rounded-xl text-base">Lihat paket belajar</a>
+      <p className="mt-3 text-xs text-base-content/60">Sudah punya akun? Masuk di bawah.</p>
+    </div>}
     <form onSubmit={submit} className="mt-6 space-y-4">
       <div>
         <label htmlFor="login-username" className="mb-1.5 block text-sm font-semibold">Username</label>
