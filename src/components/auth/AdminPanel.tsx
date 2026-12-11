@@ -4,18 +4,18 @@ import { BarChart3, BellRing, Copy, HandCoins, FileText, KeyRound, LogOut, Messa
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { fmtDate } from "./AccountPanel";
-import { classesLabel, reminderMessage, reminders, renewDate, whenText } from "@/lib/renewal";
+import { classesLabel, pkgLabel, reminderMessage, reminders, renewDate, whenText } from "@/lib/renewal";
 import { OrderForm } from "./OrderForm";
 import { resetPinMessage, welcomeMessage } from "@/lib/welcome-message";
 
-type Ent = { id: string; package: "kelas" | "semua"; classId: number | null; startsAt: string; expiresAt: string };
+type Ent = { id: string; package: "kelas" | "semua" | "tka" | "harian"; classId: number | null; startsAt: string; expiresAt: string };
 type Account = { id: string; username: string; displayName: string; phone: string; note: string; role: string; disabled: boolean; createdAt: string; entitlements: Ent[]; devices: number };
-type Pkg = { package: "kelas" | "semua"; classId: number };
+type Pkg = { package: "kelas" | "semua" | "tka" | "harian"; classId: number };
 const CLASSES = Array.from({ length: 12 }, (_, i) => i + 1);
 
 /** Kelas yang berakhir pada tanggal sama digabung, misalnya "Kelas 1–6 s.d. 14 November 2027". */
 const groupEnts = (es: Ent[]) => { const g = new Map<string, Ent[]>(); for (const e of es) { const k = `${e.package}-${e.expiresAt.slice(0, 10)}`; g.set(k, [...(g.get(k) ?? []), e]); }
-  return [...g.values()].map(x => `${x[0].package === "semua" ? "Semua kelas" : classesLabel(x.map(e => e.classId!))} s.d. ${fmtDate(x[0].expiresAt)}`); };
+  return [...g.values()].map(x => `${x[0].package === "kelas" ? classesLabel(x.map(e => e.classId!)) : pkgLabel(x[0])} s.d. ${fmtDate(x[0].expiresAt)}`); };
 const activeEnts = (a: Account) => a.entitlements.filter(e => new Date(e.expiresAt) > new Date());
 const suggest = (name: string) => { const base = name.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "").slice(0, 12) || "siswa"; return `${base.length < 3 ? base + "bsk" : base}${Math.floor(100 + Math.random() * 900)}`; };
 const waPhone = (p: string) => { const d = p.replace(/\D/g, ""); return d.startsWith("0") ? `62${d.slice(1)}` : d; };
@@ -32,6 +32,8 @@ function PackagePicker({ value, set, idPrefix }: { value: Pkg; set: (p: Pkg) => 
     <label className="flex items-center gap-2 text-sm"><input type="radio" className="radio radio-success radio-sm" name={`${idPrefix}-pkg`} checked={value.package === "kelas"} onChange={() => set({ ...value, package: "kelas" })} />1 kelas, 1 tahun
       <select aria-label="Kelas" className="select select-bordered select-sm" value={value.classId} disabled={value.package !== "kelas"} onChange={e => set({ ...value, classId: Number(e.target.value) })}>{CLASSES.map(c => <option key={c} value={c}>Kelas {c}</option>)}</select></label>
     <label className="flex items-center gap-2 text-sm"><input type="radio" className="radio radio-success radio-sm" name={`${idPrefix}-pkg`} checked={value.package === "semua"} onChange={() => set({ ...value, package: "semua" })} />Semua kelas, 1 tahun</label>
+    <label className="flex items-center gap-2 text-sm"><input type="radio" className="radio radio-success radio-sm" name={`${idPrefix}-pkg`} checked={value.package === "tka"} onChange={() => set({ ...value, package: "tka" })} />Simulasi TKA, 1 tahun</label>
+    <label className="flex items-center gap-2 text-sm"><input type="radio" className="radio radio-success radio-sm" name={`${idPrefix}-pkg`} checked={value.package === "harian"} onChange={() => set({ ...value, package: "harian" })} />Latihan Soal Harian, 1 tahun</label>
   </fieldset>;
 }
 
@@ -96,7 +98,7 @@ export function AdminPanel() {
       const { parent, ...fields } = form;
       const r = await call<{ error?: string; username: string; pin: string; account: Account }>({ action: "create", ...fields, username, ...pkg });
       if (r.error) return r.error === "taken" ? "Username sudah dipakai. Ganti username." : "Username hanya boleh huruf kecil, angka, titik, garis bawah atau strip (3–32 karakter).";
-      setCreds({ username: r.username, pin: r.pin, phone: form.phone, text: welcomeMessage({ buyer: parent || form.displayName, packageName: pkg.package === "semua" ? "Paket Semua Kelas BeSmartKids" : `Paket Kelas ${pkg.classId} BeSmartKids`, access: pkg.package === "semua" ? "Akses semua materi Kelas 1–12" : `Akses Materi Kelas ${pkg.classId}`, months: 12, accounts: [{ displayName: form.displayName, username: r.username, pin: r.pin }] }) });
+      setCreds({ username: r.username, pin: r.pin, phone: form.phone, text: welcomeMessage({ buyer: parent || form.displayName, packageName: pkg.package === "semua" ? "Paket Semua Kelas BeSmartKids" : pkg.package === "tka" ? "Simulasi TKA BeSmartKids" : pkg.package === "harian" ? "Latihan Soal Harian BeSmartKids" : `Paket Kelas ${pkg.classId} BeSmartKids`, access: pkg.package === "semua" ? "Akses semua materi Kelas 1–9" : pkg.package === "tka" ? "Akses Simulasi TKA Matematika SMP" : pkg.package === "harian" ? "Akses Latihan Soal Harian" : `Akses Materi Kelas ${pkg.classId}`, months: 12, accounts: [{ displayName: form.displayName, username: r.username, pin: r.pin }] }) });
       setList(l => [r.account, ...(l ?? [])]);
       setForm({ displayName: "", parent: "", phone: "", username: "", note: "" });
     });

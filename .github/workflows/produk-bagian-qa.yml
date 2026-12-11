@@ -1,0 +1,44 @@
+name: Produk Bagian QA
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+jobs:
+  produk-bagian:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SUPABASE_URL: http://127.0.0.1:54329
+      SUPABASE_PUBLISHABLE_KEY: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npx eslint src/proxy.ts src/lib/access-rules.ts src/lib/packages.ts src/lib/renewal.ts src/components/auth src/app/api/admin src/app/masuk scripts/smoke-produk-akses.mjs scripts/build-landing-produk-bagian.mjs scripts/smoke-landing-produk-bagian.mjs
+      - run: npm run build
+      - run: npm install --no-save playwright
+      - run: npx playwright install chromium
+      - name: Landing Scalev (hub dan 5 halaman produk)
+        run: CHAPTER_SCREENSHOTS=/tmp/produk-bagian-screenshots node scripts/smoke-landing-produk-bagian.mjs
+      - name: Akses per produk
+        run: |
+          node scripts/mock-supabase-auth.mjs > /tmp/mock.log 2>&1 &
+          npm run start -- --hostname 127.0.0.1 > /tmp/next-produk.log 2>&1 &
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:3000/ > /dev/null; then break; fi
+            sleep 2
+          done
+          CHAPTER_SCREENSHOTS=/tmp/produk-akses-screenshots node scripts/smoke-produk-akses.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: produk-bagian-screenshots
+          path: |
+            /tmp/produk-bagian-screenshots
+            /tmp/produk-akses-screenshots
+          if-no-files-found: ignore

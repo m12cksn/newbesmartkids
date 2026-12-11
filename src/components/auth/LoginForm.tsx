@@ -12,7 +12,7 @@ const messages: Record<string, string> = {
   disabled: "Login belum aktif di server ini.",
 };
 
-export function LoginForm({ next, reason, classId }: { next: string; reason: "paket" | "admin" | null; classId: number | null }) {
+export function LoginForm({ next, reason, classId, product = null }: { next: string; reason: "paket" | "admin" | null; classId: number | null; product?: "tka" | "harian" | null }) {
   // Bangunkan server login selagi pengguna mengetik, agar tombol Masuk tidak menunggu server menyala.
   useEffect(() => { fetch("/api/masuk", { method: "GET", cache: "no-store" }).catch(() => {}); }, []);
   const [username, setUsername] = useState("");
@@ -39,7 +39,7 @@ export function LoginForm({ next, reason, classId }: { next: string; reason: "pa
       <h1 className="mt-4 text-2xl font-extrabold sm:text-3xl">Halo, Ayo Belajar!</h1>
       <p className="mt-2 text-sm text-base-content/70">Masuk dengan username dan PIN dari admin.</p>
     </div>
-    {reason === "paket" && <p role="alert" className="mt-5 rounded-xl bg-warning/15 p-3 text-sm">Akun Anda belum memiliki paket {classId ? `Kelas ${classId}` : "untuk halaman ini"}. <a href={accessUrl()} target="_blank" rel="noopener noreferrer" className="link font-semibold">Dapatkan akses</a> untuk kelas ini, atau masuk dengan akun lain.</p>}
+    {reason === "paket" && <p role="alert" className="mt-5 rounded-xl bg-warning/15 p-3 text-sm">Akun Anda belum memiliki paket {classId ? `Kelas ${classId}` : product === "tka" ? "Simulasi TKA" : product === "harian" ? "Latihan Soal Harian" : "untuk halaman ini"}. <a href={accessUrl()} target="_blank" rel="noopener noreferrer" className="link font-semibold">Dapatkan akses</a> untuk bagian ini, atau masuk dengan akun lain.</p>}
     {reason === "admin" && <p role="alert" className="mt-5 rounded-xl bg-warning/15 p-3 text-sm">Halaman ini hanya untuk admin.</p>}
     {reason === null && classId && <p className="mt-5 rounded-xl bg-info/10 p-3 text-sm">Bab ini termasuk paket Kelas {classId}. Bab pertama setiap kelas dapat dicoba tanpa akun.</p>}
     <form onSubmit={submit} className="mt-6 space-y-4">

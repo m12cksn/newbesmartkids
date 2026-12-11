@@ -14,6 +14,11 @@ add("hampirhabis", "222222", { displayName: "Rara", entitlements: [{ id: randomU
 add("sudahhabis", "333333", { displayName: "Bimo", entitlements: [{ id: randomUUID(), package: "kelas", classId: 4, startsAt: days(-375), expiresAt: days(-10) }] });
 add("masihlama", "444444", { displayName: "Citra", entitlements: [{ id: randomUUID(), package: "kelas", classId: 6, startsAt: days(-10), expiresAt: days(200) }] });
 for (const [i, u] of ["siswasmp", "siswasmp2", "siswasmp3", "siswasmp4"].entries()) add(u, "555555", { displayName: `Dika ${i + 1}`, entitlements: [7, 8, 9].map(c => ({ id: randomUUID(), package: "kelas", classId: c, startsAt: days(-5), expiresAt: days(300) })) });
+// Produk terpisah: Simulasi TKA dan Latihan Soal Harian. Siswa SMP lama (grandfather) mendapat keduanya.
+for (const u of ["siswasmp", "siswasmp2", "siswasmp3", "siswasmp4"]) accounts.get(u).entitlements.push(ent("tka"), ent("harian"));
+add("hanyatka", "666666", { displayName: "Tika", entitlements: [ent("tka")] });
+add("hanyaharian", "777777", { displayName: "Hari", entitlements: [ent("harian")] });
+add("semuakelas", "888888", { displayName: "Sema", entitlements: [ent("semua")] });
 accounts.get("hampirhabis").phone = "081234567890"; accounts.get("sudahhabis").phone = "081298765432";
 const byId = id => [...accounts.values()].find(a => a.id === id);
 const pub = a => ({ id: a.id, username: a.username, displayName: a.displayName, phone: a.phone, note: a.note, role: a.role, disabled: a.disabled, createdAt: a.createdAt, entitlements: a.entitlements, devices: [...sessions.values()].filter(s => s.username === a.username).length });
@@ -34,7 +39,7 @@ const fns = {
     return { token, role: a.role };
   },
   bsk_session: ({ p_token }) => { const a = who(p_token); if (!a) return null; const live = a.entitlements.filter(e => new Date(e.expiresAt) > new Date());
-    return { username: a.username, displayName: a.displayName, role: a.role, all: a.role === "admin" || live.some(e => e.package === "semua"), classes: [...new Set(live.filter(e => e.package === "kelas").map(e => e.classId))], expiresAt: live.map(e => e.expiresAt).sort().at(-1) ?? null }; },
+    return { username: a.username, displayName: a.displayName, role: a.role, all: a.role === "admin" || live.some(e => e.package === "semua"), classes: [...new Set(live.filter(e => e.package === "kelas").map(e => e.classId))], products: [...new Set(live.filter(e => e.package === "tka" || e.package === "harian").map(e => e.package))], expiresAt: live.map(e => e.expiresAt).sort().at(-1) ?? null }; },
   bsk_logout: ({ p_token }) => { sessions.delete(p_token); return null; },
   bsk_save_result: ({ p_token, p_path, p_title, p_kind, p_part, p_correct, p_total, p_incorrect, p_review }) => { const a = who(p_token); if (!a) return { error: "session" };
     if (!["latihan", "evaluasi", "harian"].includes(p_kind) || !(p_total >= 1 && p_total <= 100) || !(p_correct >= 0 && p_correct <= p_total) || !/^\/kelas\/[a-z0-9-]+\/materi\/[a-z0-9-]+|^\/mastering-(penjumlahan-pengurangan|perkalian-pembagian)\/level-[1-3]$|^\/simulasi-tka$/.test(p_path)) return { error: "invalid" };
