@@ -164,8 +164,8 @@ export default function GradeTwoMeasurement() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <div className="flex items-center gap-3" aria-hidden="true"><Balance left={[{ o: "labu", n: 1 }]} right={[{ o: "apel", n: 2 }]} tilt={1} className="w-32" /><ClockFace h={7} className="size-16" /></div>
-        <p className="mt-3 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-3 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Timbang, hitung, baca jam</h2>

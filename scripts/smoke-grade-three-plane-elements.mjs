@@ -32,7 +32,7 @@ try{
   await page.goto(`${origin}/kelas/dasar-matematika-kelas-3`);
   await page.getByRole("link",{name:/Unsur-Unsur Bangun Datar/}).first().click();
   await page.getByRole("heading",{name:"Unsur-Unsur Bangun Datar",level:1}).waitFor();
-  await page.getByText("Video pembelajaran segera hadir").waitFor();
+  await page.getByText("Belajar lewat peraga").waitFor();
 
   for(const [t,set] of practice.entries()){
    if(t>0)await button(`${topics[t].code}. ${topics[t].title}`).click();

@@ -40,7 +40,7 @@ try{
   await page.goto(`${origin}/kelas/konsep-inti-matematika-kelas-6`);
   await page.getByRole("link",{name:/Pecahan dan Desimal/}).first().click();
   await page.getByRole("heading",{name:"Pecahan dan Desimal",level:1}).waitFor();
-  await page.getByText("Video pembelajaran segera hadir").waitFor();await fit("top");await shot("00-top");
+  await page.getByText("Belajar lewat peraga").waitFor();await fit("top");await shot("00-top");
 
   for(const [i,t] of topics.entries()){
    await button(`${t.code} ${t.short}`).click();

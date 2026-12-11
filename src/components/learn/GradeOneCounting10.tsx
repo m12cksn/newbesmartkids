@@ -233,7 +233,7 @@ function PartView({ p, value, set, checked, i }: { p: Part; value: string; set: 
   switch (p.kind) {
     case "num": return <label className="flex flex-wrap items-center gap-2 text-lg font-bold">{p.label.includes("…") ? <>{p.label.split("…")[0]}<Box label={p.label} value={value} onChange={set} disabled={checked} />{p.label.split("…")[1]}</> : <>{p.label}<Box label={p.label} value={value} onChange={set} disabled={checked} /></>}{p.thing && <ThingIcon thing={p.thing} className="size-9" />}</label>;
     case "choice": return <div role="group" aria-label={`Pilihan bagian ${i + 1}`} className="space-y-1"><p className="font-bold">{p.label}</p>
-      <div className="flex flex-wrap gap-2">{p.options.map(op => <button key={op} type="button" aria-pressed={value === op} disabled={checked} onClick={() => set(op)} className={`min-h-11 min-w-14 rounded-2xl border-4 px-4 text-lg font-bold ${value === op ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{op}</button>)}</div></div>;
+      <div className="flex flex-wrap gap-2">{p.options.map(op => <button key={op} type="button" aria-pressed={value === op} disabled={checked} onClick={() => set(op)} className={`min-h-11 min-w-14 rounded-2xl border-4 px-4 text-lg font-bold ${value === op ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{op}</button>)}</div></div>;
     case "match": return <MatchPart p={p} value={value} set={set} checked={checked} />;
     case "color": return <ColorPart p={p} value={value} set={set} checked={checked} />;
     case "pick": return <div className="space-y-1"><p className="font-bold">{p.label}</p>
@@ -280,8 +280,8 @@ export default function GradeOneCounting10() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <div aria-hidden="true" className="flex items-center gap-3"><Objects g={{ thing: "layang", n: 7 }} size="size-6" /><TenFrame n={7} size={16} /></div>
-        <p className="mt-3 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-3 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Di taman bermain</h2>

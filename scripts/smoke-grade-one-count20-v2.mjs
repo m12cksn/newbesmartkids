@@ -49,7 +49,7 @@ try {
     await page.goto(`${origin}/kelas/matematika-dasar-kelas-1`);
     await page.locator(`a[href$="/materi/membilang-sampai-dengan-20"]`).first().click();
     await page.getByRole("heading", { name: "Ayo Membilang sampai dengan 20", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
     await fit("awal");
 
     const radio = name => page.getByRole("radio", { name, exact: true });

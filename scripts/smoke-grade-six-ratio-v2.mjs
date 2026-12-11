@@ -47,7 +47,7 @@ try {
     await page.goto(`${origin}/kelas/konsep-inti-matematika-kelas-6`);
     await page.locator(`a[href$="/materi/rasio"]`).first().click();
     await page.getByRole("heading", { name: "Rasio", level: 1, exact: true }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
     await fit("awal");
 
     const labChecks = {

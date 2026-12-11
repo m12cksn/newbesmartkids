@@ -3,7 +3,7 @@
 (function(){
 var PKGS=[{"k":"Kelas 1","uid":"bpo_XPrB4ZgEH6e6mZi1lNhA-0Ev","name":"Kelas 1","desc":"8 bab","price":12900},{"k":"Kelas 2","uid":"bpo_Omj7MIBY66TSANSFWqyaD5jp","name":"Kelas 2","desc":"8 bab","price":12900},{"k":"Kelas 3","uid":"bpo_UsQaXXSL1GF8sKgmcM6RphNA","name":"Kelas 3","desc":"5 bab","price":12900},{"k":"Kelas 4","uid":"bpo_6LmuYQniW3HVi63jjVC-uhOe","name":"Kelas 4","desc":"6 bab","price":12900},{"k":"Kelas 5","uid":"bpo_ByrX7oHquk-lgLA9UVLoZ3yO","name":"Kelas 5","desc":"9 bab","price":12900},{"k":"Kelas 6","uid":"bpo_2kZlBRQnUNl4FoOy3lSKd4FN","name":"Kelas 6","desc":"6 bab","price":12900},{"k":"Kelas 7","uid":"bpo_B0P1YDiZsP4-jiqxyfIO_1Nh","name":"Kelas 7","desc":"6 bab","price":12900},{"k":"Kelas 8","uid":"bpo_zydG-pat99Sze0OdTH41DKM4","name":"Kelas 8","desc":"6 bab","price":12900},{"k":"Kelas 9","uid":"bpo_lqsmK7spBTLxFVktf8V4KxQP","name":"Kelas 9","desc":"4 bab","price":12900}];
 var PAY_ORDER=['qris','gopay','shopeepay','dana','invoice'];
-var st={pkg:PKGS[0].uid,pay:null,busy:false,seq:0,ready:false};
+var st={pkg:(function(){var k=+(new URLSearchParams(location.search).get('kelas')||0);return(PKGS.length===9&&k>=1&&k<=9?PKGS[k-1]:PKGS[0]).uid})(),pay:null,busy:false,seq:0,ready:false};
 var $=function(s){return document.querySelector(s)};
 var rp=function(n){n=Math.round(Number(n)||0);return 'Rp'+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
 var form,btn,store,vars={};

@@ -45,7 +45,7 @@ try {
     await page.goto(`${origin}/kelas/pola-dan-strategi-kelas-4`);
     await page.locator(`a[href$="/materi/bangun-datar"]`).first().click();
     await page.getByRole("heading", { name: "Bangun Datar", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
     await fit("awal");
 
     const radio = name => page.getByRole("radio", { name, exact: true });

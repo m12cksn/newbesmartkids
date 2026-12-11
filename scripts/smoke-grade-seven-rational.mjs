@@ -41,7 +41,7 @@ try {
     await page.goto(`${origin}/kelas/logika-dan-aljabar-kelas-7`);
     await page.locator(`a[href$="/materi/bilangan-rasional"]`).first().click();
     await page.getByRole("heading", { name: "Bilangan Rasional", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     // Ketuk bagian cincin yang terlihat (dekat label), seperti pengguna sungguhan.
     const zone = async name => { const el = button(`Himpunan ${name}`); await el.scrollIntoViewIfNeeded(); const b = await el.boundingBox(); await page.mouse.click(b.x + b.width / 2, b.y + b.height * (name === "Asli" || name === "Irasional" ? 0.5 : 0.12)); };

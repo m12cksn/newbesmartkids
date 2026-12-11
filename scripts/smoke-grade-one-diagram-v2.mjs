@@ -57,7 +57,7 @@ try {
     await page.goto(`${origin}/kelas/matematika-dasar-kelas-1`);
     await page.locator(`a[href$="/materi/mengenal-diagram"]`).first().click();
     await page.getByRole("heading", { name: "Mengenal Diagram", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
     await fit("awal");
     // Pembaca layar: setiap benda pada gambar bercampur disebut namanya.
     const scatterLabel = scene => `${scene.items.length} benda bercampur: ${scene.items.map(itemName).join(", ")}`;

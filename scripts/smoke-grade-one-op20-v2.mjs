@@ -44,7 +44,7 @@ try {
     await page.goto(`${origin}/kelas/matematika-dasar-kelas-1`);
     await page.locator(`a[href$="/materi/penjumlahan-dan-pengurangan-sampai-dengan-20"]`).first().click();
     await page.getByRole("heading", { name: "Penjumlahan dan Pengurangan sampai dengan 20", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
     await fit("awal");
 
     const tab = name => page.getByRole("tab", { name, exact: true });

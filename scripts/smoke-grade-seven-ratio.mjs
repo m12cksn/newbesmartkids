@@ -38,7 +38,7 @@ try {
     await page.goto(`${origin}/kelas/logika-dan-aljabar-kelas-7`);
     await page.locator(`a[href$="/materi/rasio-kelas-7"]`).first().click();
     await page.getByRole("heading", { name: "Rasio", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       glasses: async () => { assert.equal(await result(), "2:3"); await clicks("Gelas susu tambah", 2); assert.equal(await result(), "1:1"); },

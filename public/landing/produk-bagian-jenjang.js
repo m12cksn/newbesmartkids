@@ -3,7 +3,7 @@
 (function(){
 var PKGS=[{"k":"Jenjang SD","uid":"bpo_eMntbgpjaI5ZxqiovvHU9GkB","name":"Jenjang SD","desc":"Kelas 1 sampai 6, 42 bab","price":24900},{"k":"Jenjang SMP","uid":"bpo_ClHi4BTdTba0Z3Qfs00FH2Rc","name":"Jenjang SMP","desc":"Kelas 7 sampai 9, 16 bab","price":24900}];
 var PAY_ORDER=['qris','gopay','shopeepay','dana','invoice'];
-var st={pkg:PKGS[0].uid,pay:null,busy:false,seq:0,ready:false};
+var st={pkg:(function(){var k=+(new URLSearchParams(location.search).get('kelas')||0);return(PKGS.length===9&&k>=1&&k<=9?PKGS[k-1]:PKGS[0]).uid})(),pay:null,busy:false,seq:0,ready:false};
 var $=function(s){return document.querySelector(s)};
 var rp=function(n){n=Math.round(Number(n)||0);return 'Rp'+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
 var form,btn,store,vars={};

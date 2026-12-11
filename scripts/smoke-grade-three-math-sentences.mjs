@@ -28,7 +28,7 @@ try{
   await page.goto(`${origin}/kelas/dasar-matematika-kelas-3`);
   await page.getByRole("link",{name:/Kalimat Matematika/}).first().click();
   await page.getByRole("heading",{name:"Kalimat Matematika",level:1}).waitFor();
-  await page.getByText("Video pembelajaran segera hadir").waitFor();
+  await page.getByText("Belajar lewat peraga").waitFor();
 
   // Lab A: kantong kelereng.
   await clicks("Tambah 10",2);assert.equal(await result(),"20");await page.getByText(/Pas!/).waitFor();

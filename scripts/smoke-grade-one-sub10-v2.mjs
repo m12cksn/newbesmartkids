@@ -46,7 +46,7 @@ try {
     await page.goto(`${origin}/kelas/matematika-dasar-kelas-1`);
     await page.locator(`a[href$="/materi/pengurangan-sampai-dengan-10"]`).first().click();
     await page.getByRole("heading", { name: "Pengurangan sampai dengan 10", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
     await fit("awal");
 
     const tab = name => page.getByRole("tab", { name, exact: true });

@@ -33,7 +33,7 @@ try {
     await page.goto(`${origin}/kelas/hubungan-geometri-kelas-8`);
     await page.locator(`a[href$="/materi/statistika"]`).first().click();
     await page.getByRole("heading", { name: "Statistika", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       mode: async () => { assert.equal(await result(), "39"); await clicks("Ukuran 38 tambah", 4); assert.equal(await result(), "38,39"); },

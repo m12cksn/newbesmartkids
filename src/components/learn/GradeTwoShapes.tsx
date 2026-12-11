@@ -260,8 +260,8 @@ export default function GradeTwoShapes() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <div className="flex items-end gap-1" aria-hidden="true"><FigView fig={{ t: "poly", p: "hex", c: 6 }} className="size-12" /><SolidArt s="kerucut" className="size-14" /><ObjArt o="rumahBurung" className="size-12" /></div>
-        <p className="mt-3 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-3 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Amati, urai, lalu kelompokkan</h2>

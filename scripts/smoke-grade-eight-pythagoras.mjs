@@ -34,7 +34,7 @@ try {
     await page.goto(`${origin}/kelas/hubungan-geometri-kelas-8`);
     await page.locator(`a[href$="/materi/teorema-pythagoras"]`).first().click();
     await page.getByRole("heading", { name: "Teorema Pythagoras", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const radarCd = Math.round((Math.sqrt(19 ** 2 - 144) - 5) * 100) / 100;
     const labChecks = {

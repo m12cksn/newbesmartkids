@@ -35,7 +35,7 @@ try {
     await page.goto(`${origin}/kelas/hubungan-geometri-kelas-8`);
     await page.locator(`a[href$="/materi/persamaan-pertidaksamaan-linier"]`).first().click();
     await page.getByRole("heading", { name: "Persamaan dan Pertidaksamaan Linier Satu Variabel", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       open: async () => { assert.equal(await result(), "0|10|salah"); await clicks("Nilai x tambah", 6); assert.equal(await result(), "0|16|benar"); },

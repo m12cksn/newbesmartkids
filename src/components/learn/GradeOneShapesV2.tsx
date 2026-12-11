@@ -9,7 +9,7 @@ import {
   type Cat, type Color, type Fig, type Item, type Obj, type Part, type SQuestion,
 } from "@/data/grade-one-shapes-v2";
 
-const sel = (on: boolean) => (on ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300");
+const sel = (on: boolean) => (on ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300");
 const figsOf = (items: (Item | string)[]) => items.filter((x): x is Fig => typeof x !== "string");
 
 /* ====================================================================== */
@@ -232,8 +232,8 @@ export default function GradeOneShapesV2() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <div aria-hidden="true" className="flex items-end gap-3"><ObjArt obj="jam" size={52} /><ObjArt obj="semangka" size={52} /><ObjArt obj="buku" size={52} /></div>
-        <p className="mt-3 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-3 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Piknik bersama</h2>

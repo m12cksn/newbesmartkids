@@ -130,7 +130,7 @@ function PartView({ p, value, set, checked, i }: { p: Part; value: string; set: 
     case "items": return <div className="space-y-2">{p.items.map((it, k) => <label key={it.label} className="flex flex-wrap items-center gap-2 text-lg font-bold">{it.label}<Box label={it.label} value={x[k]} onChange={v => put(k, v)} disabled={checked} /></label>)}</div>;
     case "choice": return <div role="group" aria-label={`Pilihan bagian ${i + 1}`} className="space-y-1"><p className="text-sm font-bold">{p.label}</p>
       <div className={p.figs ? "grid grid-cols-2 gap-2 sm:grid-cols-4" : "flex flex-wrap gap-2"}>{p.options.map((op, k) => <button key={op} type="button" aria-label={op} aria-pressed={value === op} disabled={checked} onClick={() => set(op)}
-        className={`flex flex-col items-center rounded-2xl border-4 px-3 py-1.5 text-sm font-bold ${value === op ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{p.figs && <AngleFig a={p.figs[k]} className="w-full max-w-32" label={`Gambar ${op}`} />}{op}</button>)}</div></div>;
+        className={`flex flex-col items-center rounded-2xl border-4 px-3 py-1.5 text-sm font-bold ${value === op ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{p.figs && <AngleFig a={p.figs[k]} className="w-full max-w-32" label={`Gambar ${op}`} />}{op}</button>)}</div></div>;
     case "classify": return <div className="space-y-2">{p.rows.map((r, k) => <div key={r.text} role="group" aria-label={r.text} className="flex flex-col gap-2 rounded-lg border border-base-300 p-2 sm:flex-row sm:items-center">
       <div className="flex items-center gap-2 sm:w-56">{r.angle && <AngleFig a={r.angle} className="size-20 shrink-0" />}{r.clock && <Clock h={r.clock[0]} m={r.clock[1]} className="size-20 shrink-0" />}<span className="text-sm font-semibold">{r.text}</span></div>
       <div className="flex flex-wrap gap-1">{p.options.map(o => <button key={o} type="button" disabled={checked} aria-pressed={x[k] === o} onClick={() => put(k, o)} className={`btn btn-xs h-8 ${x[k] === o ? on : "btn-outline"}`}>{o}</button>)}</div></div>)}</div>;
@@ -167,8 +167,8 @@ export default function GradeFiveAngles() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <div aria-hidden="true" className="flex items-center gap-2"><Fan deg={120} base={30} className="size-24" /><Clock h={8} className="size-20" /></div>
-        <p className="mt-3 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-3 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Kipas tari pakarena dan jarum jam</h2>

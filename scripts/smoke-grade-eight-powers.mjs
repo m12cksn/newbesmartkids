@@ -37,7 +37,7 @@ try {
     await page.goto(`${origin}/kelas/hubungan-geometri-kelas-8`);
     await page.locator(`a[href$="/materi/bilangan-berpangkat"]`).first().click();
     await page.getByRole("heading", { name: "Bilangan Berpangkat", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       repeat: async () => { assert.equal(await result(), "-2|4|16"); await button("Pangkat tambah").click(); assert.equal(await result(), "-2|5|-32"); },

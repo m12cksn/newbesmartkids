@@ -47,7 +47,7 @@ try {
     await page.goto(`${origin}/kelas/matematika-dasar-kelas-1`);
     await page.locator(`a[href$="/materi/mengenal-bentuk"]`).first().click();
     await page.getByRole("heading", { name: "Mengenal Bentuk", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
     await fit("awal");
 
     const tab = name => page.getByRole("tab", { name, exact: true });

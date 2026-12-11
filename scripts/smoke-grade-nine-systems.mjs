@@ -36,7 +36,7 @@ try {
     await page.goto(`${origin}/kelas/strategi-matematika-kelas-9`);
     await page.locator(`a[href$="/materi/sistem-persamaan-linear-dua-variabel"]`).first().click();
     await page.getByRole("heading", { name: "Sistem Persamaan Linear Dua Variabel", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       model: async () => { assert.equal(await result(), "2|8"); await button("Beras merah (kg) tambah").click(); assert.equal(await result(), "2.5|7"); },

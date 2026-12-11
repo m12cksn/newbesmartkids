@@ -46,7 +46,7 @@ try {
     await page.goto(`${origin}/kelas/dasar-matematika-kelas-3`);
     await page.locator(`a[href$="/materi/penyajian-data-dalam-tabel"]`).first().click();
     await page.getByRole("heading", { name: "Penyajian Data dalam Tabel", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
     await fit("awal");
 
     const labChecks = {

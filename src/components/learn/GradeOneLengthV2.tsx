@@ -321,8 +321,8 @@ export default function GradeOneLengthV2() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <svg viewBox="0 0 110 40" className="h-20 w-auto" aria-hidden="true"><HArt obj="pensil" x={4} y={10} len={96} color="biru" /><UnitRow unit="penjepit" n={8} x={4} y={26} /></svg>
-        <p className="mt-3 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-3 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Mencuci Tangan</h2>

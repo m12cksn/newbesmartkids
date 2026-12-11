@@ -39,7 +39,7 @@ try {
     await page.goto(`${origin}/kelas/pecahan-dan-pengukuran-kelas-5`);
     await page.locator(`a[href$="/materi/sudut"]`).first().click();
     await page.getByRole("heading", { name: "Sudut", level: 1, exact: true }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     for (const [t, set] of practice.entries()) {
       if (t > 0) await button(`${topics[t].code}. ${topics[t].title}`).click();

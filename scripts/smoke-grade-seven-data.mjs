@@ -38,7 +38,7 @@ try {
     await page.goto(`${origin}/kelas/logika-dan-aljabar-kelas-7`);
     await page.locator(`a[href$="/materi/data-dan-diagram"]`).first().click();
     await page.getByRole("heading", { name: "Data dan Diagram", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       flow: async () => { assert.equal(await result(), "0|0/0"); for (const st of ["Formulasi pertanyaan", "Pengumpulan data", "Analisis data", "Interpretasi hasil"]) await button(st).click(); assert.equal(await result(), "ok|0/0");

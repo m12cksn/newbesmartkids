@@ -33,7 +33,7 @@ try {
     await page.goto(`${origin}/kelas/strategi-matematika-kelas-9`);
     await page.locator(`a[href$="/materi/peluang-dan-pemilihan-sampel"]`).first().click();
     await page.getByRole("heading", { name: "Peluang dan Pemilihan Sampel", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       space: async () => { assert.equal(await result(), "Dua koin|4|2"); await radio("Dua dadu").click(); assert.equal(await result(), "Dua dadu|36|6"); },

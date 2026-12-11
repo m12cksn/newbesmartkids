@@ -328,10 +328,10 @@ function PartView({ p, value, set, checked, i }: { p: Part; value: string; set: 
       </div>; }
     case "choice": { const sym = p.options[0] === "<";
       return <div role="group" aria-label={p.label} className="flex flex-wrap items-center gap-x-2 gap-y-1.5"><p className="text-lg font-bold sm:text-xl">{p.label}</p>
-        <div className="flex flex-wrap gap-2 [@media(max-height:700px)]:gap-1">{p.options.map(op => <button key={op} type="button" aria-pressed={value === op} disabled={checked} onClick={() => set(op)} className={`rounded-2xl border-4 font-bold ${sym ? "min-h-12 min-w-14 px-4 text-3xl" : "min-h-10 px-3 text-base sm:text-lg [@media(max-height:700px)]:min-h-8 [@media(max-height:700px)]:py-0"} ${value === op ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{op}</button>)}</div></div>; }
+        <div className="flex flex-wrap gap-2 [@media(max-height:700px)]:gap-1">{p.options.map(op => <button key={op} type="button" aria-pressed={value === op} disabled={checked} onClick={() => set(op)} className={`rounded-2xl border-4 font-bold ${sym ? "min-h-12 min-w-14 px-4 text-3xl" : "min-h-10 px-3 text-base sm:text-lg [@media(max-height:700px)]:min-h-8 [@media(max-height:700px)]:py-0"} ${value === op ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{op}</button>)}</div></div>; }
     case "multi": { const on = value ? value.split("|") : [];
       return <div role="group" aria-label={p.label} className="space-y-1"><p className="font-bold">{p.label}</p>
-        <div className="flex flex-wrap gap-2">{p.options.map(op => <button key={op} type="button" aria-pressed={on.includes(op)} disabled={checked} onClick={() => set((on.includes(op) ? on.filter(o => o !== op) : [...on, op]).join("|"))} className={`min-h-12 min-w-16 rounded-full border-4 px-4 text-2xl font-extrabold ${on.includes(op) ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{op}</button>)}</div>
+        <div className="flex flex-wrap gap-2">{p.options.map(op => <button key={op} type="button" aria-pressed={on.includes(op)} disabled={checked} onClick={() => set((on.includes(op) ? on.filter(o => o !== op) : [...on, op]).join("|"))} className={`min-h-12 min-w-16 rounded-full border-4 px-4 text-2xl font-extrabold ${on.includes(op) ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{op}</button>)}</div>
         <p className="text-xs text-base-content/60">Ketuk lagi untuk membatalkan.</p></div>; }
     case "order": return <OrderPart p={p} value={value} set={set} checked={checked} />;
     case "match": return <MatchPart p={p} value={value} set={set} checked={checked} />;
@@ -361,8 +361,8 @@ export default function GradeThreeWhole1000() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <div aria-hidden="true" className="flex items-end gap-2"><Flat size={44} /><div className="grid gap-0.5"><Rod size={10} /><Rod size={10} /></div><Unit size={14} /></div>
-        <p className="mt-3 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-3 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Kegiatan Pramuka</h2>

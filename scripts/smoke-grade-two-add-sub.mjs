@@ -53,7 +53,7 @@ try {
     await page.goto(`${origin}/kelas/bermain-angka-kelas-2`);
     await page.getByRole("link", { name: /Penjumlahan dan Pengurangan/ }).first().click();
     await page.getByRole("heading", { name: "Penjumlahan dan Pengurangan", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     for (const [t, set] of practice.entries()) {
       if (t > 0) await button(`${topics[t].code}. ${topics[t].title}`).click();

@@ -224,10 +224,10 @@ function PartView({ p, value, set, checked, i }: { p: Part; value: string; set: 
       const lead = (k: number) => (k > 0 ? (bits[k].match(/^[,.)]+/)?.[0] ?? "") : ""), body = (k: number) => bits[k].slice(lead(k).length).trim();
       return <p className="flex flex-wrap items-center gap-x-1.5 gap-y-2 text-lg font-bold leading-10 sm:text-xl [@media(max-height:700px)]:gap-y-1 [@media(max-height:700px)]:leading-8">{bits.map((_, k) => <span key={k} className="contents">{body(k) && <span>{body(k)}</span>}{k < bits.length - 1 && <span className="inline-flex items-end"><Box label={`Bagian ${i + 1} kotak ${k + 1}`} value={x[k]} onChange={v => put(k, v)} disabled={checked} />{lead(k + 1)}</span>}</span>)}</p>; }
     case "choice": return <div role="group" aria-label={p.label} className="flex flex-wrap items-center gap-x-2 gap-y-1.5"><p className="text-lg font-bold [@media(max-height:700px)]:text-base">{p.label}</p>
-      <div className="flex flex-wrap gap-1.5">{p.options.map(op => <button key={op} type="button" aria-pressed={value === op} disabled={checked} onClick={() => set(op)} className={`min-h-10 rounded-2xl border-4 px-3 text-base font-bold sm:text-lg ${value === op ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{op}</button>)}</div></div>;
+      <div className="flex flex-wrap gap-1.5">{p.options.map(op => <button key={op} type="button" aria-pressed={value === op} disabled={checked} onClick={() => set(op)} className={`min-h-10 rounded-2xl border-4 px-3 text-base font-bold sm:text-lg ${value === op ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{op}</button>)}</div></div>;
     case "pick": return <div role="group" aria-label={p.label} className="space-y-1"><p className="text-lg font-bold">{p.label}</p>
       <div className={`grid gap-2 ${p.options.length === 4 ? "grid-cols-2 sm:grid-cols-4" : p.options.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>{p.options.map((o, k) => <button key={k} type="button" aria-label={`Gambar ${"ABCD"[k]}`} aria-pressed={value === String(k)} disabled={checked} onClick={() => set(String(k))}
-        className={`flex flex-col items-center justify-center gap-0.5 rounded-2xl border-4 bg-base-100 p-1 ${value === String(k) ? "border-error bg-error/5" : "border-transparent ring-1 ring-base-300"}`}><span className="self-start text-sm font-extrabold leading-none">{"ABCD"[k]}</span><VisualArt v={o} /></button>)}</div></div>;
+        className={`flex flex-col items-center justify-center gap-0.5 rounded-2xl border-4 bg-base-100 p-1 ${value === String(k) ? "border-info bg-info/10" : "border-transparent ring-1 ring-base-300"}`}><span className="self-start text-sm font-extrabold leading-none">{"ABCD"[k]}</span><VisualArt v={o} /></button>)}</div></div>;
     case "scale": return <div className="space-y-1.5">
       <div className="grid grid-cols-[minmax(5.5rem,1fr)_repeat(5,minmax(0,3.6rem))] items-center gap-1 text-center text-[11px] font-bold leading-tight sm:text-xs"><span />{CATS.map((c, k) => <span key={c} className={["text-rose-700", "text-amber-700", "text-emerald-700", "text-sky-700", "text-indigo-700"][k]}>{c}</span>)}</div>
       {p.items.map((it, k) => <div key={it.label} role="radiogroup" aria-label={it.label} className="grid grid-cols-[minmax(5.5rem,1fr)_repeat(5,minmax(0,3.6rem))] items-center gap-1">
@@ -269,8 +269,8 @@ export default function GradeSixProbabilityV2() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <div aria-hidden="true" className="flex items-center gap-3"><Spinner sectors={[{ color: "merah" }, { color: "biru" }, { color: "kuning" }, { color: "hijau" }, { color: "merah" }, { color: "biru" }]} size={84} /><Face kind="kubus" v={5} size={44} /><Holder balls={[["merah", 2], ["biru", 1], ["kuning", 1]]} small /></div>
-        <p className="mt-3 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-3 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Lomba menyanyi Dhien</h2>

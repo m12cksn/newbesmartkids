@@ -214,8 +214,8 @@ export default function GradeThreeMeasurement() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-gradient-to-br from-warning/20 to-success/10 p-6 text-center">
         <div className="flex items-end gap-2" aria-hidden="true"><ThingIcon thing="ruler" className="size-14" /><ThingIcon thing="tape" className="size-12" /><ThingIcon thing="balance" className="size-14" /></div>
-        <p className="mt-3 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-3 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Ukur, timbang, lalu ubah satuannya</h2>

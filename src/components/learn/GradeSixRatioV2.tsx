@@ -210,10 +210,10 @@ function PartView({ p, value, set, checked, i }: { p: Part; value: string; set: 
       const lead = (k: number) => (k > 0 && /^[,.]/.test(bits[k]) ? bits[k][0] : ""), body = (k: number) => (lead(k) ? bits[k].slice(1) : bits[k]).trim();
       return <p className="flex flex-wrap items-center gap-x-1.5 gap-y-2 text-lg font-bold leading-10 sm:text-xl [@media(max-height:700px)]:gap-y-1 [@media(max-height:700px)]:leading-8">{bits.map((_, k) => <span key={k} className="contents">{body(k) && <span>{body(k)}</span>}{k < bits.length - 1 && <span className="inline-flex items-end"><Box label={`Bagian ${i + 1} kotak ${k + 1}`} wide={p.answers[k] >= 1000} value={x[k]} onChange={v => put(k, v)} disabled={checked} />{lead(k + 1)}</span>}</span>)}</p>; }
     case "choice": return <div role="group" aria-label={p.label} className="flex flex-wrap items-center gap-x-2 gap-y-1.5"><p className="text-lg font-bold [@media(max-height:700px)]:text-base">{p.label}</p>
-      <div className="flex flex-wrap gap-1.5">{p.options.map(op => <button key={op} type="button" aria-pressed={value === op} disabled={checked} onClick={() => set(op)} className={`min-h-10 rounded-2xl border-4 px-3 text-base font-bold sm:text-lg ${value === op ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{op}</button>)}</div></div>;
+      <div className="flex flex-wrap gap-1.5">{p.options.map(op => <button key={op} type="button" aria-pressed={value === op} disabled={checked} onClick={() => set(op)} className={`min-h-10 rounded-2xl border-4 px-3 text-base font-bold sm:text-lg ${value === op ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{op}</button>)}</div></div>;
     case "multi": { const on = value ? value.split("|") : [];
       return <div role="group" aria-label={p.label} className="space-y-1"><div className="flex flex-wrap items-center gap-x-2 gap-y-1.5"><p className="text-lg font-bold">{p.label}</p>
-        <div className="flex flex-wrap gap-1.5">{p.options.map(op => <button key={op} type="button" aria-pressed={on.includes(op)} disabled={checked} onClick={() => set((on.includes(op) ? on.filter(o => o !== op) : [...on, op]).join("|"))} className={`min-h-10 rounded-full border-4 px-3 text-lg font-extrabold ${on.includes(op) ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{op}</button>)}</div></div>
+        <div className="flex flex-wrap gap-1.5">{p.options.map(op => <button key={op} type="button" aria-pressed={on.includes(op)} disabled={checked} onClick={() => set((on.includes(op) ? on.filter(o => o !== op) : [...on, op]).join("|"))} className={`min-h-10 rounded-full border-4 px-3 text-lg font-extrabold ${on.includes(op) ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{op}</button>)}</div></div>
         <p className="text-xs text-base-content/60 [@media(max-height:700px)]:hidden">Boleh lebih dari satu. Ketuk lagi untuk membatalkan.</p></div>; }
     case "rtable": return <RTable p={p} x={x} put={put} checked={checked} i={i} />;
   }
@@ -241,8 +241,8 @@ export default function GradeSixRatioV2() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <div aria-hidden="true" className="flex items-end gap-1"><PucukMerah size={40} /><PucukMerah size={40} /><Cemara size={40} /><Cemara size={40} /><Cemara size={40} /></div>
-        <p className="mt-3 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-3 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Gerakan menanam pohon</h2>
