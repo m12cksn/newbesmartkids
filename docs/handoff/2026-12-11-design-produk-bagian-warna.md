@@ -13,3 +13,5 @@ Perubahan di `scripts/build-landing-produk-bagian.mjs` (hasil di `public/landing
 
 Pemeriksaan: `node scripts/smoke-landing-produk-bagian.mjs` lulus; uji desktop kini memeriksa isi di tengah pada 1280 dan 1920 px.
 Aset tetap `?v=2`, jadi display Scalev tidak perlu diterbitkan ulang.
+
+Tambahan (permintaan pemilik): di halaman Pilih Bagian, Per Jenjang dijadikan satu-satunya sorotan dengan label "Terlaris". Barisnya pindah ke paling atas, lebih besar, dengan latar biru muda dan tombol panah bulat. Label lama "Paling lengkap" di Semua Kelas dihapus supaya hanya ada satu sorotan. Data pendukungnya: 3 dari 4 pesanan lunas di Scalev (Nov 2026) bernilai Rp79.000. Uji asap memeriksa urutan baru dan memastikan hanya ada satu label Terlaris.

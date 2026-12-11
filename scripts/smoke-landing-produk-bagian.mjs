@@ -62,12 +62,13 @@ const nb = s => s.replace(/ /g, " ");
   const { ctx, page } = await open("produk-bagian-hub", 390);
   const cards = await page.$$eval(".opt", a => a.map(x => ({ href: x.getAttribute("href"), h: x.querySelector("strong").textContent, price: x.querySelector(".op").textContent.replace(/\s+/g, " ").trim() })));
   assert.deepEqual(cards, [
-    { href: "https://be-smart-kids.myscalev.com/bagian-semua-kelas", h: "Semua Kelas", price: "Rp49.000" },
     { href: "https://be-smart-kids.myscalev.com/bagian-jenjang", h: "Per Jenjang", price: "mulai Rp24.900" },
+    { href: "https://be-smart-kids.myscalev.com/bagian-semua-kelas", h: "Semua Kelas", price: "Rp49.000" },
     { href: "https://be-smart-kids.myscalev.com/bagian-per-kelas", h: "Per Kelas", price: "mulai Rp12.900" },
     { href: "https://be-smart-kids.myscalev.com/bagian-tka", h: "Simulasi TKA", price: "Rp12.900" },
     { href: "https://be-smart-kids.myscalev.com/bagian-latihan-harian", h: "Latihan Soal Harian", price: "Rp12.900" },
   ]);
+  assert.deepEqual(await page.$$eval(".opt .badge", e => e.map(x => [x.closest(".opt").dataset.k, x.textContent])), [["jenjang", "Terlaris"]], "satu label Terlaris, di Per Jenjang");
   const teks = await page.evaluate(() => document.body.innerText);
   assert.ok(!/4\.8\/5|1\.200\+|10\.000\+|Garansi/.test(teks), "tidak ada angka atau klaim karangan");
   assert.ok(!/[→←]|->/.test(teks), "tanpa panah teks");

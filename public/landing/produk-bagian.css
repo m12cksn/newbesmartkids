@@ -114,18 +114,23 @@ body:has(.pg[data-k=harian]){background:#fbf5ea}
 /* hub: satu daftar berbingkai, tiap baris diberi warna produknya */
 .hh{font-size:1.25rem;font-weight:600;margin-bottom:12px}
 .opts{display:grid;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.06)}
-.opt{--c:#1a7f5a;display:grid;grid-template-columns:12px minmax(0,1fr) auto 20px;gap:4px 16px;align-items:center;padding:16px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:72px;transition:background-color .15s ease-out}
+.opt{--c:#1a7f5a;--cl:#e6f2ec;display:grid;grid-template-columns:12px minmax(0,1fr) auto 20px;gap:4px 16px;align-items:center;padding:16px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:72px;transition:background-color .15s ease-out}
 .opt::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c);align-self:start;margin-top:6px}
 .opt:first-child{border-top:0}
 .opt:hover{background:#f7f8fa}
-.opt:nth-child(2){--c:#2f62c9}
-.opt:nth-child(3){--c:#c2452f}
-.opt:nth-child(4){--c:#6b4bc4}
-.opt:nth-child(5){--c:#a65f00}
-#bsk-app .opt.top{background:#e6f2ec}
-#bsk-app .opt.top:hover{background:#dcede4}
+.opt[data-k=jenjang]{--c:#2f62c9;--cl:#e8eefb}
+.opt[data-k=kelas]{--c:#c2452f;--cl:#fbebe7}
+.opt[data-k=tka]{--c:#6b4bc4;--cl:#efebfa}
+.opt[data-k=harian]{--c:#a65f00;--cl:#fbf0de}
+/* sorotan: pilihan terlaris */
+#bsk-app .opt.spot{grid-template-columns:minmax(0,1fr) auto 40px;padding:24px 16px;background:var(--cl);border-bottom:1px solid var(--line)}
+#bsk-app .opt.spot:hover{background:#dde6f8}
+.opt.spot::before{display:none}
+.opt.spot strong{font-size:1.25rem;line-height:1.3}
+.opt.spot .op{font-size:1.5rem;color:var(--c)}
+.opt.spot>svg{width:40px;height:40px;padding:10px;border-radius:50%;background:var(--c);color:#fff}
+.badge{justify-self:start;margin-bottom:4px;padding:2px 8px;border-radius:4px;background:var(--c);color:#fff;font-size:.75rem;font-style:normal;font-weight:600;line-height:1.5}
 .opt>svg{color:var(--ink2)}
-.rec{display:block;margin-top:4px;font-size:.75rem;font-style:normal;font-weight:500;color:#136346}
 .ot{display:grid;gap:0}
 .ot strong{font-size:1rem;font-weight:600}
 .ot span{font-size:.875rem;color:var(--ink2);line-height:1.4}
@@ -150,6 +155,7 @@ body:has(.pg[data-k=harian]){background:#fbf5ea}
  .fcard{padding:32px}
  .more{padding:0 24px}
  .opt{padding:20px 24px}
+ #bsk-app .opt.spot{padding:32px 24px}
  .cta{position:sticky;bottom:16px;z-index:2}
  .hh{font-size:1.5rem}
 }
