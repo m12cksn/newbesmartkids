@@ -35,7 +35,7 @@ try {
     await page.goto(`${origin}/kelas/persiapan-matematika-kelas-12`);
     await page.locator(`a[href$="/materi/kekongruenan-kesebangunan-kelas-12"]`).first().click();
     await page.getByRole("heading", { name: "Kekongruenan dan Kesebangunan", level: 1, exact: true }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       pasang: async () => { assert.equal(await result(), "AP|"); await group("Bangun ABCD").getByRole("button", { name: "Titik B", exact: true }).click(); await group("Bangun PQRS").getByRole("button", { name: "Titik Q", exact: true }).click(); assert.equal(await result(), "AP,BQ|AB-PQ"); },

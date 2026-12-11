@@ -37,7 +37,7 @@ try {
     await page.goto(`${origin}/kelas/hubungan-geometri-kelas-8`);
     await page.locator(`a[href$="/materi/persamaan-garis-lurus"]`).first().click();
     await page.getByRole("heading", { name: "Persamaan Garis Lurus", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       table: async () => { assert.equal(await result(), "2|-1|-5,-3,-1,1,3"); await button("m tambah").click(); assert.equal(await result(), "2.5|-1|-6,-3.5,-1,1.5,4"); },

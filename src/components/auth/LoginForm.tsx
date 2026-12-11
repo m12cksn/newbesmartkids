@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BrandMark } from "@/components/home/BrandMark";
-import { accessUrl } from "@/lib/packages";
+import { accessUrl, classAccessUrl } from "@/lib/packages";
 
 const messages: Record<string, string> = {
   invalid: "Username atau PIN tidak cocok. Periksa lagi pesan yang Anda terima.",
@@ -44,7 +44,7 @@ export function LoginForm({ next, reason, classId, product = null }: { next: str
     {reason === null && classId && <div className="mt-5 rounded-2xl border border-success/30 bg-success/5 p-4 text-center">
       <p className="font-bold">Bab ini termasuk paket Kelas {classId}.</p>
       <p className="mt-1 text-sm text-base-content/70">Bab pertama setiap kelas bisa dicoba gratis. Buka semua bab dengan paket belajar: bayar sekali, akses 12 bulan.</p>
-      <a href={accessUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-success mt-3 h-12 w-full rounded-xl text-base">Lihat paket belajar</a>
+      <a href={classAccessUrl(classId)} target="_blank" rel="noopener noreferrer" className="btn btn-success mt-3 h-12 w-full rounded-xl text-base">Lihat paket Kelas {classId}</a>
       <p className="mt-3 text-xs text-base-content/60">Sudah punya akun? Masuk di bawah.</p>
     </div>}
     <form onSubmit={submit} className="mt-6 space-y-4">

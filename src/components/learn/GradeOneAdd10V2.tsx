@@ -181,7 +181,7 @@ function PartView({ p, value, set, checked, i }: { p: Part; value: string; set: 
       return <div className="flex flex-col items-center gap-1"><TenFrame filled={p.filled} blue={blue} disabled={checked} toggle={k => { const s = blue[k] ? sel.filter(y => y !== k) : [...sel, k]; set(s.length ? s.join(",") : ""); }} /><span className="text-base font-bold">{sel.length} kelereng biru</span></div>; }
     case "pairs": return <div className="space-y-2">{Array.from({ length: p.count }, (_, k) => <p key={k} className="flex items-center gap-2 text-2xl font-bold sm:text-3xl"><NumBox label={`Pasangan ${k + 1} bilangan pertama`} value={x[2 * k]} onChange={v => put(2 * k, v)} disabled={checked} />+<NumBox label={`Pasangan ${k + 1} bilangan kedua`} value={x[2 * k + 1]} onChange={v => put(2 * k + 1, v)} disabled={checked} />= {p.sum}</p>)}</div>;
     case "pick": return <div role="group" aria-label={p.label} className="space-y-2"><p className="text-xl font-bold">{p.label}</p>
-      <div className="flex flex-wrap gap-2">{p.options.map(o => <button key={o} type="button" aria-pressed={value === o} disabled={checked} onClick={() => set(o)} className={`min-h-14 rounded-2xl border-4 px-4 text-2xl font-extrabold ${value === o ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{o}</button>)}</div></div>;
+      <div className="flex flex-wrap gap-2">{p.options.map(o => <button key={o} type="button" aria-pressed={value === o} disabled={checked} onClick={() => set(o)} className={`min-h-14 rounded-2xl border-4 px-4 text-2xl font-extrabold ${value === o ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{o}</button>)}</div></div>;
   }
 }
 function Answer({ q, value, record, checked }: { q: AQuestion; value: string; record: (v: string) => void; checked: boolean }) {
@@ -204,8 +204,8 @@ export default function GradeOneAdd10V2() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <div aria-hidden="true" className="flex items-center gap-2"><Many thing="apel" n={3} size="size-9" /><Plus className="size-7 text-success" strokeWidth={2.5} /><Many thing="apel" n={2} alt size="size-9" /></div>
-        <p className="mt-3 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-3 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Bermain lompat tali</h2>

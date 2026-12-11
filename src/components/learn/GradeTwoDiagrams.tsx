@@ -218,7 +218,7 @@ function PartView({ p, i, value, set, checked }: { p: Part; i: number; value: st
     }
     case "choice": return <div role="group" aria-label={`Pilihan bagian ${i + 1}`} className="space-y-1"><p className="text-sm font-bold">{p.label}</p>
       <div className="flex flex-wrap gap-2">{p.options.map((op, k) => <button key={op} type="button" aria-label={op} aria-pressed={value === op} disabled={checked} onClick={() => set(op)}
-        className={`flex flex-col items-center gap-1 rounded-2xl border-4 p-2 font-bold ${value === op ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>
+        className={`flex flex-col items-center gap-1 rounded-2xl border-4 p-2 font-bold ${value === op ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>
         {p.tallies ? <><Tally n={Number(op)} className="h-8" /><span className="text-xs">{"ABCD"[k]}</span></> : p.things ? <><ThingArt t={p.things[k]} className="size-12 group-data-[evaluation=true]/quiz:size-16 sm:group-data-[evaluation=true]/quiz:size-20" /><span className="text-sm">{op.slice(0, 1)}</span></> : <span className="px-2 text-lg">{op}</span>}</button>)}</div></div>;
   }
 }
@@ -239,8 +239,8 @@ export default function GradeTwoDiagrams() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <div aria-hidden="true" className="flex items-center gap-3"><Tally n={7} className="h-8" /><SymbolRow n={3} s="bintang" color="jingga" /></div>
-        <p className="mt-3 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-3 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Turus dan gambar</h2>

@@ -140,7 +140,7 @@ function PartView({ p, value, set, checked, i }: { p: Part; value: string; set: 
     case "table": return <div className="overflow-x-auto"><table className="w-full border-collapse text-sm"><thead><tr className="bg-sky-700 text-white"><th className="p-1.5 text-left">Bangun datar</th><th className="p-1.5">Banyak sisi</th><th className="p-1.5">Keliling</th></tr></thead>
       <tbody>{p.rows.map((r, k) => <tr key={r.name} className="border-b border-base-300"><td className="p-1.5 font-semibold">{r.name}</td><td className="p-1.5 text-center">{b(2 * k, `Banyak sisi ${r.name}`, "w-12")}</td><td className="p-1.5"><span className="flex items-center gap-1">{b(2 * k + 1, `Pengali ${r.name}`, "w-12")} × panjang sisi</span></td></tr>)}</tbody></table></div>;
     case "choice": return <div role="group" aria-label={`Pilihan bagian ${i + 1}`} className="space-y-1"><p className="text-sm font-bold">{p.label}</p>
-      <div className="flex flex-wrap gap-2">{p.options.map(op => <button key={op} type="button" aria-pressed={value === op} disabled={checked} onClick={() => set(op)} className={`rounded-2xl border-4 px-3 py-1.5 text-left text-sm font-bold ${value === op ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{op}</button>)}</div></div>;
+      <div className="flex flex-wrap gap-2">{p.options.map(op => <button key={op} type="button" aria-pressed={value === op} disabled={checked} onClick={() => set(op)} className={`rounded-2xl border-4 px-3 py-1.5 text-left text-sm font-bold ${value === op ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{op}</button>)}</div></div>;
   }
 }
 function Answer({ q, value, record, checked }: { q: PQuestion; value: string; record: (v: string) => void; checked: boolean }) {
@@ -160,8 +160,8 @@ export default function GradeFivePerimeter() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <div aria-hidden="true" className="w-56"><Field w={100} h={50} unit="m" runner={0.3} className="w-full" /></div>
-        <p className="mt-3 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-3 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Berlari mengelilingi lapangan</h2>

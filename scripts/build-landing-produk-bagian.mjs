@@ -156,7 +156,8 @@ function swap(text, from, to, label) {
 const pk0 = co.indexOf("var PKGS=["), pk1 = co.indexOf("var PAY_ORDER");
 if (pk0 < 0 || pk1 < pk0) throw new Error("Blok PKGS tidak dikenali");
 co = co.slice(0, pk0) + "var PKGS=__PKGS__;\n" + co.slice(pk1);
-co = swap(co, "var st={pkg:PKGS[3].uid,", "var st={pkg:PKGS[0].uid,", "paket awal");
+// Paket awal: pilihan pertama, kecuali halaman Per Kelas dibuka dengan ?kelas=N (dari bab terkunci di website).
+co = swap(co, "var st={pkg:PKGS[3].uid,", "var st={pkg:(function(){var k=+(new URLSearchParams(location.search).get('kelas')||0);return(PKGS.length===9&&k>=1&&k<=9?PKGS[k-1]:PKGS[0]).uid})(),", "paket awal");
 co = swap(co, "function setBtn(t){var habis=Date.now()>=window.bskRecoveryDeadline;btn.disabled=!st.ready||st.busy||!st.pay||habis;btn.textContent=habis?'Promo berakhir':t||(st.busy?'Memproses pesanan…':'Dapatkan Akses 1 Tahun\\u00a0-\\u00a0'+rp(st.total||price(pkg())))}",
   "function setBtn(t){btn.disabled=!st.ready||st.busy||!st.pay;btn.textContent=t||(st.busy?'Memproses pesanan…':'Pesan Akses 12 Bulan\\u00a0-\\u00a0'+rp(st.total||price(pkg())))}", "setBtn");
 co = swap(co, "if(Date.now()>=window.bskRecoveryDeadline){setBtn();return}", "", "batas promo");

@@ -35,7 +35,7 @@ try {
     await page.goto(`${origin}/kelas/strategi-matematika-kelas-9`);
     await page.locator(`a[href$="/materi/bangun-ruang-kelas-9"]`).first().click();
     await page.getByRole("heading", { name: "Bangun Ruang", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       kinds: async () => { assert.equal(await result(), "Kubus|6|8|12"); await radio("Prisma segitiga").click(); assert.equal(await result(), "Prisma segitiga|5|6|9"); },

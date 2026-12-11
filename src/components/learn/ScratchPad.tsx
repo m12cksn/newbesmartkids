@@ -181,8 +181,8 @@ export function ScratchPad() {
       className="grid size-10 place-items-center rounded-lg text-base-content/70 hover:bg-base-200 disabled:opacity-30"><Icon className="size-[18px]" strokeWidth={1.75} aria-hidden="true" /></button>;
 
   if (!open) return <button type="button" onClick={() => setOpen(true)} data-testid="scratch-open"
-    className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-base-300 bg-base-100 px-4 py-2.5 text-sm font-medium text-base-content shadow-[0_4px_14px_-6px_rgb(23_53_42/0.35)] hover:border-success focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-success/40 print:hidden sm:bottom-6 sm:right-6">
-    <PenLine className="size-4 text-success" strokeWidth={1.75} aria-hidden="true" />Kertas coret</button>;
+    aria-label="Kertas coret" title="Kertas coret" className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-base-300 bg-base-100 p-3 sm:px-4 sm:py-2.5 text-sm font-medium text-base-content shadow-[0_4px_14px_-6px_rgb(23_53_42/0.35)] hover:border-success focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-success/40 print:hidden sm:bottom-6 sm:right-6">
+    <PenLine className="size-4 text-success" strokeWidth={1.75} aria-hidden="true" /><span className="sr-only sm:not-sr-only">Kertas coret</span></button>;
 
   const count = sheets.length, strokes = sheets[page]?.length ?? 0;
   return <section role="dialog" aria-modal="false" aria-label="Kertas coret" data-testid="scratch"

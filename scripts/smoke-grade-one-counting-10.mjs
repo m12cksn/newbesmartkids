@@ -38,7 +38,7 @@ try {
     await page.goto(`${origin}/kelas/matematika-dasar-kelas-1`);
     await page.locator(`a[href$="/materi/membilang-sampai-dengan-10"]`).first().click();
     await page.getByRole("heading", { name: "Ayo Membilang sampai dengan 10", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       frame: async () => { assert.equal(await result(), "3"); await button("Banyak benda tambah").click(); assert.equal(await result(), "4"); await radio("kursi").click(); await clicks("Banyak benda kurangi", 4); assert.equal(await result(), "0"); },

@@ -32,7 +32,7 @@ try {
     await page.goto(`${origin}/kelas/bermain-angka-kelas-2`);
     await page.getByRole("link", { name: /Posisi Benda dan Pola/ }).first().click();
     await page.getByRole("heading", { name: "Posisi Benda dan Pola di Sekitar Kita", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     for (const [t, set] of practice.entries()) {
       if (t > 0) await button(`${topics[t].code}. ${topics[t].title}`).click();

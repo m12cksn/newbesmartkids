@@ -31,3 +31,11 @@ export const rupiah = (n: number) => `Rp${n.toLocaleString("id-ID")}`;
 export function accessUrl(text = "Halo admin BeSmartKids, saya ingin mendapatkan akses BeSmartKids.") {
   return process.env.NEXT_PUBLIC_SCALEV_URL || adminWaLink(text);
 }
+
+/** Halaman Scalev "Per Kelas" dengan kelas sudah terpilih (?kelas=N), untuk bab terkunci di Kelas 1–9.
+ *  Kalau tautan Scalev belum diisi, kembali ke accessUrl (WhatsApp admin). */
+export function classAccessUrl(classId: number) {
+  const base = accessUrl();
+  if (!/myscalev\.com\//.test(base) || classId < 1 || classId > 9) return base;
+  return `${base.replace(/\/[^/]*$/, "")}/bagian-per-kelas?kelas=${classId}`;
+}

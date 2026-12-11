@@ -40,7 +40,7 @@ try {
     await page.goto(`${origin}/kelas/logika-dan-aljabar-kelas-7`);
     await page.locator(`a[href$="/materi/bentuk-aljabar"]`).first().click();
     await page.getByRole("heading", { name: "Bentuk Aljabar", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       matches: async () => { assert.equal(await result(), "10"); await button("Banyak persegi tambah").click(); assert.equal(await result(), "13"); },

@@ -216,7 +216,7 @@ function PartView({ p, value, set, checked, i }: { p: Part; value: string; set: 
     case "vec": return <div className="flex flex-wrap items-center gap-2"><span className="font-bold"><M text={p.label} /></span>
       <span className="inline-flex items-center"><span className="text-4xl font-light leading-none">(</span><span className="flex flex-col gap-0.5"><In label={`${plainMath(p.label)} mendatar`} value={x[0]} set={s => put(0, s)} disabled={checked} w="w-16" small /><In label={`${plainMath(p.label)} tegak`} value={x[1]} set={s => put(1, s)} disabled={checked} w="w-16" small /></span><span className="text-4xl font-light leading-none">)</span></span></div>;
     case "choice": return <div role="group" aria-label={`Pilihan bagian ${i + 1}`} className="space-y-1"><span className="font-bold"><M text={p.label} /></span>
-      <div className="flex flex-wrap gap-1.5">{p.options.map(op => <button key={op} type="button" aria-label={plainMath(op)} aria-pressed={value === op} disabled={checked} onClick={() => set(op)} className={`rounded-xl border-2 px-2.5 py-1 text-left text-sm font-bold ${value === op ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}><M text={op} /></button>)}</div></div>;
+      <div className="flex flex-wrap gap-1.5">{p.options.map(op => <button key={op} type="button" aria-label={plainMath(op)} aria-pressed={value === op} disabled={checked} onClick={() => set(op)} className={`rounded-xl border-2 px-2.5 py-1 text-left text-sm font-bold ${value === op ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}><M text={op} /></button>)}</div></div>;
     case "classify": return <div className="space-y-1.5">{p.rows.map((r, k) => <div key={r.text} role="radiogroup" aria-label={`Baris ${plainMath(r.text)}`} className="flex flex-wrap items-center justify-between gap-1.5 rounded-lg border border-base-300 p-1.5">
       <span className="font-bold"><M text={r.text} /></span><span className="flex flex-wrap gap-1.5">{p.options.map(o => <button key={o} type="button" role="radio" aria-checked={x[k] === o} disabled={checked} onClick={() => put(k, o)} className={`btn btn-sm px-2 ${x[k] === o ? "btn-success" : "btn-outline"}`}>{o}</button>)}</span></div>)}</div>;
     case "tf": return <div className="space-y-1.5">{p.statements.map((s, k) => <div key={k} role="group" aria-label={`Pernyataan ${k + 1}`} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-lg border border-base-300 p-1.5 text-sm">
@@ -253,8 +253,8 @@ export default function GradeNineTransform() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <div aria-hidden="true" className="w-36"><Plane polys={[{ pts: [[1, 1], [3, 1], [1, 3]], tone: "awal" }, { pts: [[-1, 1], [-3, 1], [-1, 3]], tone: "bayangan" }]} lines={[{ l: { x: 0 } }]} r={4} size="w-full" label="" /></div>
-        <p className="mt-2 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-2 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Digeser, dicerminkan, diputar</h2>

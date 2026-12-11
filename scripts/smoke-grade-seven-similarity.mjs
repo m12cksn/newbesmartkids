@@ -35,7 +35,7 @@ try {
     await page.goto(`${origin}/kelas/logika-dan-aljabar-kelas-7`);
     await page.locator(`a[href$="/materi/kesebangunan"]`).first().click();
     await page.getByRole("heading", { name: "Kesebangunan", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       pair: async () => { assert.equal(await result(), "50|140"); await button("Besar sudut tambah").click(); assert.equal(await result(), "45|135"); },

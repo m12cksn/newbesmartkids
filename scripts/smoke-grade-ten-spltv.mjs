@@ -35,7 +35,7 @@ try {
     await page.goto(`${origin}/kelas/matematika-lanjutan-kelas-10`);
     await page.locator(`a[href$="/materi/sistem-persamaan-linear-tiga-variabel"]`).first().click();
     await page.getByRole("heading", { name: "Sistem Persamaan Linear Tiga Variabel", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       model: async () => { assert.equal(await result(), "10|10|10|0"); await press("Urea (x) tambah", 6); await press("SS (y) kurangi", 2); await press("TSP (z) tambah", 2); assert.equal(await result(), "16|8|12|3"); },

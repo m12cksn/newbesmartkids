@@ -239,7 +239,7 @@ function PartView({ p, value, set, checked, i, hint = true }: { p: Part; value: 
     case "row": return <div role="group" aria-label={plainMath(p.label)} className="space-y-1"><span className="font-bold"><M text={p.label} /></span>
       <div className="flex flex-wrap gap-2">{p.cells.map((c, k) => <label key={c} className="flex items-center gap-1.5 rounded-lg bg-base-100 p-1 text-xs font-semibold ring-1 ring-base-300"><span className="max-w-32"><M text={c} /></span><In label={`${plainMath(p.label)} ${plainMath(c)}`} value={x[k]} set={v => put(k, v)} disabled={checked} w="w-20" /></label>)}</div></div>;
     case "choice": return <div role="group" aria-label={`Pilihan bagian ${i + 1}`} className={p.options.every(o => o.length <= 6) ? "flex flex-wrap items-center gap-x-2 gap-y-1" : "space-y-1"}><span className="font-bold"><M text={p.label} /></span>
-      <div className="flex flex-wrap gap-1.5">{p.options.map(op => <button key={op} type="button" aria-label={plainMath(op)} aria-pressed={value === op} disabled={checked} onClick={() => set(op)} className={`rounded-xl border-2 px-2.5 py-1 text-left text-sm font-bold ${value === op ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}><M text={op} /></button>)}</div></div>;
+      <div className="flex flex-wrap gap-1.5">{p.options.map(op => <button key={op} type="button" aria-label={plainMath(op)} aria-pressed={value === op} disabled={checked} onClick={() => set(op)} className={`rounded-xl border-2 px-2.5 py-1 text-left text-sm font-bold ${value === op ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}><M text={op} /></button>)}</div></div>;
     case "match": return <MatchView p={p} x={x} put={put} checked={checked} />;
     case "classify": if (p.options.length > 3) return <div className="grid gap-1.5">{p.rows.map((r, k) => <label key={r.text} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-lg border border-base-300 p-1.5">
       <span className="text-sm font-bold"><M text={r.text} /></span><RowSelect label={`Baris ${plainMath(r.text)}`} options={p.options} value={x[k]} set={v => put(k, v)} disabled={checked} /></label>)}</div>;
@@ -268,8 +268,8 @@ export default function GradeTwelveCongruence() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <div aria-hidden="true" className="w-56"><FigView fig={{ type: "fig", pts: { ...triSSS("ABC", 4, 3, 3.6), ...move(triSSS("DEF", 6, 4.5, 5.4), 5, 0, { rename: {} }) }, polys: ["ABC", "DEF"] }} /></div>
-        <p className="mt-1 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-1 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Sama persis, atau hanya sama bentuknya?</h2>

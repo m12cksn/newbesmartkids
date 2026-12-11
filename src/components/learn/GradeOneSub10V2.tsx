@@ -178,10 +178,10 @@ function PartView({ p, value, set, checked, i }: { p: Part; value: string; set: 
       <span>{p.b} = {p.c}</span></div>;
     case "pick": { const long = p.options.some(o => o.length > 14);
       return <div role="group" aria-label={p.label} className="space-y-2"><p className="text-xl font-bold">{p.label}</p>
-        <div className={long ? "grid gap-2" : "flex flex-wrap gap-2"}>{p.options.map(o => <button key={o} type="button" aria-pressed={value === o} disabled={checked} onClick={() => set(o)} className={`min-h-14 rounded-2xl border-4 px-4 text-start font-extrabold ${long ? "text-xl" : "text-2xl"} ${value === o ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{o}</button>)}</div></div>; }
+        <div className={long ? "grid gap-2" : "flex flex-wrap gap-2"}>{p.options.map(o => <button key={o} type="button" aria-pressed={value === o} disabled={checked} onClick={() => set(o)} className={`min-h-14 rounded-2xl border-4 px-4 text-start font-extrabold ${long ? "text-xl" : "text-2xl"} ${value === o ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{o}</button>)}</div></div>; }
     case "multi": { const sel = ids(value).map(Number);
       return <div role="group" aria-label={p.label} className="space-y-2"><p className="text-xl font-bold">{p.label} <span className="text-base font-normal">(boleh lebih dari satu)</span></p>
-        <div className="grid grid-cols-3 gap-2">{p.options.map((o, k) => <button key={o} type="button" aria-pressed={sel.includes(k)} disabled={checked} onClick={() => set((sel.includes(k) ? sel.filter(y => y !== k) : [...sel, k]).sort((a, b) => a - b).join(","))} className={`min-h-14 rounded-full border-4 px-2 text-2xl font-extrabold ${sel.includes(k) ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{o}</button>)}</div></div>; }
+        <div className="grid grid-cols-3 gap-2">{p.options.map((o, k) => <button key={o} type="button" aria-pressed={sel.includes(k)} disabled={checked} onClick={() => set((sel.includes(k) ? sel.filter(y => y !== k) : [...sel, k]).sort((a, b) => a - b).join(","))} className={`min-h-14 rounded-full border-4 px-2 text-2xl font-extrabold ${sel.includes(k) ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{o}</button>)}</div></div>; }
     case "build": { const sel = ids(value).map(Number), slot = (k: number) => (sel[k] !== undefined ? String(p.tiles[sel[k]]) : "");
       return <div className="space-y-2"><div className="flex flex-wrap gap-2">{p.tiles.map((t, k) => <button key={k} type="button" aria-label={`Kartu ${t}`} disabled={checked || sel.includes(k) || sel.length >= 3} onClick={() => set([...sel, k].join(","))} className="grid size-14 place-items-center rounded-xl border-4 border-sky-400 bg-sky-50 text-3xl font-extrabold disabled:opacity-30">{t}</button>)}
         <button type="button" className="btn btn-ghost gap-1" disabled={checked || !sel.length} onClick={() => set(sel.slice(0, -1).join(","))}><Undo2 className="size-4" aria-hidden="true" />Hapus</button></div>
@@ -209,8 +209,8 @@ export default function GradeOneSub10V2() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <div aria-hidden="true" className="flex items-center gap-2"><Many thing="telur" n={4} size="size-9" /><Minus className="size-7 text-error" strokeWidth={2.5} /><Many thing="telur" n={2} gone size="size-9" /></div>
-        <p className="mt-3 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-3 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Waktunya pulang</h2>

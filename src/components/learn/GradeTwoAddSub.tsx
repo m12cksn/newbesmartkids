@@ -281,7 +281,7 @@ function PartView({ p, value, set, checked }: { p: Part; value: string; set: (v:
     case "story": return <StoryPart p={p} x={x} put={put} checked={checked} />;
     case "choice": return <div role="group" aria-label="Pilihan" className="space-y-1"><p className="text-sm font-bold">{p.label}</p>
       <div className="flex flex-wrap gap-2">{p.options.map((op, k) => <button key={op} type="button" aria-label={op} aria-pressed={value === op} disabled={checked} onClick={() => set(op)}
-        className={`flex flex-col items-center gap-1 rounded-2xl border-4 p-2 font-bold ${value === op ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>
+        className={`flex flex-col items-center gap-1 rounded-2xl border-4 p-2 font-bold ${value === op ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>
         {p.pots ? <><FlowerPot n={p.pots[k]} /><span>{op}</span></> : p.abacus ? <><Abacus n={p.abacus[k]} /><span>{op}</span></> : <span className="px-2 text-lg">{op}</span>}</button>)}</div></div>;
   }
 }
@@ -302,8 +302,8 @@ export default function GradeTwoAddSub() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <div aria-hidden="true" className="flex items-end gap-1">{Array.from({ length: 5 }, (_, i) => <ThingArt key={i} t="jambu" className="size-8" />)}</div>
-        <p className="mt-3 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-3 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Panen jambu air</h2>

@@ -33,7 +33,7 @@ try {
     await page.goto(`${origin}/kelas/persiapan-matematika-kelas-12`);
     await page.locator(`a[href$="/materi/dimensi-tiga-kelas-12"]`).first().click();
     await page.getByRole("heading", { name: "Dimensi Tiga", level: 1, exact: true }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       rute: async () => { assert.equal(await result(), "A|0"); await button("Kota C").click(); assert.equal(await result(), "A–C|26"); await button("Ulang rute").click(); await button("Kota B").click(); await button("Kota C").click(); assert.equal(await result(), "A–B–C|35"); },

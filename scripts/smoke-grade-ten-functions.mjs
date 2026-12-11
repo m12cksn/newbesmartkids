@@ -34,7 +34,7 @@ try {
     await page.goto(`${origin}/kelas/matematika-lanjutan-kelas-10`);
     await page.locator(`a[href$="/materi/fungsi-kelas-10"]`).first().click();
     await page.getByRole("heading", { name: "Fungsi", level: 1, exact: true }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       mesin: async () => { assert.equal(await result(), "2x + 5|5|15"); await radio("1/(x − 2)").click(); assert.equal(await result(), "1/(x − 2)|5|0.333"); await press("x kurangi", 3); assert.equal(await result(), "1/(x − 2)|2|x"); },

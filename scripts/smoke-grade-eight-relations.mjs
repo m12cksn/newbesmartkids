@@ -37,7 +37,7 @@ try {
     await page.goto(`${origin}/kelas/hubungan-geometri-kelas-8`);
     await page.locator(`a[href$="/materi/relasi-dan-fungsi"]`).first().click();
     await page.getByRole("heading", { name: "Relasi dan Fungsi", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       sets: async () => { assert.equal(await result(), "bilangan bulat|5"); await radio("bilangan asli").click(); assert.equal(await result(), "bilangan asli|3"); },

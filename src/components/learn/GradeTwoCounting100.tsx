@@ -209,7 +209,7 @@ function PartView({ p, i, value, set, checked }: { p: Part; i: number; value: st
       <label className="flex items-center gap-2">Hasil hitunganku: <Box label="Hasil hitunganku" value={vals[1] ?? ""} onChange={x => setAt(1, 2, x)} disabled={checked} /></label></div>;
     case "choice": return <div role="group" aria-label={`Bagian ${i + 1}`} className="space-y-1"><p className="text-sm font-bold">{p.label}</p>
       <div className="flex flex-wrap gap-3">{p.options.map(op => <button key={op} type="button" aria-label={op} aria-pressed={value === op} disabled={checked} onClick={() => set(op)}
-        className={`rounded-2xl border-4 p-1.5 font-extrabold ${value === op ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>
+        className={`rounded-2xl border-4 p-1.5 font-extrabold ${value === op ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>
         {p.tables ? <PlaceTable tens={op[0]} ones={op[1]} total={op} /> : <span className="block px-3 py-1 text-xl">{op}</span>}</button>)}</div></div>;
     case "order": { const sel = value ? value.split("|").filter(Boolean) : []; return <div role="group" aria-label={p.label} className="space-y-2"><p className="text-sm font-bold">{p.label}</p>
       <div className="flex flex-wrap items-end gap-1"><span className="grid h-14 w-12 place-items-center rounded-l-2xl rounded-tr-lg bg-sky-600 text-white" aria-hidden="true"><svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="1.75"><rect x="4" y="5" width="16" height="12" rx="2" /><path d="M8 17l-2 3M16 17l2 3M4 11h16" /></svg></span>
@@ -236,8 +236,8 @@ export default function GradeTwoCounting100() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <div aria-hidden="true" className="flex gap-1"><Pack thing="kue" holder="kotak" /><Pack thing="rambutan" holder="keranjang" /></div>
-        <p className="mt-3 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-3 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Sepuluh-sepuluh sampai seratus</h2>

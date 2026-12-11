@@ -41,7 +41,7 @@ try {
     await page.goto(`${origin}/kelas/matematika-lanjutan-kelas-10`);
     await page.locator(`a[href$="/materi/nilai-mutlak-linear-satu-variabel"]`).first().click();
     await page.getByRole("heading", { name: "Persamaan dan Pertidaksamaan Nilai Mutlak Linear Satu Variabel", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       jarak: async () => { assert.equal(await result(), "1|13"); await button("Maju 2").click(); assert.equal(await result(), "3|15"); await button("Ulang").click(); await button("Mundur 3").click(); assert.equal(await result(), "-3|3"); },

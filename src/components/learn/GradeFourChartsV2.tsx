@@ -146,15 +146,15 @@ function PartView({ p, value, set, checked, i }: { p: Part; value: string; set: 
       // Kotak isian dan satuannya tidak dipisah ke baris berbeda.
       return <p className="flex flex-wrap items-center gap-x-2 gap-y-2 text-xl font-bold sm:text-2xl">{bits[0] && <span>{bits[0].trim()}</span>}{bits.slice(1).map((b, k) => <span key={k} className="inline-flex items-center gap-2 whitespace-nowrap"><NumBox label={`Bagian ${i + 1} kotak ${k + 1}`} value={x[k]} onChange={v => put(k, v)} disabled={checked} />{b.trim() && <span>{b.trim()}</span>}</span>)}</p>; }
     case "choice": return <div role="group" aria-label={p.label} className="flex flex-wrap items-center gap-x-3 gap-y-1.5"><p className="text-base font-bold sm:text-xl">{p.label}</p>
-      <div className="flex flex-wrap gap-1.5">{p.options.map(op => <button key={op} type="button" aria-pressed={value === op} disabled={checked} onClick={() => set(op)} className={`min-h-9 rounded-2xl border-4 px-2 text-sm font-bold sm:min-h-10 sm:px-2.5 sm:text-base ${value === op ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{op}</button>)}</div></div>;
+      <div className="flex flex-wrap gap-1.5">{p.options.map(op => <button key={op} type="button" aria-pressed={value === op} disabled={checked} onClick={() => set(op)} className={`min-h-9 rounded-2xl border-4 px-2 text-sm font-bold sm:min-h-10 sm:px-2.5 sm:text-base ${value === op ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{op}</button>)}</div></div>;
     case "multi": { const on = value ? value.split("|") : [];
       return <div role="group" aria-label={p.label} className="space-y-1"><p className="text-lg font-bold">{p.label}</p>
-        <div className="flex flex-wrap gap-1.5">{p.options.map(o => <button key={o} type="button" aria-pressed={on.includes(o)} disabled={checked} onClick={() => set((on.includes(o) ? on.filter(y => y !== o) : [...on, o]).join("|"))} className={`min-h-9 rounded-full border-4 px-2.5 text-sm font-bold sm:min-h-10 sm:text-base ${on.includes(o) ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{o}</button>)}</div>
+        <div className="flex flex-wrap gap-1.5">{p.options.map(o => <button key={o} type="button" aria-pressed={on.includes(o)} disabled={checked} onClick={() => set((on.includes(o) ? on.filter(y => y !== o) : [...on, o]).join("|"))} className={`min-h-9 rounded-full border-4 px-2.5 text-sm font-bold sm:min-h-10 sm:text-base ${on.includes(o) ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{o}</button>)}</div>
         <p className="text-xs text-base-content/60 [@media(max-height:700px)]:hidden">Pilih semua yang benar. Ketuk lagi untuk membatalkan.</p></div>; }
     case "pikto": return <div className="space-y-1"><p className="text-sm text-base-content/70">Ketuk tambah atau kurangi sampai banyak gambarnya sesuai data.</p><div className="flex justify-center"><PiktoView chart={p.chart} edit={p.edit} values={x} set={v => set(v.join("|"))} disabled={checked} /></div></div>;
     case "bar": return <div className="space-y-1"><p className="text-sm text-base-content/70">Ketuk petak {p.chart.dir === "v" ? "di atas" : "di samping"} nama untuk mengatur {p.chart.dir === "v" ? "tinggi" : "panjang"} batang.</p><div className="flex justify-center"><BarView chart={p.chart} edit={p.edit} values={x} set={v => set(v.join("|"))} disabled={checked} /></div></div>;
     case "pick": return <div role="group" aria-label={p.label} className="space-y-1.5"><p className="text-lg font-bold">{p.label}</p>
-      <div className="grid grid-cols-3 gap-1.5">{p.charts.map((c, k) => <button key={k} type="button" aria-label={`Diagram ${"PQR"[k]}`} aria-pressed={value === String(k)} disabled={checked} onClick={() => set(String(k))} className={`flex flex-col items-center rounded-xl border-4 p-1 ${value === String(k) ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>
+      <div className="grid grid-cols-3 gap-1.5">{p.charts.map((c, k) => <button key={k} type="button" aria-label={`Diagram ${"PQR"[k]}`} aria-pressed={value === String(k)} disabled={checked} onClick={() => set(String(k))} className={`flex flex-col items-center rounded-xl border-4 p-1 ${value === String(k) ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>
         <ChartView chart={c} small /><span className="font-extrabold text-sky-700">{"PQR"[k]}</span></button>)}</div></div>;
   }
 }
@@ -178,8 +178,8 @@ export default function GradeFourChartsV2() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <div aria-hidden="true" className="flex items-end gap-1.5">{[3, 5, 2, 4].map((h, i) => <span key={i} className="w-6 rounded-t bg-[#2a8bd0]" style={{ height: h * 12 }} />)}<span className="ms-3 flex flex-col gap-1">{[3, 2].map((n, r) => <span key={r} className="flex gap-0.5">{Array.from({ length: n }, (_, j) => <IconArt key={j} icon="siswa" size={20} />)}</span>)}</span></div>
-        <p className="mt-3 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-3 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Data kelas dalam gambar</h2>

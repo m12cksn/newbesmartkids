@@ -37,7 +37,7 @@ try {
     await page.goto(`${origin}/kelas/strategi-matematika-kelas-9`);
     await page.locator(`a[href$="/materi/transformasi-geometri-kelas-9"]`).first().click();
     await page.getByRole("heading", { name: "Transformasi Geometri", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       translate: async () => { assert.equal(await result(), "4|-2|2,-1"); await button("a (mendatar) kurangi").click(); assert.equal(await result(), "3|-2|1,-1"); },

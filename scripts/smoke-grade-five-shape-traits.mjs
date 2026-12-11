@@ -36,7 +36,7 @@ try {
     await page.goto(`${origin}/kelas/pecahan-dan-pengukuran-kelas-5`);
     await page.locator(`a[href$="/materi/membandingkan-ciri-ciri-bangun-datar"]`).first().click();
     await page.getByRole("heading", { name: "Membandingkan Ciri-Ciri Bangun Datar", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     for (const [t, set] of practice.entries()) {
       if (t > 0) await button(`${topics[t].code}. ${topics[t].title}`).click();

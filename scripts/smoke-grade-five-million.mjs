@@ -42,7 +42,7 @@ try {
     await page.goto(`${origin}/kelas/pecahan-dan-pengukuran-kelas-5`);
     await page.locator(`a[href$="/materi/bilangan-cacah-sampai-1000000"]`).first().click();
     await page.getByRole("heading", { name: "Bilangan Cacah sampai 1.000.000", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     for (const [t, set] of practice.entries()) {
       if (t > 0) await button(`${topics[t].code}. ${topics[t].title}`).click();

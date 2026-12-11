@@ -34,7 +34,7 @@ try {
     await page.goto(`${origin}/kelas/persiapan-matematika-kelas-12`);
     await page.locator(`a[href$="/materi/peluang-kelas-12"]`).first().click();
     await page.getByRole("heading", { name: "Peluang", level: 1, exact: true }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const bump = a => a.replace(/(\d+)$/, m => String(Number(m) + 1));
     const labChecks = {

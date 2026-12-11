@@ -252,7 +252,7 @@ function PartView({ p, value, set, checked, i }: { p: Part; value: string; set: 
     case "fill": { const bits = p.text.split("□");
       return <p className="flex flex-wrap items-center gap-x-2 gap-y-2 text-xl font-bold sm:text-2xl">{bits.map((b, k) => <span key={k} className="contents">{b && <span>{b.trim()}</span>}{k < bits.length - 1 && <Box label={`Bagian ${i + 1} kotak ${k + 1}`} value={x[k]} onChange={v => put(k, v)} disabled={checked} size={fmt(p.answers[k]).length} />}</span>)}</p>; }
     case "choice": return <div role="group" aria-label={p.label} className="flex flex-wrap items-center gap-x-3 gap-y-1.5"><p className="text-xl font-bold">{p.label}</p>
-      <div className="flex flex-wrap gap-1.5">{p.options.map(op => <button key={op} type="button" aria-pressed={value === op} disabled={checked} onClick={() => set(op)} className={`min-h-11 rounded-2xl border-4 px-3 text-lg font-bold ${value === op ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{op}</button>)}</div></div>;
+      <div className="flex flex-wrap gap-1.5">{p.options.map(op => <button key={op} type="button" aria-pressed={value === op} disabled={checked} onClick={() => set(op)} className={`min-h-11 rounded-2xl border-4 px-3 text-lg font-bold ${value === op ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{op}</button>)}</div></div>;
     case "rank": { const seq = value ? value.split("|").map(Number) : [];
       return <div className="space-y-1.5"><p className="text-lg font-bold">{p.label}</p>
         <div role="group" aria-label={p.label} className="flex flex-wrap gap-1.5">{p.items.map((it, k) => <button key={k} type="button" aria-label={`Pilih ${it.label}`} disabled={checked || seq.includes(k)} onClick={() => set([...seq, k].join("|"))} className="btn btn-outline h-12 min-w-14 text-lg">{it.label}</button>)}</div>
@@ -262,7 +262,7 @@ function PartView({ p, value, set, checked, i }: { p: Part; value: string; set: 
     case "match": return <MatchPart p={p} value={value} set={set} checked={checked} />;
     case "multi": { const on = value ? value.split("|") : [];
       return <div role="group" aria-label={p.label} className="space-y-1"><p className="text-lg font-bold">{p.label}</p>
-        <div className="flex flex-wrap gap-1.5">{p.options.map(o => <button key={o} type="button" aria-pressed={on.includes(o)} disabled={checked} onClick={() => set((on.includes(o) ? on.filter(y => y !== o) : [...on, o]).join("|"))} className={`min-h-12 min-w-14 rounded-full border-4 px-2 text-xl font-extrabold ${on.includes(o) ? "border-error bg-error/5" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{o}</button>)}</div>
+        <div className="flex flex-wrap gap-1.5">{p.options.map(o => <button key={o} type="button" aria-pressed={on.includes(o)} disabled={checked} onClick={() => set((on.includes(o) ? on.filter(y => y !== o) : [...on, o]).join("|"))} className={`min-h-12 min-w-14 rounded-full border-4 px-2 text-xl font-extrabold ${on.includes(o) ? "border-info bg-info/10" : "border-transparent bg-base-100 ring-1 ring-base-300"}`}>{o}</button>)}</div>
         <p className="text-xs text-base-content/60 [@media(max-height:700px)]:hidden">Pilih semua yang benar. Ketuk lagi untuk membatalkan.</p></div>; }
     case "sort": return <SortPart p={p} value={value} set={set} checked={checked} />;
     case "shade": { const on = value ? value.split("|").map(Number) : [];
@@ -292,8 +292,8 @@ export default function GradeFourMeasureV2() {
     <div className="mt-6 grid overflow-hidden rounded-xl border border-base-300 bg-base-100 md:grid-cols-2">
       <div className="flex min-h-40 flex-col items-center justify-center bg-success/5 p-6 text-center">
         <div aria-hidden="true" className="flex items-end gap-4"><PolyView poly={{ rows: ["##", "##"] }} cell={20} /><CubeStack heights={[[2, 2], [2, 2]]} a={16} /></div>
-        <p className="mt-3 font-bold">Video pembelajaran segera hadir</p>
-        <p className="text-xs text-base-content/60">Panel ini akan memutar video saat tautannya tersedia.</p>
+        <p className="mt-3 font-bold">Belajar lewat peraga</p>
+        <p className="text-xs text-base-content/60">Geser dan ketuk peraga di bawah, lalu kerjakan latihannya.</p>
       </div>
       <div className="flex flex-col justify-center p-6">
         <h2 className="text-xl font-bold">Taplak meja dan botol sabun</h2>

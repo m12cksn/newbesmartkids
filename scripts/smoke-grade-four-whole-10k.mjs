@@ -46,7 +46,7 @@ try {
     await page.goto(`${origin}/kelas/pola-dan-strategi-kelas-4`);
     await page.locator(`a[href$="/materi/bilangan-cacah-sampai-10000"]`).first().click();
     await page.getByRole("heading", { name: "Bilangan Cacah sampai 10.000", level: 1 }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
     await fit("awal");
 
     const labChecks = {

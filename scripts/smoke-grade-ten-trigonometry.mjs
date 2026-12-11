@@ -34,7 +34,7 @@ try {
     await page.goto(`${origin}/kelas/matematika-lanjutan-kelas-10`);
     await page.locator(`a[href$="/materi/trigonometri-kelas-10"]`).first().click();
     await page.getByRole("heading", { name: "Trigonometri", level: 1, exact: true }).waitFor();
-    await page.getByText("Video pembelajaran segera hadir").waitFor();
+    await page.getByText("Belajar lewat peraga").waitFor();
 
     const labChecks = {
       sudut: async () => { assert.equal(await result(), "60|1|π/3"); await button("+90°").click(); assert.equal(await result(), "150|2|5π/6"); await press("Putar −15°", 2); assert.equal(await result(), "120|2|2π/3"); },
