@@ -125,11 +125,18 @@ for (const k of keys) {
   await ctx.close();
 }
 
-// 3b. Desktop: panel hijau di kiri, form di kanan, tombol pesan terlihat tanpa gulir (satu layar).
+// 3b. Desktop: panel warna di kiri, form di kanan, keduanya satu kesatuan di tengah layar; tombol pesan terlihat tanpa gulir.
 for (const k of keys) {
   const { ctx, page } = await open(`produk-bagian-${k}`, 1280, 800);
   const side = await page.locator(".side").boundingBox(), form = await page.locator("#bsk-co").boundingBox();
-  assert.ok(side.x === 0 && form.x > side.x + side.width, `${k}: tata letak dua kolom`);
+  assert.ok(form.x > side.x + side.width, `${k}: tata letak dua kolom`);
+  for (const W of [1280, 1920]) {
+    await page.setViewportSize({ width: W, height: 800 });
+    const s2 = await page.locator(".side").boundingBox(), f2 = await page.locator("#bsk-co").boundingBox();
+    const kiri = s2.x, kanan = W - (f2.x + f2.width);
+    assert.ok(kiri > 0 && Math.abs(kiri - kanan) <= 24, `${k}@${W}: isi tidak di tengah (kiri ${Math.round(kiri)}, kanan ${Math.round(kanan)})`);
+  }
+  await page.setViewportSize({ width: 1280, height: 800 });
   if (k !== "kelas") { const b = await page.locator("#co-btn").boundingBox(); assert.ok(b.y + b.height <= 800, `${k}: tombol pesan di luar layar pertama (${Math.round(b.y + b.height)})`); }
   await ctx.close();
 }
