@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { materials } from "@/data/materials";
 import { accessUrl } from "@/lib/packages";
 import { practices } from "./DailyPracticeCard";
+import { MAX_SHOWN_CLASS } from "./home-data";
 import { HeroPlayground } from "./HeroPlayground";
 import { MathOrnaments } from "./MathOrnaments";
 
@@ -45,7 +46,7 @@ export function HeroSection() {
             <a href={accessUrl()} target="_blank" rel="noopener noreferrer" className="link font-semibold text-success">lihat paket belajar</a>.
           </p>
           <dl className="mt-10 grid max-w-md grid-cols-3 gap-3 text-center">
-            {[[String(materials.length), "materi interaktif"], [String(practices.length), "latihan harian"], ["3", "level per latihan"]].map(([n, label]) => (
+            {[[String(materials.filter(m => m.classId <= MAX_SHOWN_CLASS).length), "materi interaktif"], [String(practices.length), "latihan harian"], ["3", "level per latihan"]].map(([n, label]) => (
               <div key={label} className="rounded-box border border-base-300 bg-base-100 px-2 py-3">
                 <dt className="sr-only">{label}</dt>
                 <dd className="text-2xl font-extrabold text-success">{n}</dd>

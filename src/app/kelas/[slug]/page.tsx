@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const list = getMaterialsByClass(c.id).map(m => m.title);
   const title = `Matematika Kelas ${c.id}`;
   const description = `Materi matematika Kelas ${c.id} Kurikulum Merdeka dengan peraga interaktif, latihan, dan evaluasi${list.length ? `: ${list.slice(0, 4).join(", ")}${list.length > 4 ? ", dan lainnya" : ""}` : ""}.`;
-  return { title, description, alternates: { canonical: `/kelas/${c.slug}` }, openGraph: { title: `${title} | BeSmartKids`, description, url: `/kelas/${c.slug}` } };
+  return { title, description, ...(c.id > 9 ? { robots: { index: false } } : {}), alternates: { canonical: `/kelas/${c.slug}` }, openGraph: { title: `${title} | BeSmartKids`, description, url: `/kelas/${c.slug}` } };
 }
 
 async function ClassPageContent({ params }: { params: Promise<{ slug: string }> }) {
