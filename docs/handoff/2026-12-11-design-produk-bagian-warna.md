@@ -1,13 +1,15 @@
-# Halaman produk bagian: warna, latar animasi, isi di tengah (2026-12-11)
+# Halaman produk bagian: buku tulis kotak-kotak, warna per produk, isi di tengah (2026-12-11)
 
-Masukan pemilik (layar 1916 px): panel hijau menempel di kiri dan form di kanan, isi tidak di tengah; warna hanya hijau, hitam, putih.
+Masukan pemilik (layar 1916 px): isi menempel ke tepi, warna hanya hijau/hitam/putih. Versi pertama perbaikan (gradien, gumpalan blur, simbol melayang, kartu sangat bulat) ditolak karena terlihat seperti templat AI; versi ini mengikuti skill vectorlab anti-slop, colour-palette, typography, spacing, motion dan frontend-design.
 
 Perubahan di `scripts/build-landing-produk-bagian.mjs` (hasil di `public/landing/produk-bagian*`):
-- Desktop: panel judul dan kartu form jadi dua kartu bulat berdampingan dalam wadah maks 1180 px di tengah layar.
-- Warna utama per halaman lewat `data-k` di `.pg`: Semua Kelas hijau, Per Jenjang biru, Per Kelas koral, Simulasi TKA ungu, Latihan Harian oranye. Hub: tiap pilihan bergaris warnanya sendiri.
-- Latar krem dengan gumpalan warna lembut yang bergeser pelan dan simbol matematika melayang (`.deco`, `aria-hidden`, mati untuk `prefers-reduced-motion`).
-- Kisi kelas: garis kiri hijau untuk Kelas 1–6, biru untuk Kelas 7–9. Langkah 1/2/3 berwarna beda.
+- Konsep buku tulis: panel judul = halaman kertas putih bergaris kotak biru dengan garis pinggir merah (sama dengan gaya video BeSmartKids), harga ditandai stabilo kuning.
+- Satu warna aksen per produk lewat `data-k` (Semua hijau, Jenjang biru, Kelas koral, TKA ungu, Harian oranye tua): tombol, pilihan aktif, centang, warna latar meja (tint), dan garis atas buku. Kontras teks putih di tombol ≥ 4,5:1.
+- Desktop: buku dan form berdampingan dalam wadah maks 1120 px di tengah.
+- Animasi: sketsa pensil (garis bilangan, pecahan, segitiga siku, diagram batang) di pinggir layar ≥ 1360 px, digambar sekali saat halaman dibuka lalu diam. Tidak ada animasi berulang; mati untuk `prefers-reduced-motion`.
+- Disiplin: tanpa gradien hias, blur, atau pil dekoratif; berat huruf 400/500/600; ukuran huruf ≥ 12 px; jarak kelipatan 4/8; radius 8 (kontrol) dan 12 (kartu); bayangan alfa 0,06.
+- Hub: lima pilihan dalam satu daftar berbingkai dengan pemisah tipis, kotak warna produk di tiap baris.
 - Font tetap Poppins. Logika checkout tidak berubah.
 
-Pemeriksaan: `node scripts/smoke-landing-produk-bagian.mjs` lulus. Uji desktop kini memeriksa isi di tengah pada 1280 dan 1920 px (dulu panel wajib menempel di x = 0).
+Pemeriksaan: `node scripts/smoke-landing-produk-bagian.mjs` lulus; uji desktop kini memeriksa isi di tengah pada 1280 dan 1920 px.
 Aset tetap `?v=2`, jadi display Scalev tidak perlu diterbitkan ulang.
