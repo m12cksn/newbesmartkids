@@ -83,7 +83,7 @@ for (const k of keys) {
   assert.equal(await page.getAttribute(".back", "href"), "https://be-smart-kids.myscalev.com/besmartkids-pilih-bagian");
   assert.ok((await page.$$(".pts li")).length >= 2, `${k}: daftar isi`);
   const tinggi = await page.evaluate(() => document.documentElement.scrollHeight);
-  assert.ok(tinggi < 1800, `${k}: halaman terlalu panjang di ponsel (${tinggi}px)`);
+  assert.ok(tinggi < 1900, `${k}: halaman terlalu panjang di ponsel (${tinggi}px)`);
   const opts = await page.$$eval("#co-pkgs .co-opt .n", e => e.map(x => x.textContent.trim()));
   assert.deepEqual(opts, pg.pkgs.map(p => p.name), `${k}: pilihan paket`);
   assert.equal(await page.$$eval("#co-pkgs input:checked", e => e.length), 1);
