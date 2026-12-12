@@ -57,6 +57,23 @@ const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden=
 </svg>`;
 const ico = (n, s = 18) => `<svg aria-hidden="true" width="${s}" height="${s}"><use href="#i-${n}"/></svg>`;
 const logo = `<img class="logo" src="${LOGO}" alt="BeSmartKids" width="640" height="174">`;
+
+// ---------- ilustrasi per produk (SVG buatan sendiri, bergerak pelan; diam bila pengunjung mematikan animasi) ----------
+const INK = "#1d2433";
+const books = Array.from({ length: 9 }, (_, i) => { const h = 26 + i * 5, x = 14 + i * 10.5; return `<g class="bk" style="--i:${i}"><rect x="${x}" y="${98 - h}" width="9" height="${h}" rx="1.5" class="${i % 2 ? "ft" : "fa"}"/><path d="M${x + 4.5} ${98 - h + 6}v6" class="ln"/></g>`; }).join("");
+const steps = Array.from({ length: 9 }, (_, i) => `<rect x="${12 + i * 11}" y="${92 - i * 8}" width="11" height="${8 + i * 8}" class="${i < 6 ? "fa" : "fd"}"/>`).join("");
+const nums = Array.from({ length: 9 }, (_, i) => `<text x="60" y="77" text-anchor="middle" class="nm" style="--i:${i}">${i + 1}</text>`).join("");
+const dots = Array.from({ length: 7 }, (_, i) => `<circle cx="${34 + (i % 4) * 17}" cy="${i < 4 ? 62 : 80}" r="5" class="dt" style="--i:${i}"/>`).join("");
+const ART = {
+  semua: `<path d="M8 98H112" class="ln"/>${books}`,
+  jenjang: `${steps}<path d="M12 92H111" class="ln"/><g class="climb"><circle cx="17" cy="82" r="5" class="fy"/></g>`,
+  kelas: `<rect x="26" y="16" width="70" height="88" rx="6" class="fp"/><rect x="26" y="16" width="70" height="88" rx="6" class="ln"/><path d="M38 16v88" class="ln soft"/>${[28, 44, 60, 76, 92].map(y => `<circle cx="38" cy="${y}" r="2.6" class="fa"/>`).join("")}<rect x="48" y="26" width="38" height="14" rx="3" class="fa"/>${nums}<path d="M48 90h34" class="ln soft"/>`,
+  tka: `<circle cx="46" cy="68" r="30" class="fp"/><circle cx="46" cy="68" r="30" class="ln"/><path d="M40 32h12M46 32v6" class="ln"/><path d="M46 68V46" class="ln acc hand"/><circle cx="46" cy="68" r="3" class="fa"/><path d="M46 42v3M46 91v3M24 68h3M65 68h3" class="ln soft"/><rect x="82" y="30" width="30" height="64" rx="4" class="fp"/><rect x="82" y="30" width="30" height="64" rx="4" class="ln"/><rect x="90" y="25" width="14" height="9" rx="2" class="fa"/><path d="M88 48l3 3 5-6" class="ln acc tick" style="--i:0"/><path d="M88 64l3 3 5-6" class="ln acc tick" style="--i:1"/><path d="M88 80l3 3 5-6" class="ln acc tick" style="--i:2"/><path d="M99 48h8M99 64h8M99 80h8" class="ln soft"/>`,
+  harian: `<rect x="18" y="22" width="84" height="80" rx="6" class="fp"/><rect x="18" y="22" width="84" height="80" rx="6" class="ln"/><path d="M18 40H102" class="ln"/><path d="M18 28a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v12H18Z" class="fa"/><path d="M38 16v12M82 16v12" class="ln"/>${dots}`,
+};
+const art = (k, cls = "") => `<svg class="art art-${k} ${cls}" viewBox="0 0 120 120" role="img" aria-hidden="true" focusable="false">${ART[k]}</svg>`;
+const artScene = `<div class="scene" aria-hidden="true">${ORDER.map((k, i) => `<div class="sc sc-${k}" style="--i:${i}">${art(k)}<span>${esc(P[k].title)}</span></div>`).join("")}</div>`;
+
 const video = `<video class="vis" src="${VID}" poster="${POSTER}" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>`;
 const foot = `<p class="foot">© BeSmartKids. <a href="https://newbesmartkids.vercel.app/">newbesmartkids.vercel.app</a></p>`;
 const aksesNote = `Setelah pembayaran diterima, admin mengirim username dan PIN lewat WhatsApp maksimal 1 × 24 jam. Masuk di newbesmartkids.vercel.app, lalu mulai belajar. Masa akses 12 bulan sejak akun aktif.`;
@@ -128,7 +145,7 @@ const side = (inner, k) => `<aside class="side"><div class="nav">${logo}${k ? `<
 function detailBody(k) {
   const d = detail[k](), p = P[k];
   const harga = `<p class="price">${p.pkgs.length > 1 ? "mulai " : ""}<strong>${rupiah(p.price)}</strong> <span>untuk akses 12 bulan</span></p>`;
-  return `${sprite}${deco}<div class="pg" data-k="${k}">${side(`<div class="ttl"><h1>${esc(p.title)}</h1>${harga}<p class="lead">${esc(d.lead)}</p></div>${video}<ul class="pts">${d.points.map(t => `<li>${ico("check")}<span>${esc(t)}</span></li>`).join("")}</ul>`, true)}
+  return `${sprite}${deco}<div class="pg" data-k="${k}">${side(`<div class="ttl"><h1>${esc(p.title)}</h1>${harga}<p class="lead">${esc(d.lead)}</p></div><div class="vis" aria-hidden="true">${art(k)}</div><ul class="pts">${d.points.map(t => `<li>${ico("check")}<span>${esc(t)}</span></li>`).join("")}</ul>`, true)}
 <main class="main" id="order">${formHtml(k)}<div class="more">${d.extra}${faqFor()}</div>${foot}</main></div>`;
 }
 
@@ -137,9 +154,9 @@ function hubBody() {
   const SPOT = "jenjang";
   const rows = [SPOT, ...ORDER.filter(k => k !== SPOT)].map(k => {
     const p = P[k], spot = k === SPOT;
-    return `<a class="opt${spot ? " spot" : ""}" data-k="${k}" href="${BASE}${p.slug}"><span class="ot">${spot ? `<em class="badge">Terlaris</em>` : ""}<strong>${esc(p.title)}</strong><span>${esc(p.hub)}</span></span><span class="op">${p.pkgs.length > 1 ? "<small>mulai</small> " : ""}${rupiah(p.price)}</span>${ico("right", 20)}</a>`;
+    return `<a class="opt${spot ? " spot" : ""}" data-k="${k}" href="${BASE}${p.slug}">${art(k, "oi")}<span class="ot">${spot ? `<em class="badge">Terlaris</em>` : ""}<strong>${esc(p.title)}</strong><span>${esc(p.hub)}</span></span><span class="op">${p.pkgs.length > 1 ? "<small>mulai</small> " : ""}${rupiah(p.price)}</span>${ico("right", 20)}</a>`;
   }).join("");
-  return `${sprite}${deco}<div class="pg" data-k="hub">${side(`<div class="ttl"><h1>Pilih bagian BeSmartKids</h1><p class="lead">Matematika interaktif Kelas 1 sampai 9. Pilih yang anak butuhkan, bayar sekali, akses 12 bulan.</p></div>${video}`, false)}
+  return `${sprite}${deco}<div class="pg" data-k="hub">${side(`<div class="ttl"><h1>Pilih bagian BeSmartKids</h1><p class="lead">Matematika interaktif Kelas 1 sampai 9. Pilih yang anak butuhkan, bayar sekali, akses 12 bulan.</p></div>${artScene}`, false)}
 <main class="main hub"><h2 class="hh">Lima pilihan</h2><nav class="opts" aria-label="Pilihan bagian">${rows}</nav><p class="note">Akun dikirim lewat WhatsApp maksimal 1 × 24 jam setelah pembayaran diterima.</p>${foot}</main></div>`;
 }
 
@@ -168,6 +185,7 @@ co = co.replace(/function pick\(k\)\{[^\n]*\}\n/, "");
 if (/bskRecoveryDeadline|sticky|onScroll|data-pick/.test(co)) throw new Error("Sisa kode promo/sticky masih ada di skrip checkout");
 
 
+const climbKf = (() => { const at = i => `translate(${i * 11}px,${-i * 8}px)`; let k = ""; for (let i = 0; i < 9; i++) { const a = i * 10, b = a + 6; k += `${a}%,${b}%{transform:${at(i)}}`; } return `@keyframes climb{${k}96%{transform:${at(8)};opacity:1}99%{transform:${at(8)};opacity:0}100%{transform:${at(0)};opacity:0}}`; })();
 const extraCss = `
 /* BeSmartKids: halaman Pilih Bagian dan halaman produk. Berdiri sendiri, tidak memakai paket-belajar.css.
    Konsep: buku tulis kotak-kotak (garis biru, garis pinggir merah) di atas meja berwarna produk.
@@ -299,9 +317,9 @@ body:has(.pg[data-k=harian]){background:#fbf5ea}
 .opt.spot::before{display:none}
 .opt.spot strong{font-size:1.25rem;line-height:1.3}
 .opt.spot .op{font-size:1.5rem;color:var(--c)}
-.opt.spot>svg{width:40px;height:40px;padding:10px;border-radius:50%;background:var(--c);color:#fff}
+.opt.spot>svg:not(.art){width:40px;height:40px;padding:10px;border-radius:50%;background:var(--c);color:#fff}
 .badge{justify-self:start;margin-bottom:4px;padding:2px 8px;border-radius:4px;background:var(--c);color:#fff;font-size:.75rem;font-style:normal;font-weight:600;line-height:1.5}
-.opt>svg{color:var(--ink2)}
+.opt>svg:not(.art){color:var(--ink2)}
 .ot{display:grid;gap:0}
 .ot strong{font-size:1rem;font-weight:600}
 .ot span{font-size:.875rem;color:var(--ink2);line-height:1.4}
@@ -311,6 +329,68 @@ body:has(.pg[data-k=harian]){background:#fbf5ea}
 .foot{margin-top:24px;font-size:.75rem;color:var(--ink2);text-align:center}
 .foot a{color:var(--ink2)}
 
+
+/* ilustrasi produk: gambar SVG buatan sendiri, satu warna per produk */
+.art{display:block;width:100%;height:100%;overflow:visible;--c:#1a7f5a;--ct:#e6f2ec}
+.art-jenjang{--c:#2f62c9;--ct:#e8eefb}
+.art-kelas{--c:#c2452f;--ct:#fbebe7}
+.art-tka{--c:#6b4bc4;--ct:#efebfa}
+.art-harian{--c:#a65f00;--ct:#fbf0de}
+.art .fa{fill:var(--c)}
+.art .ft,.art .fd{fill:var(--ct);stroke:var(--c);stroke-width:1.5}
+.art .fp{fill:#fff}
+.art .fy{fill:var(--hi);stroke:var(--ink);stroke-width:2}
+.art .ln{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.art .ln.acc{stroke:var(--c)}
+.art .ln.soft{stroke:var(--line2);stroke-width:2}
+.art .dt{fill:var(--c);stroke:var(--c);stroke-width:2}
+.art .nm{font:600 40px Poppins,system-ui,sans-serif;fill:var(--c);opacity:0}
+.art .nm:first-of-type{opacity:1}
+.vis{padding:8px;background:#fff}
+.vis .art{filter:none}
+.scene{display:none}
+.opt{grid-template-columns:64px minmax(0,1fr) auto 20px}
+.opt::before{display:none}
+.oi{width:64px;height:64px}
+#bsk-app .opt.spot{grid-template-columns:80px minmax(0,1fr) auto 40px}
+.opt.spot .oi{width:80px;height:80px}
+.opt>svg:not(.art){justify-self:end}
+@media(max-width:559px){
+ .opt,#bsk-app .opt.spot{grid-template-columns:56px minmax(0,1fr) 20px;grid-template-areas:"i t r" "i p r";align-items:center}
+ #bsk-app .opt.spot{grid-template-columns:72px minmax(0,1fr) 40px}
+ .opt .oi{grid-area:i;width:56px;height:56px;align-self:start}
+ .opt.spot .oi{width:72px;height:72px}
+ .opt .ot{grid-area:t}
+ .opt .op{grid-area:p;text-align:left}
+ .opt>svg:not(.art){grid-area:r}
+}
+@media(max-width:899px){.pg[data-k=hub] .side{grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "ttl"}}
+@media(min-width:900px){
+ .vis{width:min(100%,300px);padding:16px}
+ .scene{display:grid;grid-area:vis;grid-template-columns:repeat(6,1fr);gap:16px 8px;align-content:start}
+ .sc{grid-column:span 2;display:grid;justify-items:center;gap:4px;text-align:center}
+ .sc:nth-child(4){grid-column:2/span 2}
+ .sc:nth-child(5){grid-column:4/span 2}
+ .sc .art{width:84px;height:84px}
+ .sc span{font-size:.8125rem;font-weight:500;line-height:1.3;color:var(--ink)}
+}
+@media(min-width:900px) and (max-height:700px){.scene{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ .art .bk{transform-box:fill-box;transform-origin:50% 100%;animation:wave 3.6s ease-in-out infinite;animation-delay:calc(var(--i) * .14s)}
+ @keyframes wave{0%,50%,100%{transform:translateY(0)}25%{transform:translateY(-8px)}}
+ .art .climb{animation:climb 9s ease-in-out infinite}
+ ${climbKf}
+ .art .nm{animation:nm 9s linear infinite;animation-delay:calc(var(--i) * 1s)}
+ @keyframes nm{0%,10.5%{opacity:1}11.2%,100%{opacity:0}}
+ .art .hand{transform-box:view-box;transform-origin:46px 68px;animation:spin 6s linear infinite}
+ @keyframes spin{to{transform:rotate(360deg)}}
+ .art .tick{stroke-dasharray:14;animation:tick 4.5s ease-out infinite backwards;animation-delay:calc(var(--i) * .9s)}
+ @keyframes tick{0%{stroke-dashoffset:14}18%,100%{stroke-dashoffset:0}}
+ .art .dt{animation:fill 4.6s ease-in-out infinite backwards;animation-delay:calc(var(--i) * .4s)}
+ @keyframes fill{0%{fill:var(--ct)}14%,86%{fill:var(--c)}100%{fill:var(--c)}}
+ .sc .art{animation:float 4s ease-in-out infinite;animation-delay:calc(var(--i) * .5s)}
+ @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+}
 @media(max-width:359px){.side{grid-template-columns:minmax(0,1fr) 80px}.vis{width:80px;height:80px}.side h1{font-size:1.75rem}}
 @media(min-width:560px){.two{grid-template-columns:1fr 1fr}.pg{padding:24px 24px 32px}}
 /* layar besar: halaman buku dan form berdampingan, satu kesatuan di tengah */
@@ -325,14 +405,14 @@ body:has(.pg[data-k=harian]){background:#fbf5ea}
  .main.hub>*{width:100%}
  .fcard{padding:32px}
  .more{padding:0 24px}
- .opt{padding:20px 24px}
- #bsk-app .opt.spot{padding:32px 24px}
+ .opt{padding:16px 24px}
+ #bsk-app .opt.spot{padding:24px 24px}
  .cta{position:sticky;bottom:16px;z-index:2}
  .hh{font-size:1.5rem}
 }
 @media(min-width:1360px){.deco{display:block}}
 @media(min-width:900px) and (max-height:700px){.vis{display:none}}
-@media(prefers-reduced-motion:reduce){.sk path{animation:none;stroke-dashoffset:0}.row>summary svg,.kl summary svg,.cta,.co-opt,.opt{transition:none}.vis{display:none}}
+@media(prefers-reduced-motion:reduce){.sk path{animation:none;stroke-dashoffset:0}.row>summary svg,.kl summary svg,.cta,.co-opt,.opt{transition:none}}
 `;
 const shell = (title, desc, key) => `<!doctype html>
 <html lang="id">
