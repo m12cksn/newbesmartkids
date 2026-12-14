@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, Eraser, Minus, Plus, RotateCcw, Shuffle, Undo2, Repeat2 } from "lucide-react";
+import { ChapterVideo } from "./ChapterVideo";
 import { useRef, useState, type ReactNode } from "react";
 import GradeFourQuiz from "./GradeFourQuiz";
 import { Blocks, Card, Flat, Groups, placeColor, Plate, Rod, SignView, ThingIcon, Unit } from "./GradeThreeWhole1000Art";
@@ -371,6 +372,7 @@ export default function GradeThreeWhole1000() {
         <a className="btn btn-success mt-4 self-start" href="#materi-bilangan-1000">Mulai belajar</a>
       </div>
     </div>
+    <ChapterVideo materialId="kelas-3-bilangan-cacah-1000" />
     <div id="materi-bilangan-1000" ref={area} className="mt-8 scroll-mt-20">
       {mode === "learn" ? <>
         <nav aria-label="Subtopik" className="mb-3 flex flex-wrap gap-2">

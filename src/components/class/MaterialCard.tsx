@@ -1,5 +1,6 @@
 import { ArrowRight, Lock, PlayCircle } from "lucide-react";
 import Link from "next/link";
+import { chapterVideo } from "@/data/chapter-videos";
 import type { MaterialItem } from "@/data/materials";
 import { TopicArt, topicKind, topicTone } from "./TopicArt";
 
@@ -18,7 +19,7 @@ export function MaterialCard({ material, classSlug, free = false }: { material: 
       <h3 className="mt-1 text-xl font-extrabold leading-snug">{material.title}</h3>
       <p className="mt-2 line-clamp-3 text-sm leading-6 text-base-content/65">{material.description}</p>
       <div className="mt-auto flex items-center justify-between gap-3 pt-5 text-sm">
-        {material.videoStatus === "available"
+        {material.videoStatus === "available" || chapterVideo(material.id)
           ? <span className="inline-flex items-center gap-1.5 text-base-content/50"><PlayCircle className="size-4" strokeWidth={1.75} aria-hidden="true" />Ada video</span>
           : free ? <span className="font-semibold text-base-content/50">Tanpa akun</span>
           : <span className="inline-flex items-center gap-1.5 text-base-content/55"><Lock className="size-4" strokeWidth={1.75} aria-hidden="true" />Termasuk paket</span>}

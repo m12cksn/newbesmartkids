@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, ArrowDown, ArrowUp, Eraser, Minus, Plus, RotateCcw, Undo2 } from "lucide-react";
+import { ChapterVideo } from "./ChapterVideo";
 import { useState, type ReactNode } from "react";
 import GradeFourQuiz from "./GradeFourQuiz";
 import { Basket, Hand, Hands, Leaf, Objects, Segment, Stairs, starPoints, TenFrame, ThingIcon } from "./GradeOneCounting10Art";
@@ -290,6 +291,7 @@ export default function GradeOneCounting10() {
         <a className="btn btn-success mt-4 self-start" href="#materi-membilang">Mulai belajar</a>
       </div>
     </div>
+    <ChapterVideo materialId="kelas-1-membilang-10" />
     <div id="materi-membilang" className="mt-8 scroll-mt-20">
       {mode === "learn" ? <>
         <nav aria-label="Subtopik" className="mb-3 flex flex-wrap gap-2">

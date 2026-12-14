@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
+import { ChapterVideo } from "./ChapterVideo";
 import { TrainFront } from "lucide-react";
 import GradeFourQuiz from "./GradeFourQuiz";
 import { assessment, correct, formatAnswer, numberWords, practice, ready, SEP, splitParts, topics, type CQuestion, type Part, type Scene, type Thing } from "@/data/grade-two-counting-50";
@@ -254,6 +255,7 @@ export default function GradeTwoCounting() {
         <a className="btn btn-success mt-4 self-start" href="#materi-bilang">Mulai belajar</a>
       </div>
     </div>
+    <ChapterVideo materialId="kelas-2-membilang-50" />
     <div id="materi-bilang" className="mt-8 scroll-mt-20">
       {mode === "learn" ? <>
         <nav aria-label="Subtopik" className="mb-4 flex flex-wrap gap-2">
