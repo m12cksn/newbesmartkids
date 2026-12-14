@@ -6,7 +6,7 @@ Cakupan: panel "Video pelajaran" di antara kartu pembuka dan materi untuk Bab 1 
 - Panel: `src/components/learn/ChapterVideo.tsx`. Poster dari `public/video-bab/`; pemutar `youtube-nocookie.com` baru dimuat setelah ditekan. CSP tidak berubah.
 - Menambah video bab lain: tambah satu entri dan poster 960x540 webp, lalu pasang `<ChapterVideo materialId="..." />` sebelum blok materi di komponen bab.
 
-Status saat PR dibuat: Kelas 8 tayang. Kelas 1, 2, dan 3 sudah terpasang tetapi `tayang: false` karena videonya masih Pribadi (oEmbed 403).
+Status 14 Des 2026 malam: Kelas 1, 2, 3, dan 8 semuanya `tayang: true` (videonya sudah bisa diputar di luar YouTube, oEmbed 200).
 
 Validasi lokal (Windows, Chrome): eslint, `tsc --noEmit`, `npm run build`, `verify-video-bab`, dan `smoke-video-bab` di 320/390/768/1280 lulus. Video Kelas 8 asli berputar di panel.
 
