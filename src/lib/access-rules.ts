@@ -35,6 +35,8 @@ export type Requirement =
 export function requirementFor(pathname: string): Requirement {
   const parts = pathname.split("/").filter(Boolean);
   if (parts[0] === "admin") return { kind: "admin" };
+  // Mastering Pembagian Garis gratis untuk semua pengunjung (keputusan pemilik, 15 Des 2026).
+  if (parts[0] === "mastering-pembagian-garis") return { kind: "public" };
   // Latihan Soal Harian dan Simulasi TKA dijual sebagai produk sendiri.
   if (parts[0]?.startsWith("mastering-")) return { kind: "product", product: "harian" };
   if (parts[0] === "simulasi-tka") return { kind: "product", product: "tka" };

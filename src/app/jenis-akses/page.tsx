@@ -27,7 +27,7 @@ export default function Page() {
         </ul>
         <p>Semua Kelas, Per Jenjang, dan Per Kelas tidak ikut membuka Simulasi TKA dan Latihan Soal Harian. Keduanya dibeli terpisah.</p>
         <p>Pembelian lewat halaman Scalev. <a href={accessUrl()} className="link link-success">Lihat halaman pembelian</a>.</p></> },
-      { id: "gratis", title: "Tanpa akses", body: <p>Bab pertama setiap kelas boleh dibuka tanpa login: materi dan latihan, tanpa evaluasi. Akun yang masa aksesnya habis tetap bisa masuk dan melihat riwayat belajarnya, tetapi bab berbayar terkunci kembali.</p> },
+      { id: "gratis", title: "Tanpa akses", body: <p>Bab pertama setiap kelas boleh dibuka tanpa login: materi dan latihan, tanpa evaluasi. Mastering Pembagian Garis juga gratis untuk semua. Akun yang masa aksesnya habis tetap bisa masuk dan melihat riwayat belajarnya, tetapi bab berbayar terkunci kembali.</p> },
       { id: "gabung", title: "Menggabungkan akses", body: <ul>
         <li>Anak kelas 3 yang ingin berlatih TKA dan Latihan Harian: Per Kelas ditambah dua bagian itu.</li>
         <li>Dua anak berbeda kelas memakai akun masing-masing, karena satu akun untuk satu siswa.</li>
