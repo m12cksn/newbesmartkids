@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { ClassHero, ChapterPath } from "@/components/class/ClassHero";
+import { ClassHero } from "@/components/class/ClassHero";
 import { MaterialCard } from "@/components/class/MaterialCard";
 import { TkaClassLink } from "@/components/tka/TkaClassLink";
 import { freeMaterialSlugs } from "@/lib/access-rules";
@@ -50,7 +50,7 @@ async function ClassPageContent({ params }: { params: Promise<{ slug: string }> 
           {classMaterials.length > 0 && <p className="max-w-md text-sm leading-6 text-base-content/60">Kerjakan berurutan. Setiap bab berisi peraga, latihan di tiap subbab, dan evaluasi 24 soal.</p>}
         </div>
         {classMaterials.length > 0 ? <>
-          <div className="mt-6"><ChapterPath list={classMaterials} /></div>
+          
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{classMaterials.map(m => <MaterialCard key={m.id} material={m} classSlug={classItem.slug} free={m.id === free?.id} />)}</div>
         </> : <div className="mt-6 rounded-md border border-dashed border-base-300 bg-base-100 p-6 text-base-content/70">Bab Kelas {classItem.id} sedang disusun. Sementara itu, coba <Link href="/#kelas" className="link text-success">kelas lain</Link> atau <Link href="/mastering-penjumlahan-pengurangan/level-1" className="link text-success">latihan harian</Link>.</div>}
       </section>

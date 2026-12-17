@@ -1,7 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { cardTones, Drawing, motifs, Pattern } from "@/components/home/ClassCardArt";
+import { cardTones, motifs, Pattern } from "@/components/home/ClassCardArt";
+import { TopicArt, topicKind, topicTone } from "./TopicArt";
 import type { MaterialItem } from "@/data/materials";
 
 const ink = "#17352a";
@@ -18,40 +19,66 @@ function Glyphs({ items }: { items: string[] }) {
       style={{ ...s, color: ink, opacity: i % 2 ? 0.16 : 0.24, "--t": `${9 + i * 1.7}s`, "--d": `${-i * 1.3}s`, "--r": `${i % 2 ? -12 : 9}deg`, "--dy": "-12px" } as CSSProperties}>{all[i]}</span>)}</div>;
 }
 
-/** Bagian atas halaman kelas: warna dan gambar sama dengan kartu kelas di beranda. */
-export function ClassHero({ id, slug, tag, phase, list, free }: { id: number; slug: string; tag: string; phase: string; list: MaterialItem[]; free: MaterialItem | null }) {
+/** Bagian atas halaman kelas: sedikit tulisan, gambar Bab 1 besar dengan satu tombol, lalu deretan bab lain bergambar.
+ *  Warna dan pola sama dengan kartu kelas di beranda. */
+export function ClassHero({ id, slug, tag, list, free }: { id: number; slug: string; tag: string; phase?: string; list: MaterialItem[]; free: MaterialItem | null }) {
   const tone = cardTones[(id - 1) % cardTones.length];
-  const topics = [...new Set(list.map(m => m.topic))];
-  const first = list[0];
-  return <section aria-labelledby="judul-kelas" className="relative overflow-hidden rounded-md border border-neutral/10" style={{ background: tone.bg }}>
+  const start = free ?? list[0];
+  const rest = list.filter(m => m.id !== start?.id);
+  return <section aria-labelledby="judul-kelas" className="relative overflow-hidden rounded-2xl border border-neutral/10" style={{ background: tone.bg }}>
     <Pattern kind={id - 1} color={tone.line} id={`hero-${id}`} />
     <Glyphs items={motifs[(id - 1) % motifs.length]} />
-    <div className="relative grid items-center gap-8 px-5 py-9 sm:px-10 sm:py-12 lg:grid-cols-[1.15fr_1fr] lg:px-14 lg:py-14">
-      <div style={{ color: ink }}>
-        <h1 id="judul-kelas" className="relative inline-block text-6xl font-extrabold leading-none sm:text-7xl lg:text-8xl">Kelas {id}
+    <div className="relative grid grid-cols-[minmax(0,1fr)] items-center gap-6 px-4 py-6 sm:px-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12 lg:px-14 lg:py-14">
+      <div style={{ color: ink }} className="min-w-0">
+        <h1 id="judul-kelas" className="relative inline-block text-5xl font-extrabold leading-none sm:text-7xl lg:text-8xl">Kelas {id}
           <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" className="absolute -bottom-3 left-0 h-3 w-full sm:-bottom-4 sm:h-4">
             <path d="M4 12C60 4 110 15 160 9s96 -6 136 1" fill="none" stroke="#e8590c" strokeWidth="5" strokeLinecap="round" className="bsk-draw" style={{ "--len": "320" } as CSSProperties} /></svg></h1>
-        <p className="mt-8 max-w-xl text-lg leading-8 sm:text-xl">{tag}. Fase {phase}, materi disusun bab demi bab dengan peraga yang bisa digeser dan diketuk.</p>
-        {list.length > 0 ? <>
-          <p className="mt-5 text-base"><strong>{list.length} bab</strong> tersedia{free ? <>. Bab {free.chapter} bisa dicoba tanpa akun.</> : "."}</p>
-          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Topik di kelas ini">{topics.map(t => <li key={t} className="rounded-full border border-current/25 bg-white/60 px-3 py-1 text-sm font-semibold">{t}</li>)}</ul>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href={`/kelas/${slug}/materi/${(free ?? first).slug}`} className="btn btn-neutral gap-1.5">Mulai dari Bab {(free ?? first).chapter}<ArrowRight className="size-4" strokeWidth={2} aria-hidden="true" /></Link>
-            <Link href="#daftar-bab" className="btn btn-ghost border border-current/20 bg-white/50 hover:bg-white/80">Lihat semua bab</Link>
-          </div>
-        </> : <p className="mt-5 text-base">Bab untuk kelas ini sedang disiapkan.</p>}
+        <p className="mt-6 text-xl font-bold sm:text-2xl">{tag}.</p>
+        {rest.length > 0 && <div className="mt-6 hidden lg:block"><ChapterStrip list={rest} /></div>}
       </div>
-      {/* Gambar kelas di atas kertas berpetak yang ditempel selotip. */}
-      <div className="relative mx-auto w-full max-w-sm sm:max-w-md">
-        <div className="relative -rotate-2 rounded-sm bg-white p-4 shadow-[0_14px_30px_-16px_rgb(23_53_42/0.45)] sm:p-6">
-          <div className="bsk-graph-paper absolute inset-0 rounded-sm" aria-hidden="true" />
-          <span aria-hidden="true" className="absolute -top-3 left-8 h-6 w-20 -rotate-6 bg-[#f7d774]/75" />
-          <span aria-hidden="true" className="absolute -top-3 right-8 h-6 w-16 rotate-3 bg-[#f7d774]/75" />
-          <svg viewBox="0 0 120 90" role="img" aria-label={`Gambar matematika Kelas ${id}`} className="relative w-full"><Drawing id={id} /></svg>
-        </div>
-      </div>
+      {start ? <StartCard classId={id} slug={slug} material={start} free={Boolean(free)} /> : <p className="text-base" style={{ color: ink }}>Bab untuk kelas ini sedang disiapkan.</p>}
+      {rest.length > 0 && <div className="min-w-0 lg:hidden"><ChapterStrip list={rest} /></div>}
     </div>
   </section>;
+}
+
+/** Kartu besar Bab 1: gambar topik, judul bab, dan satu tombol mulai. */
+function StartCard({ classId, slug, material, free }: { classId: number; slug: string; material: MaterialItem; free: boolean }) {
+  const kind = topicKind(material.topic, material.title), t = topicTone[kind];
+  return <Link href={`/kelas/${slug}/materi/${material.slug}`} aria-label={`Mulai Bab ${material.chapter}: ${material.title}${free ? ", gratis tanpa daftar" : ""}`}
+    className="group block overflow-hidden rounded-2xl bg-white shadow-[0_18px_36px_-20px_rgb(23_53_42/0.55)] ring-1 ring-neutral/10 transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-success/50">
+    <div className="relative h-44 sm:h-52" style={{ background: t.bg, backgroundImage: `radial-gradient(${t.line} 1.2px, transparent 1.3px)`, backgroundSize: "16px 16px" }}>
+      <span aria-hidden="true" className="absolute -bottom-6 left-3 select-none text-[8rem] font-extrabold leading-none" style={{ color: "transparent", WebkitTextStroke: `2px ${t.line}` }}>{String(material.chapter).padStart(2, "0")}</span>
+      <TopicArt kind={kind} className="absolute right-4 top-1/2 h-[80%] -translate-y-1/2 transition duration-300 group-hover:scale-105" />
+      {free && <span className="absolute left-3 top-3 rounded-lg bg-warning px-2.5 py-1 text-sm font-extrabold text-warning-content">Gratis, tanpa daftar</span>}
+    </div>
+    <div className="p-4 sm:p-5">
+      <p className="text-sm font-bold text-success">Bab {material.chapter} Kelas {classId}</p>
+      <p className="mt-0.5 text-xl font-extrabold leading-snug text-neutral sm:text-2xl">{material.title}</p>
+      <span className="btn btn-success mt-4 h-14 w-full rounded-xl text-lg">Mulai Bab {material.chapter}<ArrowRight className="size-5 transition group-hover:translate-x-1" aria-hidden="true" /></span>
+    </div>
+  </Link>;
+}
+
+/** Deretan bab berikutnya dalam bentuk gambar kecil; geser ke samping di HP. */
+function ChapterStrip({ list }: { list: MaterialItem[] }) {
+  return <nav aria-label="Bab lainnya">
+    <p className="text-sm font-bold" style={{ color: ink }}>{list.length} bab lagi</p>
+    <ol className="-mx-4 mt-2 flex gap-2.5 overflow-x-auto px-4 pb-2 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
+      {list.map(m => {
+        const kind = topicKind(m.topic, m.title), t = topicTone[kind];
+        return <li key={m.id} className="shrink-0">
+          <a href={`#bab-${m.chapter}`} title={m.title} className="flex w-24 flex-col items-center gap-1 rounded-xl bg-white/80 p-2 text-center ring-1 ring-neutral/10 transition hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-success/40">
+            <span className="relative grid h-14 w-full place-items-center rounded-lg" style={{ background: t.bg }}>
+              <TopicArt kind={kind} className="h-11" />
+              <span className="absolute left-1 top-1 grid size-5 place-items-center rounded-full bg-white text-[11px] font-extrabold text-neutral">{m.chapter}</span>
+            </span>
+            <span className="line-clamp-2 text-[11px] font-semibold leading-tight text-neutral">{m.title}</span>
+          </a>
+        </li>;
+      })}
+    </ol>
+  </nav>;
 }
 
 /** Peta urutan bab: nomor bab terhubung garis putus-putus, bisa diklik untuk lompat ke kartunya. */
