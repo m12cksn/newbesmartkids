@@ -75,8 +75,8 @@ const art = (k, cls = "") => `<svg class="art art-${k} ${cls}" viewBox="0 0 120 
 const artScene = `<div class="scene" aria-hidden="true">${ORDER.map((k, i) => `<div class="sc sc-${k}" style="--i:${i}">${art(k)}<span>${esc(P[k].title)}</span></div>`).join("")}</div>`;
 
 const video = `<video class="vis" src="${VID}" poster="${POSTER}" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>`;
-const foot = `<p class="foot">© BeSmartKids. <a href="https://newbesmartkids.vercel.app/">newbesmartkids.vercel.app</a></p>`;
-const aksesNote = `Setelah pembayaran diterima, admin mengirim username dan PIN lewat WhatsApp maksimal 1 × 24 jam. Masuk di newbesmartkids.vercel.app, lalu mulai belajar. Masa akses 12 bulan sejak akun aktif.`;
+const foot = `<p class="foot">© BeSmartKids. <a href="https://www.besmartkids.id/">besmartkids.id</a></p>`;
+const aksesNote = `Setelah pembayaran diterima, admin mengirim username dan PIN lewat WhatsApp maksimal 1 × 24 jam. Masuk di besmartkids.id, lalu mulai belajar. Masa akses 12 bulan sejak akun aktif.`;
 
 // ---------- isi per halaman ----------
 const NOT_ALL = "Simulasi TKA dan Latihan Harian dijual terpisah";
