@@ -26,7 +26,7 @@ const BAB = { all: babOf(1, 9), sd: babOf(1, 6), smp: babOf(7, 9) };
 // Bundle price option (BPO) Scalev per bagian; harga ikut variant/BPO di Scalev dan dibaca ulang di halaman.
 const UID = {
   semua: "bpo_bnZ6yH0nQJl2MRXy-O-N3OLZ", sd: "bpo_eMntbgpjaI5ZxqiovvHU9GkB", smp: "bpo_ClHi4BTdTba0Z3Qfs00FH2Rc",
-  tka: "bpo_S5o2dOlauoTdP4JWgdPMCf9U", harian: "bpo_RQP7DAHohqnogNn4bFLSutrY",
+  tka: "bpo_S5o2dOlauoTdP4JWgdPMCf9U", harian: "bpo_RQP7DAHohqnogNn4bFLSutrY", buku: "bpo_1bF3qyimrbhKOhVpEGiQYQb2",
   k1: "bpo_XPrB4ZgEH6e6mZi1lNhA-0Ev", k2: "bpo_Omj7MIBY66TSANSFWqyaD5jp", k3: "bpo_UsQaXXSL1GF8sKgmcM6RphNA",
   k4: "bpo_6LmuYQniW3HVi63jjVC-uhOe", k5: "bpo_ByrX7oHquk-lgLA9UVLoZ3yO", k6: "bpo_2kZlBRQnUNl4FoOy3lSKd4FN",
   k7: "bpo_B0P1YDiZsP4-jiqxyfIO_1Nh", k8: "bpo_zydG-pat99Sze0OdTH41DKM4", k9: "bpo_lqsmK7spBTLxFVktf8V4KxQP",
@@ -44,8 +44,12 @@ const P = {
   harian: { slug: "bagian-latihan-harian", title: "Latihan Soal Harian", price: 12900, hub: "Tujuh soal baru setiap hari, tiga tingkat kesulitan.",
     pkgs: [{ uid: UID.harian, name: "Latihan Soal Harian", desc: `3 level, ${MASA}`, price: 12900 }] },
 };
+// Buku digital (PDF) dijual terpisah dari akses belajar: tidak membuka materi di website dan tidak membuat akun.
+P.buku = { slug: "buku-cara-curang", title: "Kumpulan Cara Curang", price: 39000, hub: "Buku digital PDF, 116 halaman: 50 trik hitung cepat dengan langkah, latihan, dan kunci jawaban.",
+  pkgs: [{ uid: UID.buku, name: "Kumpulan Cara Curang", desc: "Buku digital PDF, 116 halaman", price: 39000 }] };
 const HUB = { slug: "besmartkids-pilih-bagian" };
 const ORDER = ["semua", "jenjang", "kelas", "tka", "harian"];
+const PAGES = [...ORDER, "buku"];
 
 const VID = ASSET + "produk-bagian-hitung.mp4", POSTER = ASSET + "produk-bagian-hitung.webp";
 const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -109,6 +113,13 @@ ${spk(14, 14, 0, .9)}${spk(112, 100, 3, .8)}`,
 <path d="M88 52l3 3 5-6" class="ln acc tick" style="--i:0"/><path d="M88 66l3 3 5-6" class="ln acc tick" style="--i:1"/><path d="M88 80l3 3 5-6" class="ln acc tick" style="--i:2"/><path d="M100 52h8M100 66h8M100 80h8" class="ln soft"/>
 ${[91, 98, 105].map((x, i) => `<circle cx="${x}" cy="93" r="3.1" class="${i === 1 ? "fa" : "dd"}"/>`).join("")}
 ${spk(10, 36, 0, .9)}${spk(76, 20, 2, 1)}${spk(116, 18, 4, .7)}`,
+  buku: `<ellipse cx="58" cy="108" rx="40" ry="4" class="sd"/>
+<g class="bookbob"><rect x="30" y="16" width="60" height="88" rx="4" class="fa"/><rect x="90" y="20" width="5" height="80" rx="1.5" class="fg"/><rect x="30" y="16" width="60" height="88" rx="4" class="ln"/><path d="M90 20h5v80h-5M92 28v64" class="ln thin"/><path d="M39 16v88" class="ln thin wh"/>
+<text x="65" y="46" text-anchor="middle" class="tx4">Cara</text><text x="65" y="61" text-anchor="middle" class="tx4">Curang</text><path d="M52 66h26" class="ln thin wh"/>
+<path d="M66 72 56 86h7l-3 12 11-15h-7l4-11Z" class="fh"/><path d="M66 72 56 86h7l-3 12 11-15h-7l4-11Z" class="ln thin"/></g>
+<g class="burst"><path d="M94.0 20.0 L97.1 24.4 L102.0 22.1 L102.5 27.5 L107.9 28.0 L105.6 32.9 L110.0 36.0 L105.6 39.1 L107.9 44.0 L102.5 44.5 L102.0 49.9 L97.1 47.6 L94.0 52.0 L90.9 47.6 L86.0 49.9 L85.5 44.5 L80.1 44.0 L82.4 39.1 L78.0 36.0 L82.4 32.9 L80.1 28.0 L85.5 27.5 L86.0 22.1 L90.9 24.4Z" class="fh"/><path d="M94.0 20.0 L97.1 24.4 L102.0 22.1 L102.5 27.5 L107.9 28.0 L105.6 32.9 L110.0 36.0 L105.6 39.1 L107.9 44.0 L102.5 44.5 L102.0 49.9 L97.1 47.6 L94.0 52.0 L90.9 47.6 L86.0 49.9 L85.5 44.5 L80.1 44.0 L82.4 39.1 L78.0 36.0 L82.4 32.9 L80.1 28.0 L85.5 27.5 L86.0 22.1 L90.9 24.4Z" class="ln thin"/><text x="94" y="38" text-anchor="middle" class="tx5">50</text><text x="94" y="46" text-anchor="middle" class="tx6">trik</text></g>
+<text x="12" y="46" class="sym" style="--i:0">×</text><text x="8" y="92" class="sym" style="--i:1">%</text><text x="106" y="86" class="sym" style="--i:2">√</text><text x="108" y="62" class="sym" style="--i:3">÷</text>
+${spk(20, 18, 1, .8)}${spk(110, 106, 3, .7)}`,
   harian: `<ellipse cx="46" cy="107" rx="42" ry="4" class="sd"/>
 <rect x="10" y="26" width="76" height="76" rx="6" class="fp"/><rect x="10" y="26" width="76" height="76" rx="6" class="ln"/>
 <path d="M10 32a6 6 0 0 1 6-6h64a6 6 0 0 1 6 6v10H10Z" class="fa"/><text x="48" y="38" text-anchor="middle" class="tx">Harian</text>
@@ -119,7 +130,7 @@ ${days}${dots}${tomorrow}<path d="M20 92h56" class="ln soft"/><path d="M20 97h30
 ${spk(112, 54, 1, .8)}${spk(92, 20, 3, .7)}`,
 };
 const art = (k, cls = "") => `<svg class="art art-${k} ${cls}" viewBox="0 0 120 120" role="img" aria-hidden="true" focusable="false">${ART[k]}</svg>`;
-const artScene = `<div class="scene" aria-hidden="true">${ORDER.map((k, i) => `<div class="sc sc-${k}" style="--i:${i}">${art(k)}<span>${esc(P[k].title)}</span></div>`).join("")}</div>`;
+const artScene = `<div class="scene" aria-hidden="true">${PAGES.map((k, i) => `<div class="sc sc-${k}" style="--i:${i}">${art(k)}<span>${esc(P[k].title)}</span></div>`).join("")}</div>`;
 
 const video = `<video class="vis" src="${VID}" poster="${POSTER}" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>`;
 const foot = `<p class="foot">© BeSmartKids. <a href="https://www.besmartkids.id/">besmartkids.id</a></p>`;
@@ -150,26 +161,35 @@ const detail = {
     points: ["30 soal per indikator", "Paket soal berganti setiap 10 hari", "Bukan produk resmi dan bukan naskah resmi TKA"],
     extra: "",
   }),
+  buku: () => ({
+    lead: "Buku digital berisi 50 trik hitung cepat, lengkap dengan langkah, latihan, dan kunci jawaban.",
+    points: ["PDF 116 halaman, 50 trik hitung cepat", "Perkalian, akar, persen, pembagian dan pecahan, soal cerita, Psikotes dan TIU", "Langkah demi langkah, kotak praktik, soal latihan, dan kunci jawaban"],
+    extra: "",
+  }),
   harian: () => ({
     lead: "Tujuh soal baru setiap hari, supaya berhitung jadi kebiasaan.",
     points: ["Soal baru setiap hari pukul 00.00 WIB", "3 level, bisa diulang bila ingin berlatih lagi", NOT_ALL.replace("Simulasi TKA dan Latihan Harian", "Materi per kelas dan Simulasi TKA")],
     extra: `<details class="row"><summary>Topik soal${ico("down")}</summary><p>Berhitung bersusun, jarimatika, pembagian garis, penjumlahan dan pengurangan, perkalian dan pembagian.</p></details>`,
   }),
 };
+const bukuFaq = () => `<details class="row"><summary>Cara menerima buku${ico("down")}</summary><p>Setelah pembayaran diterima, file PDF dikirim ke email yang Anda isi. Cek folder spam bila belum masuk, atau hubungi admin.</p></details>
+<details class="row"><summary>Apakah ini akses ke website?${ico("down")}</summary><p>Tidak. Buku ini file PDF terpisah dan tidak membuka materi di website BeSmartKids. Untuk belajar interaktif, lihat <a href="${BASE}${HUB.slug}">halaman Pilih Bagian</a>.</p></details>
+<details class="row"><summary>Apakah ada biaya berlangganan?${ico("down")}</summary><p>Tidak. Bayar sekali, file PDF menjadi milik Anda.</p></details>`;
 const faqFor = () => `<details class="row"><summary>Cara mendapatkan akses${ico("down")}</summary><p>${aksesNote}</p></details>
 <details class="row"><summary>Apakah ada biaya berlangganan?${ico("down")}</summary><p>Tidak. Bayar sekali untuk akses 12 bulan. Setelah itu akses bisa diperpanjang bila perlu.</p></details>
 <details class="row"><summary>Ingin bagian lain juga?${ico("down")}</summary><p>Setiap bagian dipesan terpisah. Lihat semuanya di <a href="${BASE}${HUB.slug}">halaman Pilih Bagian</a>.</p></details>`;
 
 function formHtml(k) {
+  const buku = k === "buku";
   const multi = P[k].pkgs.length > 1;
   const grid = P[k].pkgs.length > 3 ? " co-grid" : "";
   return `<form class="fcard" id="bsk-co" novalidate>
-<div class="fh"><h2>Pesan sekarang</h2><p>Akun dikirim lewat WhatsApp maksimal 1 × 24 jam setelah pembayaran.</p></div>
+<div class="fh"><h2>${buku ? "Pesan bukunya" : "Pesan sekarang"}</h2><p>${buku ? "File PDF dikirim ke email Anda setelah pembayaran diterima." : "Akun dikirim lewat WhatsApp maksimal 1 × 24 jam setelah pembayaran."}</p></div>
 ${multi ? `<p class="st"><b class="sn">1</b>${k === "jenjang" ? "Pilih jenjang" : "Pilih kelas"}</p>` : ""}<div id="co-pkgs" class="${grid.trim()}" role="radiogroup" aria-label="Pilihan"></div>
-<p class="st"><b class="sn">${multi ? 2 : 1}</b>Data orang tua</p>
+<p class="st"><b class="sn">${multi ? 2 : 1}</b>${buku ? "Data pembeli" : "Data orang tua"}</p>
 <div class="two"><label class="f">Nama lengkap<input name="name" autocomplete="name" required></label>
 <label class="f">No. WhatsApp<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="081234567890" required></label></div>
-<label class="f" id="co-email" hidden>Email (isi jika diminta)<input name="email" type="email" autocomplete="email" placeholder="nama@email.com"></label>
+<label class="f" id="co-email"${buku ? "" : " hidden"}>${buku ? "Email untuk menerima file" : "Email (isi jika diminta)"}<input name="email" type="email" autocomplete="email" placeholder="nama@email.com"${buku ? " required" : ""}></label>
 <p class="st"><b class="sn">${multi ? 3 : 2}</b>Pembayaran</p>
 <div id="co-pay" role="radiogroup" aria-label="Metode pembayaran"><p class="muted">Memuat metode pembayaran…</p></div>
 <div class="sum" aria-live="polite"><div id="co-lines"></div><div id="co-fees"></div><div class="co-row co-total"><span>Total</span><span id="co-total">–</span></div></div>
@@ -191,9 +211,9 @@ const side = (inner, k) => `<aside class="side"><div class="nav">${logo}${k ? `<
 
 function detailBody(k) {
   const d = detail[k](), p = P[k];
-  const harga = `<p class="price">${p.pkgs.length > 1 ? "mulai " : ""}<strong>${rupiah(p.price)}</strong> <span>untuk akses 12 bulan</span></p>`;
+  const harga = `<p class="price">${p.pkgs.length > 1 ? "mulai " : ""}<strong>${rupiah(p.price)}</strong> <span>${k === "buku" ? "sekali bayar, file PDF" : "untuk akses 12 bulan"}</span></p>`;
   return `${sprite}${deco}<div class="pg" data-k="${k}">${side(`<div class="ttl"><h1>${esc(p.title)}</h1>${harga}<p class="lead">${esc(d.lead)}</p></div><div class="vis" aria-hidden="true">${art(k)}</div><ul class="pts">${d.points.map(t => `<li>${ico("check")}<span>${esc(t)}</span></li>`).join("")}</ul>`, true)}
-<main class="main" id="order">${formHtml(k)}<div class="more">${d.extra}${faqFor()}</div>${foot}</main></div>`;
+<main class="main" id="order">${formHtml(k)}<div class="more">${d.extra}${k === "buku" ? bukuFaq() : faqFor()}</div>${foot}</main></div>`;
 }
 
 function hubBody() {
@@ -203,8 +223,10 @@ function hubBody() {
     const p = P[k], spot = k === SPOT;
     return `<a class="opt${spot ? " spot" : ""}" data-k="${k}" href="${BASE}${p.slug}">${art(k, "oi")}<span class="ot">${spot ? `<em class="badge">Terlaris</em>` : ""}<strong>${esc(p.title)}</strong><span>${esc(p.hub)}</span></span><span class="op">${p.pkgs.length > 1 ? "<small>mulai</small> " : ""}${rupiah(p.price)}</span>${ico("right", 20)}</a>`;
   }).join("");
+  const bp = P.buku, bookRow = `<a class="opt" data-k="buku" href="${BASE}${bp.slug}">${art("buku", "oi")}<span class="ot"><strong>${esc(bp.title)}</strong><span>${esc(bp.hub)}</span></span><span class="op">${rupiah(bp.price)}</span>${ico("right", 20)}</a>`;
   return `${sprite}${deco}<div class="pg" data-k="hub">${side(`<div class="ttl"><h1>Pilih bagian BeSmartKids</h1><p class="lead">Matematika interaktif Kelas 1 sampai 9. Pilih yang anak butuhkan, bayar sekali, akses 12 bulan.</p></div>${artScene}`, false)}
-<main class="main hub"><h2 class="hh">Lima pilihan</h2><nav class="opts" aria-label="Pilihan bagian">${rows}</nav><p class="note">Akun dikirim lewat WhatsApp maksimal 1 × 24 jam setelah pembayaran diterima.</p>${foot}</main></div>`;
+<main class="main hub"><h2 class="hh">Lima pilihan</h2><nav class="opts" aria-label="Pilihan bagian">${rows}</nav>
+<h2 class="hh hh2">Buku digital</h2><nav class="opts" aria-label="Buku digital">${bookRow}</nav><p class="note">Akun belajar dikirim lewat WhatsApp maksimal 1 × 24 jam setelah pembayaran diterima. Buku PDF dikirim lewat email.</p>${foot}</main></div>`;
 }
 
 // ---------- skrip checkout (diambil dari halaman recovery, tanpa hitung mundur) ----------
@@ -244,12 +266,14 @@ const extraCss = `
 #bsk-app:has(.pg[data-k=kelas]){--a:#c2452f;--ad:#9e3523;--al:#fbebe7;--canvas:#fbf1ee}
 #bsk-app:has(.pg[data-k=tka]){--a:#6b4bc4;--ad:#553aa0;--al:#efebfa;--canvas:#f3f0fa}
 #bsk-app:has(.pg[data-k=harian]){--a:#a65f00;--ad:#854c00;--al:#fbf0de;--canvas:#fbf5ea}
+#bsk-app:has(.pg[data-k=buku]){--a:#0e7490;--ad:#0b5a72;--al:#e3f3f7;--canvas:#eaf5f8}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#eef6f1;color:var(--ink);font-family:Poppins,system-ui,sans-serif;font-size:16px;line-height:1.55}
 body:has(.pg[data-k=jenjang]){background:#eef2fa}
 body:has(.pg[data-k=kelas]){background:#fbf1ee}
 body:has(.pg[data-k=tka]){background:#f3f0fa}
 body:has(.pg[data-k=harian]){background:#fbf5ea}
+body:has(.pg[data-k=buku]){background:#eaf5f8}
 #bsk-app{position:relative;isolation:isolate}
 #bsk-app,#bsk-app *{box-sizing:border-box}
 :where(#bsk-app) :is(h1,h2,p,ul,ol){margin:0}
@@ -349,6 +373,7 @@ body:has(.pg[data-k=harian]){background:#fbf5ea}
 
 /* hub: satu daftar berbingkai, tiap baris diberi warna produknya */
 .hh{font-size:1.25rem;font-weight:600;margin-bottom:12px}
+.hh2{margin-top:24px}
 .opts{display:grid;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.06)}
 .opt{--c:#1a7f5a;--cl:#e6f2ec;display:grid;grid-template-columns:12px minmax(0,1fr) auto 20px;gap:4px 16px;align-items:center;padding:16px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:72px;transition:background-color .15s ease-out}
 .opt::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c);align-self:start;margin-top:6px}
@@ -358,6 +383,7 @@ body:has(.pg[data-k=harian]){background:#fbf5ea}
 .opt[data-k=kelas]{--c:#c2452f;--cl:#fbebe7}
 .opt[data-k=tka]{--c:#6b4bc4;--cl:#efebfa}
 .opt[data-k=harian]{--c:#a65f00;--cl:#fbf0de}
+.opt[data-k=buku]{--c:#0e7490;--cl:#e3f3f7}
 /* sorotan: pilihan terlaris */
 #bsk-app .opt.spot{grid-template-columns:minmax(0,1fr) auto 40px;padding:24px 16px;background:var(--cl);border-bottom:1px solid var(--line)}
 #bsk-app .opt.spot:hover{background:#dde6f8}
@@ -383,6 +409,7 @@ body:has(.pg[data-k=harian]){background:#fbf5ea}
 .art-kelas{--c:#c2452f;--ct:#fbebe7}
 .art-tka{--c:#6b4bc4;--ct:#efebfa}
 .art-harian{--c:#a65f00;--ct:#fbf0de}
+.art-buku{--c:#0e7490;--ct:#e3f3f7}
 .art .fa{fill:var(--c)}
 .art .ft,.art .fd{fill:var(--ct);stroke:var(--c);stroke-width:1.5}
 .art .fp{fill:#fff}
@@ -404,6 +431,11 @@ body:has(.pg[data-k=harian]){background:#fbf5ea}
 .art .dd{fill:#fff;stroke:var(--line2);stroke-width:1.6;stroke-dasharray:2.5 2.5}
 .art .tx{font:600 8.5px Poppins,system-ui,sans-serif;fill:#fff}
 .art .tx2{font:600 6px Poppins,system-ui,sans-serif;fill:var(--ink2)}
+.art .tx4{font:700 12px Poppins,system-ui,sans-serif;fill:#fff}
+.art .tx5{font:700 13px Poppins,system-ui,sans-serif;fill:var(--ink)}
+.art .tx6{font:600 6px Poppins,system-ui,sans-serif;fill:var(--ink)}
+.art .sym{font:600 15px Poppins,system-ui,sans-serif;fill:var(--c);opacity:.75}
+.art .ln.wh{stroke:#fff;opacity:.5}
 .art .tx3{font:600 7.5px Poppins,system-ui,sans-serif;fill:var(--ink)}
 .art .sp{fill:var(--hi);stroke:var(--ink);stroke-width:1}
 .art .stp{stroke:var(--ink);stroke-width:1.2}
@@ -417,8 +449,8 @@ body:has(.pg[data-k=harian]){background:#fbf5ea}
 .opt{grid-template-columns:64px minmax(0,1fr) auto 20px}
 .opt::before{display:none}
 .oi{width:64px;height:64px}
-#bsk-app .opt.spot{grid-template-columns:80px minmax(0,1fr) auto 40px}
-.opt.spot .oi{width:80px;height:80px}
+#bsk-app .opt.spot{grid-template-columns:72px minmax(0,1fr) auto 40px}
+.opt.spot .oi{width:72px;height:72px}
 .opt>svg:not(.art){justify-self:end}
 @media(max-width:559px){
  .opt,#bsk-app .opt.spot{grid-template-columns:56px minmax(0,1fr) 20px;grid-template-areas:"i t r" "i p r";align-items:center}
@@ -434,8 +466,6 @@ body:has(.pg[data-k=harian]){background:#fbf5ea}
  .vis{width:min(100%,300px);padding:16px}
  .scene{display:grid;grid-area:vis;grid-template-columns:repeat(6,1fr);gap:16px 8px;align-content:start}
  .sc{grid-column:span 2;display:grid;justify-items:center;gap:4px;text-align:center}
- .sc:nth-child(4){grid-column:2/span 2}
- .sc:nth-child(5){grid-column:4/span 2}
  .sc .art{width:84px;height:84px}
  .sc span{font-size:.8125rem;font-weight:500;line-height:1.3;color:var(--ink)}
 }
@@ -465,6 +495,12 @@ body:has(.pg[data-k=harian]){background:#fbf5ea}
  @keyframes wig{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(5deg)}}
  .art .ring{animation:ring 6s linear infinite}
  @keyframes ring{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+ .art .bookbob{animation:bob 3.4s ease-in-out infinite}
+ @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+ .art .burst{transform-box:fill-box;transform-origin:center;animation:burst 3s ease-in-out infinite}
+ @keyframes burst{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.08)}}
+ .art .sym{animation:symf 4s ease-in-out infinite;animation-delay:calc(var(--i) * .7s)}
+ @keyframes symf{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-6px);opacity:.9}}
  .art .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.3s ease-in-out infinite}
  @keyframes flick{0%,100%{transform:scaleY(1) scaleX(1)}50%{transform:scaleY(1.1) scaleX(.94)}}
  .sc .art{animation:float 4s ease-in-out infinite;animation-delay:calc(var(--i) * .5s)}
@@ -484,8 +520,11 @@ body:has(.pg[data-k=harian]){background:#fbf5ea}
  .main.hub>*{width:100%}
  .fcard{padding:32px}
  .more{padding:0 24px}
- .opt{padding:16px 24px}
- #bsk-app .opt.spot{padding:24px 24px}
+ .opt{padding:10px 24px}
+ .opt .oi{width:56px;height:56px}
+ .main.hub .hh{margin-bottom:8px}
+ .hh2{margin-top:16px}
+ #bsk-app .opt.spot{padding:16px 24px}
  .cta{position:sticky;bottom:16px;z-index:2}
  .hh{font-size:1.5rem}
 }
@@ -519,10 +558,11 @@ const mount = html => `(function(){var root=document.getElementById("bsk-app");r
 const files = [];
 writeFileSync(path.join(out, "produk-bagian-hub.js"), mount(hubBody())); files.push("hub");
 writeFileSync(path.join(out, "produk-bagian-hub-scalev-shell.html"), shell("BeSmartKids | Pilih Bagian", "Pilih bagian BeSmartKids: semua kelas, per jenjang, per kelas, Simulasi TKA, atau Latihan Soal Harian.", "hub"));
-for (const k of ORDER) {
-  writeFileSync(path.join(out, `produk-bagian-${k}.js`), mount(detailBody(k)) + co.replace("__PKGS__", JSON.stringify(P[k].pkgs.map(x => ({ k: x.name, uid: x.uid, name: x.name, desc: x.desc, price: x.price })))));
+for (const k of PAGES) {
+  const coK = k === "buku" ? co.replace("Pesan Akses 12 Bulan", "Beli Buku PDF").replace("ready:false}", "ready:false,needEmail:true}") : co;
+  writeFileSync(path.join(out, `produk-bagian-${k}.js`), mount(detailBody(k)) + coK.replace("__PKGS__", JSON.stringify(P[k].pkgs.map(x => ({ k: x.name, uid: x.uid, name: x.name, desc: x.desc, price: x.price })))));
   writeFileSync(path.join(out, `produk-bagian-${k}-scalev-shell.html`), shell(`BeSmartKids | ${P[k].title}`, P[k].hub, k)); files.push(k);
 }
 // Konfigurasi untuk skrip pembuat halaman Scalev dan uji: uid, slug, harga.
-writeFileSync(path.join(out, "produk-bagian-config.json"), JSON.stringify({ hub: HUB, pages: Object.fromEntries(ORDER.map(k => [k, { slug: P[k].slug, title: P[k].title, pkgs: P[k].pkgs }])) }, null, 2) + "\n");
+writeFileSync(path.join(out, "produk-bagian-config.json"), JSON.stringify({ hub: HUB, pages: Object.fromEntries(PAGES.map(k => [k, { slug: P[k].slug, title: P[k].title, pkgs: P[k].pkgs }])) }, null, 2) + "\n");
 console.log(`produk-bagian: ${files.length} halaman (${files.join(", ")}) + css + config di ${path.relative(process.cwd(), out) || "."}`);
