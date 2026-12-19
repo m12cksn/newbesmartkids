@@ -23,7 +23,7 @@ for (const f of ["produk-bagian.css", "produk-bagian-config.json", "produk-bagia
   assert.equal(await readFile(path.join(tmp, f), "utf8"), await readFile(path.join(land, f), "utf8"), `${f} tidak sinkron. Jalankan: node scripts/build-landing-produk-bagian.mjs`);
 
 const harga = {}; for (const k of keys) for (const p of cfg.pages[k].pkgs) harga[p.uid] = p.price;
-const expectPrice = { semua: 49000, jenjang: 24900, kelas: 12900, tka: 12900, harian: 12900, buku: 39000 };
+const expectPrice = { semua: 49000, jenjang: 24900, kelas: 12900, tka: 24900, harian: 24900, buku: 39000 };
 for (const k of keys) for (const p of cfg.pages[k].pkgs) assert.equal(p.price, expectPrice[k], `harga ${p.name}`);
 assert.equal(cfg.pages.kelas.pkgs.length, 9); assert.equal(cfg.pages.jenjang.pkgs.length, 2);
 assert.equal(new Set(Object.keys(harga)).size, 1 + 2 + 9 + 1 + 1 + 1, "uid bundle harus unik");
@@ -65,8 +65,8 @@ const nb = s => s.replace(/ /g, " ");
     { href: "https://be-smart-kids.myscalev.com/bagian-jenjang", h: "Per Jenjang", price: "mulai Rp24.900" },
     { href: "https://be-smart-kids.myscalev.com/bagian-semua-kelas", h: "Semua Kelas", price: "Rp49.000" },
     { href: "https://be-smart-kids.myscalev.com/bagian-per-kelas", h: "Per Kelas", price: "mulai Rp12.900" },
-    { href: "https://be-smart-kids.myscalev.com/bagian-tka", h: "Simulasi TKA", price: "Rp12.900" },
-    { href: "https://be-smart-kids.myscalev.com/bagian-latihan-harian", h: "Latihan Soal Harian", price: "Rp12.900" },
+    { href: "https://be-smart-kids.myscalev.com/bagian-tka", h: "Simulasi TKA", price: "Rp24.900" },
+    { href: "https://be-smart-kids.myscalev.com/bagian-latihan-harian", h: "Latihan Soal Harian", price: "Rp24.900" },
     { href: "https://be-smart-kids.myscalev.com/buku-cara-curang", h: "Kumpulan Cara Curang", price: "Rp39.000" },
   ]);
   assert.deepEqual(await page.$$eval(".opt .badge", e => e.map(x => [x.closest(".opt").dataset.k, x.textContent])), [["jenjang", "Terlaris"]], "satu label Terlaris, di Per Jenjang");

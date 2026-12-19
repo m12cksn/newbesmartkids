@@ -10,8 +10,8 @@ export const offers: Offer[] = [
   { id: "sd", name: "Jenjang SD", short: "SD (Kelas 1–6)", access: "Akses Materi SD (Kelas 1–6)", price: 24900, accounts: 1, months: 12, classes: range(1, 6), onSale: true },
   { id: "smp", name: "Jenjang SMP", short: "SMP (Kelas 7–9)", access: "Akses Materi SMP (Kelas 7–9)", price: 24900, accounts: 1, months: 12, classes: range(7, 9), onSale: true },
   { id: "kelas", name: "Per Kelas", short: "Satu kelas, dipilih saat membuat akun", access: "Akses Materi kelas pilihan", price: 12900, accounts: 1, months: 12, classes: [], pickClass: true, onSale: true },
-  { id: "tka", name: "Simulasi TKA", short: "Simulasi TKA Matematika SMP", access: "Akses Simulasi TKA Matematika SMP", price: 12900, accounts: 1, months: 12, classes: [], product: "tka", onSale: true },
-  { id: "harian", name: "Latihan Soal Harian", short: "Tujuh soal baru setiap hari, 3 level", access: "Akses Latihan Soal Harian", price: 12900, accounts: 1, months: 12, classes: [], product: "harian", onSale: true },
+  { id: "tka", name: "Simulasi TKA", short: "Simulasi TKA Matematika SMP", access: "Akses Simulasi TKA Matematika SMP", price: 24900, accounts: 1, months: 12, classes: [], product: "tka", onSale: true },
+  { id: "harian", name: "Latihan Soal Harian", short: "Tujuh soal baru setiap hari, 3 level", access: "Akses Latihan Soal Harian", price: 24900, accounts: 1, months: 12, classes: [], product: "harian", onSale: true },
   // Tidak dijual lagi, tetapi admin masih bisa membuatnya (misalnya untuk pesanan lama).
   { id: "sma", name: "Paket Jenjang SMA", short: "SMA (Kelas 10–12)", access: "Akses Materi SMA (Kelas 10–12)", price: 79000, accounts: 1, months: 12, classes: range(10, 12), onSale: false },
   { id: "keluarga", name: "Paket Keluarga (lama)", short: "Semua kelas (1–12), TKA, dan Latihan Harian", access: "Akses semua materi Kelas 1–12, Simulasi TKA, dan Latihan Soal Harian", price: 129000, accounts: 2, months: 12, classes: "all", onSale: false },
