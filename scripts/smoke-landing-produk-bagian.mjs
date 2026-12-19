@@ -18,15 +18,15 @@ const tmp = await mkdtemp(path.join(os.tmpdir(), "landing-produk-"));
 execFileSync("node", [path.join(root, "scripts", "build-landing-produk-bagian.mjs"), tmp], { stdio: "pipe" });
 const cfg = JSON.parse(await readFile(path.join(land, "produk-bagian-config.json"), "utf8"));
 const keys = Object.keys(cfg.pages);
-assert.deepEqual(keys, ["semua", "jenjang", "kelas", "tka", "harian"]);
+assert.deepEqual(keys, ["semua", "jenjang", "kelas", "tka", "harian", "buku"]);
 for (const f of ["produk-bagian.css", "produk-bagian-config.json", "produk-bagian-hub.js", "produk-bagian-hub-scalev-shell.html", ...keys.flatMap(k => [`produk-bagian-${k}.js`, `produk-bagian-${k}-scalev-shell.html`])])
   assert.equal(await readFile(path.join(tmp, f), "utf8"), await readFile(path.join(land, f), "utf8"), `${f} tidak sinkron. Jalankan: node scripts/build-landing-produk-bagian.mjs`);
 
 const harga = {}; for (const k of keys) for (const p of cfg.pages[k].pkgs) harga[p.uid] = p.price;
-const expectPrice = { semua: 49000, jenjang: 24900, kelas: 12900, tka: 12900, harian: 12900 };
+const expectPrice = { semua: 49000, jenjang: 24900, kelas: 12900, tka: 12900, harian: 12900, buku: 39000 };
 for (const k of keys) for (const p of cfg.pages[k].pkgs) assert.equal(p.price, expectPrice[k], `harga ${p.name}`);
 assert.equal(cfg.pages.kelas.pkgs.length, 9); assert.equal(cfg.pages.jenjang.pkgs.length, 2);
-assert.equal(new Set(Object.keys(harga)).size, 1 + 2 + 9 + 1 + 1 - 0, "uid bundle harus unik");
+assert.equal(new Set(Object.keys(harga)).size, 1 + 2 + 9 + 1 + 1 + 1, "uid bundle harus unik");
 
 const html = name => `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="file://${land}/produk-bagian.css"></head><body><div id="bsk-app"></div><script src="file://${land}/${name}.js"></script></body></html>`;
@@ -67,6 +67,7 @@ const nb = s => s.replace(/ /g, " ");
     { href: "https://be-smart-kids.myscalev.com/bagian-per-kelas", h: "Per Kelas", price: "mulai Rp12.900" },
     { href: "https://be-smart-kids.myscalev.com/bagian-tka", h: "Simulasi TKA", price: "Rp12.900" },
     { href: "https://be-smart-kids.myscalev.com/bagian-latihan-harian", h: "Latihan Soal Harian", price: "Rp12.900" },
+    { href: "https://be-smart-kids.myscalev.com/buku-cara-curang", h: "Kumpulan Cara Curang", price: "Rp39.000" },
   ]);
   assert.deepEqual(await page.$$eval(".opt .badge", e => e.map(x => [x.closest(".opt").dataset.k, x.textContent])), [["jenjang", "Terlaris"]], "satu label Terlaris, di Per Jenjang");
   const teks = await page.evaluate(() => document.body.innerText);
@@ -88,11 +89,19 @@ for (const k of keys) {
   assert.deepEqual(opts, pg.pkgs.map(p => p.name), `${k}: pilihan paket`);
   assert.equal(await page.$$eval("#co-pkgs input:checked", e => e.length), 1);
   await page.waitForFunction(() => !document.querySelector("#co-btn").disabled);
-  assert.equal(nb(await page.textContent("#co-btn")), `Pesan Akses 12 Bulan - Rp${String(pg.pkgs[0].price).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`);
+  assert.equal(nb(await page.textContent("#co-btn")), `${k === "buku" ? "Beli Buku PDF" : "Pesan Akses 12 Bulan"} - Rp${String(pg.pkgs[0].price).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`);
   // pilih paket terakhir (untuk halaman satu paket tetap yang sama)
   const target = pg.pkgs[pg.pkgs.length - 1];
   if (pg.pkgs.length > 1) await page.locator("#co-pkgs .co-opt").last().click();
   await page.fill("input[name=name]", "Budi Santoso"); await page.fill("input[name=phone]", "081234567890");
+  if (k === "buku") {
+    // Buku PDF dikirim lewat email: kolom email terlihat dan wajib.
+    assert.ok(await page.locator("#co-email").isVisible(), "buku: kolom email terlihat");
+    await page.click("#co-btn");
+    assert.match(await page.textContent("#co-err"), /Email/);
+    assert.equal(await page.evaluate(() => window.__orders.length), 0);
+    await page.fill("input[name=email]", "budi@contoh.id");
+  }
   await page.click("#co-btn");
   await page.waitForFunction(() => window.__orders.length === 1);
   const order = await page.evaluate(() => window.__orders[0]);
@@ -101,6 +110,7 @@ for (const k of keys) {
   assert.equal(order.paymentMethod, "qris");
   const teks = await page.evaluate(() => document.body.innerText);
   assert.ok(!/4\.8\/5|1\.200\+|10\.000\+|Garansi|promo|Promo/.test(teks), `${k}: klaim karangan atau sisa promo`);
+  if (k === "buku") { assert.ok(!/12 bulan|Akun dikirim|username/i.test(teks), "buku: tanpa istilah akses akun"); assert.equal(order.customer.email, "budi@contoh.id"); }
   if (k === "tka") assert.ok(/bukan produk resmi/i.test(teks), "keterangan bukan produk resmi TKA");
   if (k === "kelas") {
     assert.equal(await page.$$eval(".more > details.row", d => d.length), 4);
@@ -144,7 +154,7 @@ for (const k of keys) {
 {
   const { ctx, page } = await open("produk-bagian-hub", 1280, 800);
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
-  assert.ok(h <= 800, `hub: satu layar di desktop (${h}px)`);
+  assert.ok(h <= 900, `hub: muat di layar desktop 900px (${h}px)`); // lima pilihan dan satu buku; sebelum buku ditambahkan batasnya 800px
   await ctx.close();
 }
 
@@ -158,4 +168,4 @@ for (const w of [320, 390, 768, 1280]) for (const n of ["hub", ...keys]) {
 }
 await browser.close();
 assert.deepEqual(errors, [], `kesalahan halaman: ${errors.join("; ")}`);
-console.log("OK: landing produk bagian (sinkron, hub 5 pilihan, 5 halaman produk, bundle pesanan, validasi, 320/390/768/1280)");
+console.log("OK: landing produk bagian (sinkron, hub 5 pilihan dan buku, 6 halaman produk, bundle pesanan, validasi, 320/390/768/1280)");

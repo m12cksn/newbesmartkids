@@ -116,6 +116,18 @@
           "price": 12900
         }
       ]
+    },
+    "buku": {
+      "slug": "buku-cara-curang",
+      "title": "Kumpulan Cara Curang",
+      "pkgs": [
+        {
+          "uid": "bpo_1bF3qyimrbhKOhVpEGiQYQb2",
+          "name": "Kumpulan Cara Curang",
+          "desc": "Buku digital PDF, 116 halaman",
+          "price": 39000
+        }
+      ]
     }
   }
 }
