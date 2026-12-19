@@ -156,7 +156,25 @@ body:has(.pg[data-k=harian]){background:#fbf5ea}
 .art .ln.soft{stroke:var(--line2);stroke-width:2}
 .art .dt{fill:var(--c);stroke:var(--c);stroke-width:2}
 .art .nm{font:600 40px Poppins,system-ui,sans-serif;fill:var(--c);opacity:0}
-.art .nm:first-of-type{opacity:1}
+.art .nm.one{opacity:1}
+.art .ln.thin{stroke-width:1.5}
+.art .ln.thick{stroke-width:3.5}
+.art .ln.lite{stroke:var(--line2)}
+.art .fh{fill:var(--hi)}
+.art .fg{fill:#eef1f6}
+.art .fink{fill:var(--ink)}
+.art .fskin{fill:#f3d9b1}
+.art .sd{fill:var(--c);opacity:.14}
+.art .dd{fill:#fff;stroke:var(--line2);stroke-width:1.6;stroke-dasharray:2.5 2.5}
+.art .tx{font:600 8.5px Poppins,system-ui,sans-serif;fill:#fff}
+.art .tx2{font:600 6px Poppins,system-ui,sans-serif;fill:var(--ink2)}
+.art .tx3{font:600 7.5px Poppins,system-ui,sans-serif;fill:var(--ink)}
+.art .sp{fill:var(--hi);stroke:var(--ink);stroke-width:1}
+.art .stp{stroke:var(--ink);stroke-width:1.2}
+.art .bk rect{stroke:var(--ink);stroke-width:1.4}
+.art .trail{stroke:var(--c);stroke-dasharray:3 4;opacity:.55}
+.art .ring{fill:none;stroke:var(--c);stroke-width:5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:25;opacity:.35}
+.art .wig{transform-box:view-box;transform-origin:102px 90px}
 .vis{padding:8px;background:#fff}
 .vis .art{filter:none}
 .scene{display:none}
@@ -193,12 +211,26 @@ body:has(.pg[data-k=harian]){background:#fbf5ea}
  @keyframes climb{0%,6%{transform:translate(0px,0px)}10%,16%{transform:translate(11px,-8px)}20%,26%{transform:translate(22px,-16px)}30%,36%{transform:translate(33px,-24px)}40%,46%{transform:translate(44px,-32px)}50%,56%{transform:translate(55px,-40px)}60%,66%{transform:translate(66px,-48px)}70%,76%{transform:translate(77px,-56px)}80%,86%{transform:translate(88px,-64px)}96%{transform:translate(88px,-64px);opacity:1}99%{transform:translate(88px,-64px);opacity:0}100%{transform:translate(0px,0px);opacity:0}}
  .art .nm{animation:nm 9s linear infinite;animation-delay:calc(var(--i) * 1s)}
  @keyframes nm{0%,10.5%{opacity:1}11.2%,100%{opacity:0}}
- .art .hand{transform-box:view-box;transform-origin:46px 68px;animation:spin 6s linear infinite}
+ .art .hand{transform-box:view-box;transform-origin:46px 70px;animation:spin 6s linear infinite}
  @keyframes spin{to{transform:rotate(360deg)}}
  .art .tick{stroke-dasharray:14;animation:tick 4.5s ease-out infinite backwards;animation-delay:calc(var(--i) * .9s)}
  @keyframes tick{0%{stroke-dashoffset:14}18%,100%{stroke-dashoffset:0}}
  .art .dt{animation:fill 4.6s ease-in-out infinite backwards;animation-delay:calc(var(--i) * .4s)}
  @keyframes fill{0%{fill:var(--ct)}14%,86%{fill:var(--c)}100%{fill:var(--c)}}
+ .art .flagw{transform-box:fill-box;transform-origin:0 50%;animation:flagw 1.6s ease-in-out infinite}
+ @keyframes flagw{0%,100%{transform:scaleX(1) skewY(0)}50%{transform:scaleX(.86) skewY(5deg)}}
+ .art .sp{transform-box:fill-box;transform-origin:center;animation:tw 2.8s ease-in-out infinite;animation-delay:calc(var(--i) * .5s)}
+ @keyframes tw{0%,100%{transform:scale(.4);opacity:.4}50%{transform:scale(1.15);opacity:1}}
+ .art .cap{animation:cap 3.6s ease-in-out infinite}
+ @keyframes cap{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-4deg)}}
+ .art .cloud{animation:drift 7s ease-in-out infinite alternate}
+ @keyframes drift{to{transform:translateX(14px)}}
+ .art .wig{animation:wig 1.8s ease-in-out infinite}
+ @keyframes wig{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(5deg)}}
+ .art .ring{animation:ring 6s linear infinite}
+ @keyframes ring{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+ .art .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.3s ease-in-out infinite}
+ @keyframes flick{0%,100%{transform:scaleY(1) scaleX(1)}50%{transform:scaleY(1.1) scaleX(.94)}}
  .sc .art{animation:float 4s ease-in-out infinite;animation-delay:calc(var(--i) * .5s)}
  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 }

@@ -60,16 +60,63 @@ const logo = `<img class="logo" src="${LOGO}" alt="BeSmartKids" width="640" heig
 
 // ---------- ilustrasi per produk (SVG buatan sendiri, bergerak pelan; diam bila pengunjung mematikan animasi) ----------
 const INK = "#1d2433";
-const books = Array.from({ length: 9 }, (_, i) => { const h = 26 + i * 5, x = 14 + i * 10.5; return `<g class="bk" style="--i:${i}"><rect x="${x}" y="${98 - h}" width="9" height="${h}" rx="1.5" class="${i % 2 ? "ft" : "fa"}"/><path d="M${x + 4.5} ${98 - h + 6}v6" class="ln"/></g>`; }).join("");
-const steps = Array.from({ length: 9 }, (_, i) => `<rect x="${12 + i * 11}" y="${92 - i * 8}" width="11" height="${8 + i * 8}" class="${i < 6 ? "fa" : "fd"}"/>`).join("");
-const nums = Array.from({ length: 9 }, (_, i) => `<text x="60" y="77" text-anchor="middle" class="nm" style="--i:${i}">${i + 1}</text>`).join("");
-const dots = Array.from({ length: 7 }, (_, i) => `<circle cx="${34 + (i % 4) * 17}" cy="${i < 4 ? 62 : 80}" r="5" class="dt" style="--i:${i}"/>`).join("");
+// Bintang kecil berkilau, dipakai di semua ilustrasi.
+const spk = (x, y, i = 0, sc = 1) => `<g transform="translate(${x} ${y}) scale(${sc})"><path class="sp" style="--i:${i}" d="M0-5 1.4-1.4 5 0 1.4 1.4 0 5-1.4 1.4-5 0-1.4-1.4Z"/></g>`;
+const books = Array.from({ length: 9 }, (_, i) => {
+  const h = 30 + i * 4, x = 12 + i * 10.2, y = 98 - h, f = ["fa", "ft", "fh"][i % 3];
+  return `<g class="bk" style="--i:${i}"><rect x="${x}" y="${y}" width="9" height="${h}" rx="1.5" class="${f}"/><path d="M${x + 1.5} ${y + 7}h6M${x + 1.5} ${y + 10}h6" class="ln thin"/><circle cx="${x + 4.5}" cy="${y + h - 8}" r="1.6" class="${f === "fa" ? "fh" : "fa"}"/></g>`;
+})
+  .join("");
+const steps = Array.from({ length: 9 }, (_, i) => `<rect x="${10 + i * 11}" y="${92 - i * 8}" width="11" height="${8 + i * 8}" class="${i < 6 ? "fa" : "fd"} stp"/><path d="M${12 + i * 11} ${95 - i * 8}h7" class="ln thin lite"/>`).join("");
+const nums = Array.from({ length: 9 }, (_, i) => `<text x="62" y="82" text-anchor="middle" class="nm${i ? "" : " one"}" style="--i:${i}">${i + 1}</text>`).join("");
+const dayX = i => 48 + (i - 3) * 10;
+const dots = Array.from({ length: 7 }, (_, i) => `<circle cx="${dayX(i)}" cy="64" r="3.7" class="dt" style="--i:${i}"/>`).join("");
+const days = ["S", "S", "R", "K", "J", "S", "M"].map((d, i) => `<text x="${dayX(i)}" y="54" text-anchor="middle" class="tx2">${d}</text>`).join("");
+const tomorrow = Array.from({ length: 7 }, (_, i) => `<circle cx="${dayX(i)}" cy="82" r="3.7" class="dd"/>`).join("");
+const ticks = Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6, r1 = i % 3 ? 22.5 : 20.5, r2 = 25; return `M${(46 + r1 * Math.sin(a)).toFixed(1)} ${(70 - r1 * Math.cos(a)).toFixed(1)}L${(46 + r2 * Math.sin(a)).toFixed(1)} ${(70 - r2 * Math.cos(a)).toFixed(1)}`; }).join("");
+const ruler = Array.from({ length: 12 }, (_, i) => `M8 ${28 + i * 6}h${i % 2 ? 4 : 7}`).join("");
 const ART = {
-  semua: `<path d="M8 98H112" class="ln"/>${books}`,
-  jenjang: `${steps}<path d="M12 92H111" class="ln"/><g class="climb"><circle cx="17" cy="82" r="5" class="fy"/></g>`,
-  kelas: `<rect x="26" y="16" width="70" height="88" rx="6" class="fp"/><rect x="26" y="16" width="70" height="88" rx="6" class="ln"/><path d="M38 16v88" class="ln soft"/>${[28, 44, 60, 76, 92].map(y => `<circle cx="38" cy="${y}" r="2.6" class="fa"/>`).join("")}<rect x="48" y="26" width="38" height="14" rx="3" class="fa"/>${nums}<path d="M48 90h34" class="ln soft"/>`,
-  tka: `<circle cx="46" cy="68" r="30" class="fp"/><circle cx="46" cy="68" r="30" class="ln"/><path d="M40 32h12M46 32v6" class="ln"/><path d="M46 68V46" class="ln acc hand"/><circle cx="46" cy="68" r="3" class="fa"/><path d="M46 42v3M46 91v3M24 68h3M65 68h3" class="ln soft"/><rect x="82" y="30" width="30" height="64" rx="4" class="fp"/><rect x="82" y="30" width="30" height="64" rx="4" class="ln"/><rect x="90" y="25" width="14" height="9" rx="2" class="fa"/><path d="M88 48l3 3 5-6" class="ln acc tick" style="--i:0"/><path d="M88 64l3 3 5-6" class="ln acc tick" style="--i:1"/><path d="M88 80l3 3 5-6" class="ln acc tick" style="--i:2"/><path d="M99 48h8M99 64h8M99 80h8" class="ln soft"/>`,
-  harian: `<rect x="18" y="22" width="84" height="80" rx="6" class="fp"/><rect x="18" y="22" width="84" height="80" rx="6" class="ln"/><path d="M18 40H102" class="ln"/><path d="M18 28a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v12H18Z" class="fa"/><path d="M38 16v12M82 16v12" class="ln"/>${dots}`,
+  semua: `<ellipse cx="60" cy="106" rx="52" ry="4" class="sd"/>
+<rect x="8" y="98" width="104" height="7" rx="2" class="fg"/><rect x="8" y="98" width="104" height="7" rx="2" class="ln"/><path d="M16 105v6M104 105v6" class="ln"/>
+${books}
+<path d="M16 10V44" class="ln"/><path class="fa flagw" d="M16 11H50L44 19L50 27H16Z"/><text x="21" y="22.6" class="tx">1–9</text>
+<g class="cap"><path d="M88 31 98 26 108 31 98 36Z" class="fink"/><path d="M92 33.5v5c0 2 12 2 12 0v-5" class="ln thin"/><path d="M108 31v7" class="ln thin"/><circle cx="108" cy="39" r="1.6" class="fh"/></g>
+${spk(66, 22, 0, 1)}${spk(112, 66, 2, .8)}${spk(34, 62, 4, .7)}`,
+  jenjang: `<ellipse cx="60" cy="102" rx="54" ry="4" class="sd"/>
+<g class="cloud"><path d="M10 30a8 8 0 0 1 15-3 7 7 0 0 1 11 6H10Z" class="fp"/><path d="M10 33h26M10 33a8 8 0 0 1-0-0" class="ln thin"/><path d="M12 30a7 7 0 0 1 13-3 6 6 0 0 1 10 6" class="ln thin"/></g>
+${steps}<path d="M8 100H112" class="ln"/>
+<path d="M17 87C30 80 38 76 49 70S68 60 80 52 96 38 104 30" class="ln thin trail"/>
+<g class="climb"><circle cx="17" cy="86" r="5" class="fy"/><path d="M14.5 85.5h5" class="ln thin" opacity=".0"/></g>
+<path d="M104 30V8" class="ln"/><path class="fa flagw" d="M104 9 118 14 104 19Z"/>
+<text x="39" y="112" text-anchor="middle" class="tx3">SD</text><text x="93" y="112" text-anchor="middle" class="tx3">SMP</text>
+<path d="M12 106h54M72 106h40" class="ln thin lite"/>
+${spk(60, 28, 1, 1)}${spk(114, 44, 3, .7)}`,
+  kelas: `<ellipse cx="60" cy="109" rx="40" ry="4" class="sd"/>
+<rect x="6" y="22" width="12" height="76" rx="2" class="ft"/><path d="${ruler}" class="ln thin"/>
+<rect x="26" y="14" width="68" height="92" rx="6" class="fp"/><rect x="26" y="14" width="68" height="92" rx="6" class="ln"/>
+<path d="M38 14v92" class="ln soft"/>${[26, 42, 58, 74, 90].map(y => `<circle cx="38" cy="${y}" r="2.8" class="fa"/>`).join("")}
+<rect x="46" y="24" width="40" height="15" rx="3" class="fa"/><text x="66" y="35" text-anchor="middle" class="tx">Kelas</text>
+<path d="M82 14v-0M84 14V34l5-4 5 4V14" class="ln thin" opacity="0"/>
+<path d="M44 46h42" class="ln soft"/>${nums}<path d="M46 92h36M46 98h24" class="ln soft"/>
+<g class="wig"><rect x="98" y="30" width="9" height="46" class="fh"/><rect x="98" y="30" width="9" height="46" class="ln thin"/><rect x="98" y="24" width="9" height="7" rx="1.5" class="fa"/><path d="M98 76h9l-4.5 11Z" class="fskin"/><path d="M98 76h9l-4.5 11Z" class="ln thin"/><path d="M101.2 83.5l1.3 3.5 1.3-3.5Z" class="fink"/><path d="M100.8 31v44M104.2 31v44" class="ln thin lite"/></g>
+${spk(14, 14, 0, .9)}${spk(112, 100, 3, .8)}`,
+  tka: `<ellipse cx="60" cy="107" rx="52" ry="4" class="sd"/>
+<rect x="40" y="31" width="12" height="6" rx="2" class="fa"/><path d="M46 37v6" class="ln"/><path d="M67.5 47.5l5-5" class="ln thick"/>
+<circle cx="46" cy="70" r="30" class="fp"/><circle cx="46" cy="70" r="30" class="ln thick"/><circle cx="46" cy="70" r="27" class="ln thin lite"/>
+<circle cx="46" cy="70" r="17" pathLength="100" class="ring" transform="rotate(-90 46 70)"/>
+<path d="${ticks}" class="ln thin"/><path d="M46 70V49" class="ln acc hand"/><circle cx="46" cy="70" r="3.2" class="fa"/>
+<rect x="82" y="34" width="32" height="68" rx="4" class="fp"/><rect x="82" y="34" width="32" height="68" rx="4" class="ln"/><rect x="90" y="29" width="16" height="9" rx="2.5" class="fa"/><circle cx="98" cy="33.5" r="1.4" class="fh"/>
+<path d="M88 52l3 3 5-6" class="ln acc tick" style="--i:0"/><path d="M88 66l3 3 5-6" class="ln acc tick" style="--i:1"/><path d="M88 80l3 3 5-6" class="ln acc tick" style="--i:2"/><path d="M100 52h8M100 66h8M100 80h8" class="ln soft"/>
+${[91, 98, 105].map((x, i) => `<circle cx="${x}" cy="93" r="3.1" class="${i === 1 ? "fa" : "dd"}"/>`).join("")}
+${spk(10, 36, 0, .9)}${spk(76, 20, 2, 1)}${spk(116, 18, 4, .7)}`,
+  harian: `<ellipse cx="46" cy="107" rx="42" ry="4" class="sd"/>
+<rect x="10" y="26" width="76" height="76" rx="6" class="fp"/><rect x="10" y="26" width="76" height="76" rx="6" class="ln"/>
+<path d="M10 32a6 6 0 0 1 6-6h64a6 6 0 0 1 6 6v10H10Z" class="fa"/><text x="48" y="38" text-anchor="middle" class="tx">Harian</text>
+<path d="M28 18v14M68 18v14" class="ln thick"/>
+${days}${dots}${tomorrow}<path d="M20 92h56" class="ln soft"/><path d="M20 97h30" class="ln soft"/>
+<path d="M104 22a11 11 0 1 0 8 19 9 9 0 0 1-8-19Z" class="fh"/><path d="M104 22a11 11 0 1 0 8 19 9 9 0 0 1-8-19Z" class="ln thin"/>
+<g class="flame"><path d="M103 66C96 77 94 88 103 98 112 88 110 77 103 66Z" class="fh"/><path d="M103 66C96 77 94 88 103 98 112 88 110 77 103 66Z" class="ln thin"/><path d="M103 83C100 88 100 93 103 96 106 93 106 88 103 83Z" class="fa"/></g>
+${spk(112, 54, 1, .8)}${spk(92, 20, 3, .7)}`,
 };
 const art = (k, cls = "") => `<svg class="art art-${k} ${cls}" viewBox="0 0 120 120" role="img" aria-hidden="true" focusable="false">${ART[k]}</svg>`;
 const artScene = `<div class="scene" aria-hidden="true">${ORDER.map((k, i) => `<div class="sc sc-${k}" style="--i:${i}">${art(k)}<span>${esc(P[k].title)}</span></div>`).join("")}</div>`;
@@ -345,7 +392,25 @@ body:has(.pg[data-k=harian]){background:#fbf5ea}
 .art .ln.soft{stroke:var(--line2);stroke-width:2}
 .art .dt{fill:var(--c);stroke:var(--c);stroke-width:2}
 .art .nm{font:600 40px Poppins,system-ui,sans-serif;fill:var(--c);opacity:0}
-.art .nm:first-of-type{opacity:1}
+.art .nm.one{opacity:1}
+.art .ln.thin{stroke-width:1.5}
+.art .ln.thick{stroke-width:3.5}
+.art .ln.lite{stroke:var(--line2)}
+.art .fh{fill:var(--hi)}
+.art .fg{fill:#eef1f6}
+.art .fink{fill:var(--ink)}
+.art .fskin{fill:#f3d9b1}
+.art .sd{fill:var(--c);opacity:.14}
+.art .dd{fill:#fff;stroke:var(--line2);stroke-width:1.6;stroke-dasharray:2.5 2.5}
+.art .tx{font:600 8.5px Poppins,system-ui,sans-serif;fill:#fff}
+.art .tx2{font:600 6px Poppins,system-ui,sans-serif;fill:var(--ink2)}
+.art .tx3{font:600 7.5px Poppins,system-ui,sans-serif;fill:var(--ink)}
+.art .sp{fill:var(--hi);stroke:var(--ink);stroke-width:1}
+.art .stp{stroke:var(--ink);stroke-width:1.2}
+.art .bk rect{stroke:var(--ink);stroke-width:1.4}
+.art .trail{stroke:var(--c);stroke-dasharray:3 4;opacity:.55}
+.art .ring{fill:none;stroke:var(--c);stroke-width:5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:25;opacity:.35}
+.art .wig{transform-box:view-box;transform-origin:102px 90px}
 .vis{padding:8px;background:#fff}
 .vis .art{filter:none}
 .scene{display:none}
@@ -382,12 +447,26 @@ body:has(.pg[data-k=harian]){background:#fbf5ea}
  ${climbKf}
  .art .nm{animation:nm 9s linear infinite;animation-delay:calc(var(--i) * 1s)}
  @keyframes nm{0%,10.5%{opacity:1}11.2%,100%{opacity:0}}
- .art .hand{transform-box:view-box;transform-origin:46px 68px;animation:spin 6s linear infinite}
+ .art .hand{transform-box:view-box;transform-origin:46px 70px;animation:spin 6s linear infinite}
  @keyframes spin{to{transform:rotate(360deg)}}
  .art .tick{stroke-dasharray:14;animation:tick 4.5s ease-out infinite backwards;animation-delay:calc(var(--i) * .9s)}
  @keyframes tick{0%{stroke-dashoffset:14}18%,100%{stroke-dashoffset:0}}
  .art .dt{animation:fill 4.6s ease-in-out infinite backwards;animation-delay:calc(var(--i) * .4s)}
  @keyframes fill{0%{fill:var(--ct)}14%,86%{fill:var(--c)}100%{fill:var(--c)}}
+ .art .flagw{transform-box:fill-box;transform-origin:0 50%;animation:flagw 1.6s ease-in-out infinite}
+ @keyframes flagw{0%,100%{transform:scaleX(1) skewY(0)}50%{transform:scaleX(.86) skewY(5deg)}}
+ .art .sp{transform-box:fill-box;transform-origin:center;animation:tw 2.8s ease-in-out infinite;animation-delay:calc(var(--i) * .5s)}
+ @keyframes tw{0%,100%{transform:scale(.4);opacity:.4}50%{transform:scale(1.15);opacity:1}}
+ .art .cap{animation:cap 3.6s ease-in-out infinite}
+ @keyframes cap{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-4deg)}}
+ .art .cloud{animation:drift 7s ease-in-out infinite alternate}
+ @keyframes drift{to{transform:translateX(14px)}}
+ .art .wig{animation:wig 1.8s ease-in-out infinite}
+ @keyframes wig{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(5deg)}}
+ .art .ring{animation:ring 6s linear infinite}
+ @keyframes ring{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+ .art .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.3s ease-in-out infinite}
+ @keyframes flick{0%,100%{transform:scaleY(1) scaleX(1)}50%{transform:scaleY(1.1) scaleX(.94)}}
  .sc .art{animation:float 4s ease-in-out infinite;animation-delay:calc(var(--i) * .5s)}
  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 }
