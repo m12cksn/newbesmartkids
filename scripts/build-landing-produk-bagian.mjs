@@ -39,10 +39,10 @@ const P = {
     pkgs: [{ uid: UID.sd, name: "Jenjang SD", desc: `Kelas 1 sampai 6, ${BAB.sd} bab`, price: 24900 }, { uid: UID.smp, name: "Jenjang SMP", desc: `Kelas 7 sampai 9, ${BAB.smp} bab`, price: 24900 }] },
   kelas: { slug: "bagian-per-kelas", title: "Per Kelas", price: 12900, hub: "Pilih satu kelas, Kelas 1 sampai 9, sesuai kelas anak.",
     pkgs: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => ({ uid: UID["k" + n], name: "Kelas " + n, desc: `${(CH[n] || []).length} bab`, price: 12900 })) },
-  tka: { slug: "bagian-tka", title: "Simulasi TKA", price: 12900, hub: "Simulasi TKA Matematika SMP dengan timer, hasil, dan pembahasan.",
-    pkgs: [{ uid: UID.tka, name: "Simulasi TKA", desc: `Matematika SMP, ${MASA}`, price: 12900 }] },
-  harian: { slug: "bagian-latihan-harian", title: "Latihan Soal Harian", price: 12900, hub: "Tujuh soal baru setiap hari, tiga tingkat kesulitan.",
-    pkgs: [{ uid: UID.harian, name: "Latihan Soal Harian", desc: `3 level, ${MASA}`, price: 12900 }] },
+  tka: { slug: "bagian-tka", title: "Simulasi TKA", price: 24900, hub: "Simulasi TKA Matematika SMP dengan timer, hasil, dan pembahasan.",
+    pkgs: [{ uid: UID.tka, name: "Simulasi TKA", desc: `Matematika SMP, ${MASA}`, price: 24900 }] },
+  harian: { slug: "bagian-latihan-harian", title: "Latihan Soal Harian", price: 24900, hub: "Tujuh soal baru setiap hari, tiga tingkat kesulitan.",
+    pkgs: [{ uid: UID.harian, name: "Latihan Soal Harian", desc: `3 level, ${MASA}`, price: 24900 }] },
 };
 // Buku digital (PDF) dijual terpisah dari akses belajar: tidak membuka materi di website dan tidak membuat akun.
 P.buku = { slug: "buku-cara-curang", title: "Kumpulan Cara Curang", price: 39000, hub: "Buku digital PDF, 116 halaman: 50 trik hitung cepat dengan langkah, latihan, dan kunci jawaban.",
