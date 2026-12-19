@@ -1,5 +1,6 @@
 "use client";
 
+import { ChapterVideo } from "./ChapterVideo";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, Eraser, Volume2 } from "lucide-react";
 import { useState } from "react";
 import GradeFourQuiz from "./GradeFourQuiz";
@@ -205,6 +206,7 @@ export default function GradeTwoPositionPatterns() {
         <a className="btn btn-success mt-4 self-start" href="#materi-posisi">Mulai belajar</a>
       </div>
     </div>
+    <ChapterVideo materialId="kelas-2-posisi-pola" />
     <div id="materi-posisi" className="mt-8 scroll-mt-20">
       {mode === "learn" ? <>
         <nav aria-label="Subtopik" className="mb-4 flex flex-wrap gap-2">

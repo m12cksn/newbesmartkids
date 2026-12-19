@@ -1,5 +1,6 @@
 "use client";
 
+import { ChapterVideo } from "./ChapterVideo";
 import { useState } from "react";
 import GradeFourQuiz from "./GradeFourQuiz";
 import { GridPicker, labs } from "./GradeSixLabs";
@@ -245,6 +246,7 @@ export default function GradeSixFractionsDecimals() {
       </div>
     </div>
 
+    <ChapterVideo materialId="kelas-6-pecahan-desimal" />
     <div id="bab-content" className="mt-8 scroll-mt-20">
       {mode === "learn" ? <>
         <nav aria-label="Subtopik" className="mb-5 grid gap-3 md:grid-cols-[repeat(3,minmax(0,1fr))_auto]">

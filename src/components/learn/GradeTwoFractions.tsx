@@ -1,5 +1,6 @@
 "use client";
 
+import { ChapterVideo } from "./ChapterVideo";
 import { ArrowLeft, ArrowRight, Check, Minus, PaintBucket, PenLine, Plus, RotateCcw, Scissors, X } from "lucide-react";
 import { useState } from "react";
 import GradeFourQuiz from "./GradeFourQuiz";
@@ -224,6 +225,7 @@ export default function GradeTwoFractions() {
         <a className="btn btn-success mt-4 self-start" href="#materi-pecahan">Mulai belajar</a>
       </div>
     </div>
+    <ChapterVideo materialId="kelas-2-pecahan" />
     <div id="materi-pecahan" className="mt-8 scroll-mt-20">
       {mode === "learn" ? <>
         <nav aria-label="Subtopik" className="mb-4 flex flex-wrap gap-2">
