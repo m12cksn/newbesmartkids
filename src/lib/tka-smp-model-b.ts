@@ -263,7 +263,7 @@ export const GEN_B: Record<number, Gen> = {
       const wrong = askAngle ? [`${ang}°`, `${180 - ang + 10}°`, `${180 - ang - 10}°`, `${180 - x}°`] : [`${x + 2}`, `${x - 3}`, `${Math.round((180 - c1 + d) / (p + q))}`, `${x + 10}`];
       return single(r, `Dua garis lurus berpotongan di titik O. Dua sudut yang saling bertolak belakang besarnya (${p}x + ${c1})° dan (${q}x − ${d})°.\n${askAngle ? "Besar sudut pelurus dari sudut (" + p + "x + " + c1 + ")° adalah ...." : "Nilai x adalah ...."}`, corr, wrong,
         `Sudut bertolak belakang sama besar: ${p}x + ${c1} = ${q}x − ${d}, sehingga ${q - p}x = ${c1 + d} dan x = ${x}. Besar sudut = ${p}(${x}) + ${c1} = ${ang}°${askAngle ? `. Sudut pelurusnya = 180° − ${ang}° = ${180 - ang}°` : ""}.`,
-        { figure: { t: "cards", title: "Dua garis berpotongan", cards: [{ name: "Sudut 1", lines: [`(${p}x + ${c1})°`], color: COL[0] }, { name: "Sudut 2 (bertolak belakang)", lines: [`(${q}x − ${d})°`], color: COL[1] }] } });
+        { figure: { t: "xangle", e1: `(${p}x + ${c1})°`, e2: `(${q}x − ${d})°` } });
     }
     throw new Error("Soal B16");
   },
@@ -272,9 +272,8 @@ export const GEN_B: Record<number, Gen> = {
       const k = pick(r, [1, 2]), a = 3 * k * 2, b = 4 * k * 2, c = 5 * k * 2, h = pick(r, [10, 12, 15, 20]);
       const LP = a * b + (a + b + c) * h, P = pick(r, [50, 60, 80, 100]), Lk = pick(r, [80, 100, 120]), area = P * Lk, n = Math.floor(area / LP);
       if (n < 3 || n > 30) continue;
-      const order = [1, 2, 3];
       return single(r, `Kemasan makanan berbentuk prisma segitiga dengan alas segitiga siku-siku bersisi ${a} cm, ${b} cm, dan ${c} cm, serta tinggi prisma ${h} cm. Setiap kemasan dibuat dari satu jaring-jaring utuh seperti gambar. Tersedia karton berukuran ${P} cm × ${Lk} cm. Anggap sisa potongan karton boleh disambung, sehingga hanya luas karton yang diperhitungkan.\nPaling banyak berapa kemasan yang dapat dibuat?`, `${n} kemasan`, [`${n + 1} kemasan`, `${Math.floor(area / ((a + b + c) * h))} kemasan`, `${Math.floor(area / (a * b * h / 2))} kemasan`, `${n - 2} kemasan`, `${n + 3} kemasan`],
-        `Luas jaring-jaring = 2 × luas alas + keliling alas × tinggi = 2 × (½ × ${a} × ${b}) + (${a} + ${b} + ${c}) × ${h} = ${a * b} + ${(a + b + c) * h} = ${LP} cm². Luas karton = ${P} × ${Lk} = ${dot(area)} cm². Banyak kemasan = ⌊${dot(area)} ÷ ${LP}⌋ = ${n}.`, { figure: { t: "net", order } });
+        `Luas jaring-jaring = 2 × luas alas + keliling alas × tinggi = 2 × (½ × ${a} × ${b}) + (${a} + ${b} + ${c}) × ${h} = ${a * b} + ${(a + b + c) * h} = ${LP} cm². Luas karton = ${P} × ${Lk} = ${dot(area)} cm². Banyak kemasan = ⌊${dot(area)} ÷ ${LP}⌋ = ${n}.`, { figure: { t: "prismnet", a: `${a} cm`, b: `${b} cm`, c: `${c} cm`, h: `${h} cm` } });
     }
     throw new Error("Soal B17");
   },
@@ -301,7 +300,7 @@ export const GEN_B: Record<number, Gen> = {
     return single(r, askH ? `Sebuah tangga sepanjang ${dot(L)} cm disandarkan pada dinding tegak. Jarak kaki tangga ke dinding ${dot(foot)} cm.\nBerapa tinggi ujung atas tangga dari lantai?` : `Ujung atas sebuah tangga menyentuh dinding tegak pada ketinggian ${dot(H)} cm. Jarak kaki tangga ke dinding ${dot(foot)} cm.\nBerapa panjang tangga tersebut?`,
       `${dot(corr)} cm`, wrong.map(x => `${dot(x)} cm`),
       `Dinding, lantai, dan tangga membentuk segitiga siku-siku dengan tangga sebagai sisi miring. ${askH ? `Tinggi = √(${L}² − ${foot}²) = ${H} cm` : `Panjang = √(${foot}² + ${H}²) = ${L} cm`}. Perhatikan perbandingan ${tr.join(" : ")} (tripel Pythagoras) dikali ${k}.`,
-      { figure: { t: "cards", title: "Tangga bersandar", cards: [{ name: "Jarak kaki tangga", lines: [`${dot(foot)} cm`], color: COL[0] }, askH ? { name: "Panjang tangga", lines: [`${dot(L)} cm`], color: COL[1] } : { name: "Tinggi di dinding", lines: [`${dot(H)} cm`], color: COL[1] }] } });
+      { figure: { t: "ladder", foot: `${dot(foot)} cm`, height: askH ? "?" : `${dot(H)} cm`, length: askH ? `${dot(L)} cm` : "?" } });
   },
   20: r => { // translasi titik ke salah satu titik bernama
     for (let t = 0; t < 200; t++) {
@@ -350,7 +349,7 @@ export const GEN_B: Record<number, Gen> = {
       if (list.every(x => x.correct)) continue;
       return stmts(`Segitiga ABC siku-siku di A. Titik D terletak pada BC sehingga AD tegak lurus BC. Diketahui AB = ${dec(ab, 1)} cm dan BD = ${dec(bd, 1)} cm.\nTentukan Benar atau Salah pada setiap pernyataan.`, list,
         `Segitiga ABD, CAD, dan CBA sebangun (sudut siku-siku dan satu sudut yang sama). Dari kesebangunan ABD dan CBA: AB² = BD × BC, jadi BC = ${dec(ab, 1)}² ÷ ${dec(bd, 1)} = ${dec(bc, 1)} cm. AC = √(BC² − AB²) = √(${dec(bc * bc, 2)} − ${dec(ab * ab, 2)}) = ${dec(ac, 1)} cm. (AD = ${dec(ad, 1)} cm.)`,
-        { optionLabels: BS, figure: { t: "cards", title: "Segitiga ABC siku-siku di A, AD tegak lurus BC", cards: [{ name: "AB", lines: [`${dec(ab, 1)} cm`], color: COL[0] }, { name: "BD", lines: [`${dec(bd, 1)} cm`], color: COL[1] }] } });
+        { optionLabels: BS, figure: { t: "altitude", ab: `${dec(ab, 1)} cm`, bd: `${dec(bd, 1)} cm` } });
     }
     throw new Error("Soal B22");
   },

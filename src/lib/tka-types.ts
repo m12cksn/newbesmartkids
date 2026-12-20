@@ -18,7 +18,11 @@ export type TkaFigure =
   | { t: "rects"; big: { w: number; h: number; wl?: string; hl?: string }; small: { w: number; h: number; wl?: string; hl?: string } }
   | { t: "tank"; title: string; l: string; w: string; h: string; color: string }
   | { t: "tank2"; tanks: { title: string; l: string; w: string; h: string; color: string }[] }
-  | { t: "dots"; groups: { label: string; n: number; color: string }[] };
+  | { t: "dots"; groups: { label: string; n: number; color: string }[] }
+  | { t: "xangle"; e1: string; e2: string }
+  | { t: "ladder"; foot: string; height: string; length: string }
+  | { t: "altitude"; ab: string; bd: string }
+  | { t: "prismnet"; a: string; b: string; c: string; h: string };
 
 export type TkaIndicator = { element: string; subelement: string; competency: string; indicator: string };
 
