@@ -40,4 +40,6 @@ export type TkaQuestion = {
   indicator?: TkaIndicator;
   /** Nomor indikator 1 sampai 30 pada paket rotasi. */
   no?: number;
+  /** Model templat: A (model awal) atau B (model tambahan bergaya Paket 1). */
+  model?: "A" | "B";
 };
