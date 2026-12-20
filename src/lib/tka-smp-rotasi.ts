@@ -21,37 +21,9 @@ export function periodInfo(date: string) {
   return { index: p, number: p + 1, from: f(start), to: f(end), nextChange: f(new Date(start.getTime() + TKA_PERIOD_DAYS * DAY_MS)) };
 }
 
-/* ---------- pembantu ---------- */
-type R = () => number;
-const rng = (seed: number): R => { let s = seed >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
-const int = (r: R, lo: number, hi: number) => lo + Math.floor(r() * (hi - lo + 1));
-const pick = <T,>(r: R, a: T[]): T => a[Math.floor(r() * a.length)];
-const shuffle = <T,>(r: R, a: T[]): T[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : Math.abs(a));
-const sup = (n: number) => String(n).replace(/-/g, "−").replace(/\d/g, d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(d)]);
-const dot = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-const rp = (n: number) => "Rp" + dot(n);
-const dec = (n: number, d = 2) => String(Number(n.toFixed(d))).replace(".", ",");
-const frac = (a: number, b: number) => { const g = gcd(a, b); return g === b ? String(a / g) : `${a / g}/${b / g}`; };
-const lin = (a: number, b: number) => `${a === 1 ? "" : a}x ${b < 0 ? "−" : "+"} ${Math.abs(b)}`;
-const L4 = ["A", "B", "C", "D"];
-
-type Opts4 = [string, string, string, string];
-/** Pilihan ganda: satu jawaban benar, penyebar unik, urutan diacak. */
-function single(r: R, prompt: string, correct: string, wrong: string[], explanation: string, extra: Partial<TkaQuestion> = {}): TkaQuestion {
-  const w = [...new Set(wrong.filter(x => x !== correct))]; if (w.length < 3) throw new Error("Penyebar kurang: " + prompt);
-  const opts = shuffle(r, [correct, ...w.slice(0, 3)]) as Opts4;
-  return { prompt, options: opts, answer: opts.indexOf(correct), explanation, format: "single", ...extra };
-}
-/** Pilihan ganda kompleks: dua sampai tiga pernyataan benar dari empat. */
-function multi(r: R, prompt: string, items: { text: string; ok: boolean }[], explanation: string, extra: Partial<TkaQuestion> = {}): TkaQuestion {
-  const it = shuffle(r, items), opts = it.map(x => x.text) as Opts4, idx = it.map((x, i) => (x.ok ? i : -1)).filter(i => i >= 0);
-  if (idx.length < 1 || idx.length > 3) throw new Error("MCMA tidak valid: " + prompt);
-  return { prompt, options: opts, answer: idx[0], answerIndices: idx, explanation, format: "multiple", ...extra };
-}
-function stmts(prompt: string, items: { text: string; correct: boolean }[], explanation: string, extra: Partial<TkaQuestion> = {}): TkaQuestion {
-  return { prompt, options: ["", "", "", ""], answer: 0, statements: items, explanation, format: "statements", ...extra };
-}
+import { rng, int, pick, shuffle, gcd, sup, dot, rp, dec, frac, lin, L4, single, multi, stmts } from "./tka-bantu.ts";
+import type { R } from "./tka-bantu.ts";
+import { GEN_B } from "./tka-smp-model-b.ts";
 
 /* ---------- daftar indikator (sesuai PDF contoh soal TKA SMP) ---------- */
 const IND: Record<number, TkaIndicator> = {
@@ -465,14 +437,21 @@ const GEN: Record<number, Gen> = {
 };
 void L4;
 
+/** Periode pertama yang memakai model B (periode 27 Desember 2026 sampai 5 Januari 2027). Periode sebelumnya tidak berubah. */
+export const TKA_MODEL_B_FROM = 36;
+/** Model soal untuk nomor tertentu pada suatu periode: mulai TKA_MODEL_B_FROM, nomor A dan B bergantian dan bertukar tiap periode. */
+export const modelOf = (p: number, no: number): "A" | "B" => (p >= TKA_MODEL_B_FROM && (p + no) % 2 === 0 ? "B" : "A");
+export { GEN_B };
+
 /** Membuat satu paket 30 soal untuk periode 10 hari yang memuat tanggal tersebut. */
 export function tkaPackage(date: string): TkaQuestion[] {
   const p = periodIndex(date), out: TkaQuestion[] = [];
   for (let no = 1; no <= TKA_COUNT; no++) {
+    const model = modelOf(p, no), gen = model === "B" ? GEN_B[no] : GEN[no];
     let q: TkaQuestion | null = null;
-    for (let attempt = 0; attempt < 30 && !q; attempt++) { try { q = GEN[no](rng(p * 100003 + no * 7919 + 13 + attempt * 1000003)); } catch { q = null; } }
+    for (let attempt = 0; attempt < 30 && !q; attempt++) { try { q = gen(rng(p * 100003 + no * 7919 + 13 + attempt * 1000003)); } catch { q = null; } }
     if (!q) throw new Error(`Soal ${no} gagal dibuat untuk periode ${p}`);
-    out.push({ ...q, no, indicator: IND[no] });
+    out.push({ ...q, no, indicator: IND[no], model });
   }
   return out;
 }
