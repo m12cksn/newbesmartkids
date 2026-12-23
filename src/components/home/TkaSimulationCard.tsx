@@ -13,7 +13,7 @@ export function TkaSimulationCard() {
             <span className="inline-flex items-center gap-2"><Clock3 className="size-4 text-success" aria-hidden="true" />75 menit latihan</span>
           </div>
         </div>
-        <Link href="/simulasi-tka" className="btn btn-success min-h-12 px-6">Mulai simulasi</Link>
+        <div className="flex flex-col gap-3"><Link href="/cek-tka" className="btn btn-success min-h-12 px-6">Cek kesiapan gratis</Link><Link href="/simulasi-tka" className="btn btn-outline min-h-12 px-6">Mulai simulasi</Link></div>
       </div>
     </section>
   );
