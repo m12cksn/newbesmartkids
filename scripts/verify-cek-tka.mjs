@@ -1,23 +1,27 @@
-// Hitung ulang kunci 10 soal Cek Kesiapan TKA secara terpisah dari berkas soal. Jalankan: node --experimental-strip-types scripts/verify-cek-tka.mjs
+// Hitung ulang kunci 10 soal Cek Kesiapan TKA dari angka pada gambar. Jalankan: node --experimental-strip-types scripts/verify-cek-tka.mjs
 import assert from "node:assert/strict";
 import { cekQuestions as qs, isRight } from "../src/data/cek-tka.ts";
+import { apps, boxes, cakes, freezer, reading, rent, sectors, tank } from "../src/components/cek-tka/data-gambar.ts";
 const by = id => qs.find(q => q.id === id);
 const pick = id => by(id).options[by(id).answer];
-const rp = n => "Rp" + n.toLocaleString("id-ID");
+const idx = list => list.flatMap((ok, i) => ok ? [i] : []);
 assert.equal(qs.length, 10); assert.equal(new Set(qs.map(q => q.id)).size, 10);
-assert.equal(pick("persen"), rp(Math.round(200000 * 1.2 * 0.8)));
-let susu; for (let r = 500; r <= 23000; r += 100) for (let s = 500; s <= 23000; s += 100) if (3 * r + 2 * s === 23000 && r + 2 * s === 13000) { assert.equal(susu, undefined); susu = s; }
-assert.equal(pick("spldv"), rp(susu));
-assert.equal(pick("volume"), `${60 * 40 * 50 / 1000 * 3 / 4} liter`);
-assert.equal(pick("pangkat"), "5¹"); assert.ok(Math.abs(5 ** 6 * 5 ** -2 / 5 ** 3 - 5) < 1e-9);
-const ong = k => 8000 + 2000 * k;
-assert.deepEqual(by("grafik").statements.map(s => s.correct), [ong(5) === 18000, ong(10) === 2 * ong(5), ong(11) <= 30000]);
-assert.equal(pick("pola"), `${10 * 4 + 2} kursi`);
-assert.equal(pick("negatif"), `−${Math.abs(-18 + 3 * 4)}°C`);
-assert.equal(pick("juring"), `${22 / 7 * 14 * 14 / 4} cm²`);
-const d = [6, 9, 7, 9, 5, 9, 4], sum = d.reduce((a, b) => a + b), modus = [...d].sort((a, b) => d.filter(x => x === b).length - d.filter(x => x === a).length)[0];
-assert.deepEqual(by("modus").statements.map(s => s.correct), [modus === 7, sum / 7 === 7, (sum + 7) / 8 === sum / 7]);
-assert.deepEqual(by("peluang").answers, [4 / 9 === 4 / 9, 3 / 9 === 3 / 10, 2 / 9 === 2 / 9, 4 / 9 === 1 / 2].flatMap((ok, i) => ok ? [i] : []));
+assert.deepEqual(by("persen").options, apps.map(a => a[0]));
+assert.deepEqual(by("persen").answers, idx(apps.map(([, n, p]) => n * (100 + p) / 100 > 3.2 + 1e-9)));
+const sol = []; for (let a = 1000; a <= 40000; a += 500) for (let b = 1000; b <= 40000; b += 500) if (cakes.every(c => c.lapis * a + c.lumpur * b === c.price)) sol.push([a, b]);
+assert.equal(sol.length, 1); assert.equal(pick("spldv"), "Rp" + (3 * sol[0][0] + sol[0][1]).toLocaleString("id-ID"));
+const isi = tank.dm * tank.m1 * 10 * tank.m2 * 10, jer = (isi - 200 * tank.bottle) / tank.jerry;
+assert.deepEqual([isi, jer], [1000, 120]); assert.deepEqual(by("volume").answers, idx([jer > 200, isi === 1000, jer === 120, jer + 200 === 300]));
+assert.equal(pick("pangkat"), "3⁻⁴"); assert.ok(Math.abs(3 ** 5 * 3 ** -7 / 3 ** 2 - 3 ** -4) < 1e-12);
+const sewa = j => rent.start + rent.per2 / 2 * j;
+assert.deepEqual(by("grafik").statements.map(s => s.correct), [sewa(0) === 10000, sewa(4) === 2 * sewa(2), sewa(7) <= 45000]);
+const kursi = n => 4 * n + 2; assert.deepEqual([1, 2, 3].map(kursi), [6, 10, 14]);
+assert.deepEqual(by("pola").statements.map(s => s.correct), [kursi(2) - kursi(1) === 6, kursi(5) === 22, kursi(10) >= 42]);
+assert.deepEqual(by("negatif").options, freezer.map(f => f[0])); assert.deepEqual([by("negatif").answer], idx(freezer.map(f => -15 <= f[1])));
+const { A, B, C } = sectors; assert.deepEqual([by("juring").answer], idx([B === 2 * C, C * 2 === A, A === 2 * B, A === 4 * C]));
+const freq = v => reading.filter(x => x === v).length, max = Math.max(...reading.map(freq)), modus = [...new Set(reading.filter(v => freq(v) === max))];
+assert.equal(reading.length, 10); assert.deepEqual(modus.map(m => `${m} jam`), [pick("modus")]);
+assert.equal(boxes.roket + boxes.planet, 15); assert.equal(pick("peluang"), `${boxes.roket - 1}/${15 - 2}`);
 for (const q of qs) {
   if (q.options) assert.equal(new Set(q.options).size, 4);
   const right = q.kind === "single" ? q.answer : q.kind === "multiple" ? q.answers : q.statements.map(s => s.correct);
