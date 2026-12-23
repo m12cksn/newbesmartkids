@@ -1,5 +1,6 @@
 "use client";
 
+import { ChapterVideo } from "./ChapterVideo";
 import { useState, type ReactNode } from "react";
 import GradeFourQuiz from "./GradeFourQuiz";
 import {
@@ -223,6 +224,7 @@ export default function GradeThreeMeasurement() {
         <a className="btn btn-success mt-4 self-start" href="#materi-ukur">Mulai belajar</a>
       </div>
     </div>
+    <ChapterVideo materialId="kelas-3-pengukuran-panjang-berat" />
     <div id="materi-ukur" className="mt-8 scroll-mt-20">
       {mode === "learn" ? <>
         <nav aria-label="Subtopik" className="mb-4 flex flex-wrap gap-2">
