@@ -7,10 +7,19 @@ import type { CSSProperties } from "react";
 const ink = "#17352a", green = "#208f6d", orange = "#e8590c", sky = "#5b9bd5", paper = "#ffffff";
 const line = { fill: "none", stroke: ink, strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
-export type TopicKind = "bilangan" | "operasi" | "pecahan" | "geometri" | "transformasi" | "ruang" | "ukur" | "data" | "pola" | "aljabar" | "rasio" | "peluang";
+export type TopicKind = "bilangan" | "operasi" | "pecahan" | "geometri" | "transformasi" | "ruang" | "ukur" | "data" | "pola" | "aljabar" | "rasio" | "peluang"
+  | "induksi" | "program" | "matriks" | "barisan" | "limit" | "turunan" | "integral";
 
 export function topicKind(topic: string, title = ""): TopicKind {
   const t = `${topic} ${title}`.toLowerCase();
+  // Materi Kelas 11 dikenali dari judul babnya.
+  if (t.includes("induksi")) return "induksi";
+  if (t.includes("program linear")) return "program";
+  if (t.includes("matriks")) return "matriks";
+  if (t.includes("barisan")) return "barisan";
+  if (t.includes("limit")) return "limit";
+  if (t.includes("turunan")) return "turunan";
+  if (t.includes("integral")) return "integral";
   if (t.includes("peluang")) return "peluang";
   if (t.includes("perbandingan") || t.includes("ratio") || t.includes("skala")) return "rasio";
   if (t.includes("pecahan") || t.includes("fraction") || t.includes("desimal")) return "pecahan";
@@ -31,6 +40,8 @@ export const topicTone: Record<TopicKind, { bg: string; line: string }> = {
   geometri: { bg: "#d9edf8", line: "#a8cfe9" }, transformasi: { bg: "#e9e4f6", line: "#c3b6e6" }, ruang: { bg: "#e3ecf9", line: "#b3c6ea" }, ukur: { bg: "#fde8cf", line: "#f0c08a" },
   data: { bg: "#e6f2d8", line: "#bddb9f" }, pola: { bg: "#f6e6f0", line: "#e0b6cf" }, aljabar: { bg: "#dcefe9", line: "#a3d3c5" },
   rasio: { bg: "#fbefd9", line: "#e7cc93" }, peluang: { bg: "#f1eadf", line: "#d6c5a7" },
+  induksi: { bg: "#d7f0e5", line: "#a9d9c4" }, program: { bg: "#e6f2d8", line: "#bddb9f" }, matriks: { bg: "#e3ecf9", line: "#b3c6ea" }, barisan: { bg: "#fde8cf", line: "#f0c08a" },
+  limit: { bg: "#d9edf8", line: "#a8cfe9" }, turunan: { bg: "#fde2dd", line: "#f2b2a6" }, integral: { bg: "#fdf1c7", line: "#ecd27a" },
 };
 
 const delay = (s: number) => ({ animationDelay: `${s}s` }) as CSSProperties;
@@ -100,6 +111,35 @@ function Art({ kind }: { kind: TopicKind }) {
       <circle cx="116" cy="50" r="28" fill={paper} stroke={ink} strokeWidth="2" />
       {[0, 1, 2, 3].map(k => { const a = (k * Math.PI) / 2, b = a + Math.PI / 2; return <path key={k} d={`M116 50L${116 + 28 * Math.sin(a)} ${50 - 28 * Math.cos(a)}A28 28 0 0 1 ${116 + 28 * Math.sin(b)} ${50 - 28 * Math.cos(b)}Z`} fill={[green, orange, sky, "#f7d774"][k]} stroke={ink} strokeWidth="1.4" />; })}
       <g className="bsk-spin-slow" style={{ transformOrigin: "116px 50px", transformBox: "view-box", animationDuration: "9s" }}><path d="M116 50l4 -22l-8 0z" fill={ink} /></g><circle cx="116" cy="50" r="4" fill={ink} /></g>;
+    case "induksi": return <g>{/* domino berjajar, yang pertama mulai jatuh */}
+      <line x1="14" x2="146" y1="78" y2="78" stroke={ink} strokeWidth="2" strokeLinecap="round" />
+      {[34, 20].map((a, k) => <rect key={a} x={24 + k * 22} y="34" width="11" height="44" rx="2" fill={orange} stroke={ink} strokeWidth="1.8" transform={`rotate(${a} ${35 + k * 22} 78)`} />)}
+      {[0, 1, 2].map(k => <g key={k}><rect x={82 + k * 20} y="34" width="11" height="44" rx="2" fill={paper} stroke={ink} strokeWidth="1.8" /><line x1={82 + k * 20} x2={93 + k * 20} y1="56" y2="56" stroke={ink} strokeWidth="1.2" /></g>)}
+      <path d="M44 20q16 -8 32 0m-7 -5l7 5l-8 3" {...line} stroke={green} className="bsk-dash-flow" /></g>;
+    case "program": return <g>{/* daerah layak dan titik pojoknya */}
+      <path d="M40 82V42L74 56L96 82z" fill={green} fillOpacity=".4" />
+      <path d="M40 12V82H132" {...line} /><path d="M40 42L128 78" stroke={green} strokeWidth="2.4" strokeLinecap="round" /><path d="M44 20L96 82" stroke={orange} strokeWidth="2.4" strokeLinecap="round" />
+      {[[40, 82], [40, 42], [74.2, 56], [96, 82]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r={k === 2 ? 5 : 3.2} fill={k === 2 ? orange : ink} stroke={ink} strokeWidth="1.4" />)}</g>;
+    case "matriks": return <g>{/* matriks 2 × 3 dengan satu baris dan satu kolom disorot */}
+      <rect x="42" y="22" width="76" height="24" rx="4" fill={green} fillOpacity=".3" /><rect x="94" y="20" width="22" height="58" rx="4" fill={orange} fillOpacity=".3" className="bsk-bob" />
+      <path d="M42 14h-8v70h8M118 14h8v70h-8" {...line} strokeWidth="2.6" />
+      {[2, 0, 5, 1, 3, 4].map((v, k) => <text key={k} x={54 + (k % 3) * 25.5} y={k < 3 ? 40 : 70} textAnchor="middle" fontSize="16" fontWeight="800" fill={ink}>{v}</text>)}</g>;
+    case "barisan": return <g>{/* batang 1, 2, 4, 8 */}
+      <line x1="24" x2="136" y1="80" y2="80" stroke={ink} strokeWidth="2" strokeLinecap="round" />
+      {[1, 2, 4, 8].map((v, k) => <g key={v}><rect x={32 + k * 26} y={80 - v * 7} width="18" height={v * 7} fill={k === 3 ? orange : green} stroke={ink} strokeWidth="1.8" /><text x={41 + k * 26} y={75 - v * 7} textAnchor="middle" fontSize="11" fontWeight="800" fill={ink}>{v}</text></g>)}</g>;
+    case "limit": return <g>{/* dua arah mendekati bulatan kosong */}
+      <path d="M36 12V84H136" {...line} /><path d="M40 76Q74 70 86 46T130 18" fill="none" stroke={sky} strokeWidth="3" strokeLinecap="round" />
+      <circle cx="86" cy="46" r="5" fill={paper} stroke={ink} strokeWidth="2.2" />
+      <path d="M86 84V56M36 46h44" stroke={ink} strokeWidth="1.2" strokeDasharray="3 3" />
+      <circle cx="68" cy="67" r="4" fill={green} stroke={ink} strokeWidth="1.4" className="bsk-bob" /><circle cx="105" cy="27.5" r="4" fill={orange} stroke={ink} strokeWidth="1.4" className="bsk-bob" style={delay(.5)} /></g>;
+    case "turunan": return <g>{/* kurva dan garis singgungnya di satu titik */}
+      <path d="M26 10V88H140" {...line} />
+      <path d={`M${Array.from({ length: 16 }, (_, k) => { const x = 36 + k * 4; return `${x} ${80 - (x - 40) ** 2 / 50}`; }).join("L")}`} fill="none" stroke={sky} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+      <path d="M58 83.2L102 12.8" stroke={orange} strokeWidth="2.4" strokeDasharray="5 4" strokeLinecap="round" /><circle cx="80" cy="48" r="4.5" fill={ink} /></g>;
+    case "integral": return <g>{/* keluarga kurva yang hanya berbeda tinggi */}
+      <path d="M84 8V88M30 80H138" {...line} strokeWidth="1.6" />
+      {[[green, 34], [orange, 52], [sky, 70]].map(([c, y]) => <path key={c} d={`M48 ${+y - 24}Q84 ${+y + 24} 120 ${+y - 24}`} fill="none" stroke={c as string} strokeWidth="3" strokeLinecap="round" />)}
+      <text x="24" y="56" textAnchor="middle" fontSize="34" fontWeight="600" fill={ink}>∫</text><text x="134" y="50" textAnchor="middle" fontSize="12" fontWeight="800" fill={ink}>+ C</text></g>;
   }
 }
 
