@@ -1,5 +1,6 @@
 "use client";
 
+import { ChapterVideo } from "./ChapterVideo";
 import { ArrowLeft, ArrowRight, Minus, Plus, RotateCcw } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import GradeFourQuiz from "./GradeFourQuiz";
@@ -188,6 +189,7 @@ export default function GradeFourChartsV2() {
         <a className="btn btn-success mt-4 self-start" href="#materi-data-4">Mulai belajar</a>
       </div>
     </div>
+    <ChapterVideo materialId="kelas-4-piktogram-diagram-batang" />
     <div id="materi-data-4" ref={area} className="mt-8 scroll-mt-20">
       {mode === "learn" ? <>
         <nav aria-label="Subtopik" className="mb-3 flex flex-wrap gap-1.5">
