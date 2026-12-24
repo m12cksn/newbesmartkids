@@ -2,7 +2,7 @@
 
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw, Shuffle } from "lucide-react";
 import { useEffect, useState } from "react";
-import { checkProblem, columns, lesson, MAX_LINES, type Column } from "@/lib/daily-pembagian-garis";
+import { angka, checkProblem, columns, lesson, MAX_LINES, type Column } from "@/lib/daily-pembagian-garis";
 
 const INK = "#24407a", CARRY = "#d9822b", TIE = "#d6453b", GRID = "#e8a29b";
 const EASE = "cubic-bezier(.22,.9,.25,1)";
@@ -13,17 +13,18 @@ function Stroke({ shown, delay, color, tilt }: { shown: boolean; delay: number; 
     style={{ background: color, transform: `rotate(${tilt}deg) scaleY(${shown ? 1 : 0})`, opacity: shown ? 1 : 0, transition: `transform .35s ${EASE} ${delay}ms, opacity .2s ease ${delay}ms, background-color .4s ease` }} />;
 }
 /** Isi satu kolom: garis dikelompokkan per pembagi; setiap kelompok penuh diikat dengan coretan miring. */
-function Tally({ col, q, drawn, tied, colIndex }: { col: Column; q: number; drawn: boolean; tied: boolean; colIndex: number }) {
+function Tally({ col, q, drawn, tied, colIndex, tight }: { col: Column; q: number; drawn: boolean; tied: boolean; colIndex: number; tight: boolean }) {
   const carried = col.carryIn * 10, step = Math.min(45, 1100 / Math.max(1, col.lines));
   const bundles = Array.from({ length: Math.ceil(col.lines / q) }, (_, b) => Array.from({ length: Math.min(q, col.lines - b * q) }, (_, k) => b * q + k));
   if (!col.lines) return <p className="py-3 text-center text-sm font-bold text-[#8a8a8a]">Tidak ada garis</p>;
   return <div className="flex flex-wrap content-start justify-center gap-x-3 gap-y-2 py-2">
     {bundles.map((ids, b) => {
       const full = ids.length === q, isRem = !full;
-      return <span key={b} className="relative inline-flex items-end gap-[5px] px-1" data-bundle={full ? "full" : "rest"}>
+      return <span key={b} className={`relative inline-flex items-end ${tight ? "gap-[2px] px-0.5 sm:gap-[5px] sm:px-1" : "gap-[5px] px-1"}`} data-bundle={full ? "full" : "rest"}>
         {ids.map(i => <Stroke key={i} shown={drawn} delay={drawn ? i * step : 0} tilt={(i * 37 + colIndex * 11) % 7 - 3} color={tied && isRem ? CARRY : i < carried ? CARRY : INK} />)}
-        {full && <span aria-hidden="true" className="absolute left-[-3px] right-[-3px] top-1/2 h-[3px] origin-left rounded-full"
-          style={{ background: TIE, transform: `rotate(-24deg) scaleX(${tied ? 1 : 0})`, transition: `transform .45s ${EASE} ${tied ? b * 260 : 0}ms` }} />}
+        {full && <span aria-hidden="true" className="absolute left-[-3px] right-[-3px] top-1/2 h-[3px] -rotate-[24deg]">
+          <span className="block h-full origin-left rounded-full" style={{ background: TIE, transform: `scaleX(${tied ? 1 : 0})`, transition: `transform .45s ${EASE} ${tied ? b * 260 : 0}ms` }} />
+        </span>}
       </span>;
     })}
   </div>;
@@ -43,8 +44,8 @@ function Board({ n, q, step }: { n: number; q: number; step: number }) {
             <span className="text-[11px] font-bold leading-tight text-[#6b7a70] sm:text-xs">{showCarry ? `${c.carryIn * 10} + ${c.digit}` : c.place}</span>
           </div>
           <div className={`min-h-28 flex-1 px-1 transition-colors duration-500 ${drawn(i) && !tied(i) ? "bg-[#fff8e6]/70" : ""}`}>
-            <Tally col={c} q={q} drawn={drawn(i)} tied={tied(i)} colIndex={i} />
-            {tied(i) && c.rem > 0 && i < cols.length - 1 && <p className="mx-auto mb-2 w-fit rounded-full bg-[#fdf0dd] px-2 py-0.5 text-center text-xs font-bold text-[#a3561a] sm:text-sm">Sisa {c.rem}, pindah ke kanan jadi {c.rem * 10}</p>}
+            <Tally col={c} q={q} drawn={drawn(i)} tied={tied(i)} colIndex={i} tight={cols.length > 3} />
+            {tied(i) && c.rem > 0 && i < cols.length - 1 && <p className="mx-auto mb-2 w-fit rounded-xl bg-[#fdf0dd] px-2 py-0.5 text-center text-xs font-bold text-[#a3561a] sm:text-sm">Sisa {c.rem}, pindah ke kanan jadi {c.rem * 10}</p>}
           </div>
           <div className="flex min-h-14 items-center justify-center border-t-2" style={{ borderColor: GRID }}>
             <span className="text-3xl font-extrabold tabular-nums sm:text-4xl" data-testid={`hasil-${i}`} style={{ color: tied(i) ? (i === 0 && c.groups === 0 ? "#9aa59e" : "#208f6d") : "transparent", transition: "color .4s ease .3s" }}>{tied(i) ? c.groups : "·"}</span>
@@ -90,7 +91,7 @@ export default function PembagianGarisLab({ n, q, setProblem }: { n: number; q: 
     <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,12rem)_1fr_auto] sm:items-end">
       <label className="block">
         <span className="mb-1 block text-sm font-bold text-[#56715c]">Bilangan yang dibagi</span>
-        <input type="text" inputMode="numeric" maxLength={3} value={draft} aria-invalid={!!draftError} onChange={e => { if (/^\d{0,3}$/.test(e.target.value)) tryProblem(e.target.value, draftQ); }}
+        <input type="text" inputMode="numeric" maxLength={4} value={draft} aria-invalid={!!draftError} onChange={e => { if (/^\d{0,4}$/.test(e.target.value)) tryProblem(e.target.value, draftQ); }}
           className="input input-bordered h-11 w-full text-xl font-extrabold tabular-nums" />
       </label>
       <div role="radiogroup" aria-label="Pembagi">
@@ -102,8 +103,8 @@ export default function PembagianGarisLab({ n, q, setProblem }: { n: number; q: 
       </div>
       <button type="button" onClick={() => tryProblem(String(randomProblem(draftQ)), draftQ)} className="btn h-11 gap-1"><Shuffle className="size-5" aria-hidden="true" />Soal acak</button>
     </div>
-    {draftError ? <p role="status" className="mt-2 rounded-lg bg-[#fdf0dd] px-3 py-2 text-sm font-bold text-[#8a4a14]">{draftError} Peraga masih menampilkan {n} : {q}. Garis per kolom paling banyak {MAX_LINES}.</p> : null}
-    <p className="mt-3 text-center text-4xl font-extrabold tabular-nums text-[#17352a]">{n} : {q} = <span className="inline-block min-w-14 rounded-xl px-2 transition-colors duration-500" style={{ background: done ? "#e3f4e8" : "#fff8dc", color: done ? "#208f6d" : "#b8962e" }}>{done ? n / q : "?"}</span></p>
+    {draftError ? <p role="status" className="mt-2 rounded-lg bg-[#fdf0dd] px-3 py-2 text-sm font-bold text-[#8a4a14]">{draftError} Peraga masih menampilkan {angka(n)} : {q}. Garis per kolom paling banyak {MAX_LINES}.</p> : null}
+    <p className="mt-3 text-center text-4xl font-extrabold tabular-nums text-[#17352a]">{angka(n)} : {q} = <span className="inline-block min-w-14 rounded-xl px-2 transition-colors duration-500" style={{ background: done ? "#e3f4e8" : "#fff8dc", color: done ? "#208f6d" : "#b8962e" }}>{done ? angka(n / q) : "?"}</span></p>
     <div className="mx-auto mt-3 max-w-2xl"><Board n={n} q={q} step={step} /></div>
     <output data-testid="lab-result" data-value={`${n}:${q}:${step}`} aria-live="polite" className="mt-3 block rounded-2xl bg-[#edf7ee] px-4 py-3 text-[#17352a]">
       <span className="flex items-center gap-2"><span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#208f6d] text-base font-extrabold text-white">{step + 1}</span><strong className="text-lg leading-tight sm:text-xl">{all[step].title}</strong></span>

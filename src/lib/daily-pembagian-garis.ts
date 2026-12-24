@@ -39,13 +39,22 @@ export function columns(n: number, q: number): Column[] {
     carry = rem; return col;
   });
 }
-/** Soal boleh diperagakan: 10–999, pembagi 2–9, habis dibagi, dan garis per kolom tidak terlalu banyak. */
+/** Angka ribuan ditulis dengan titik, seperti di buku: 2.496. */
+export const angka = (n: number) => (n > 999 ? `${Math.floor(n / 1000)}.${String(n % 1000).padStart(3, "0")}` : String(n));
+/** Soal boleh diperagakan: 10–9.999, pembagi 2–9, habis dibagi, dan garis per kolom tidak terlalu banyak. */
 export function checkProblem(n: number, q: number): string | null {
-  if (!Number.isInteger(n) || n < 10 || n > 999) return "Tulis bilangan 10 sampai 999.";
+  if (!Number.isInteger(n) || n < 10 || n > 9999) return "Tulis bilangan 10 sampai 9.999.";
   if (!Number.isInteger(q) || q < 2 || q > 9) return "Pilih pembagi 2 sampai 9.";
-  if (n % q) return `${n} tidak habis dibagi ${q}. Coba bilangan lain.`;
+  if (n % q) return `${angka(n)} tidak habis dibagi ${q}. Coba bilangan lain.`;
   if (columns(n, q).some(c => c.lines > MAX_LINES)) return "Garisnya terlalu banyak untuk dicoret. Coba bilangan lain.";
   return null;
+}
+/** Soal dari tautan, misalnya ?soal=2496-8 membuka peraga 2.496 : 8. Tautan yang tidak sah diabaikan. */
+export function problemFromLink(search: string): [number, number] | null {
+  const m = /^(\d{2,4})-([2-9])$/.exec(new URLSearchParams(search).get("soal") ?? "");
+  if (!m) return null;
+  const n = Number(m[1]), q = Number(m[2]);
+  return checkProblem(n, q) ? null : [n, q];
 }
 const ok = (n: number, q: number) => checkProblem(n, q) === null;
 const hasCarry = (n: number, q: number) => columns(n, q).some(c => c.carryIn > 0);
@@ -53,7 +62,7 @@ const hasCarry = (n: number, q: number) => columns(n, q).some(c => c.carryIn > 0
 export type Lesson = { title: string; text: string };
 /** Langkah peraga: pisahkan angka, lalu per kolom coret garis dan ikat per pembagi, lalu baca hasil. */
 export function lesson(n: number, q: number): Lesson[] {
-  const cols = columns(n, q), out: Lesson[] = [{ title: "Pisahkan per angka", text: `Tulis ${n} per angka: ${cols.map(c => c.digit).join(", ")}. Kerjakan dari kolom paling kiri. Setiap ${q} garis nanti diikat menjadi satu.` }];
+  const cols = columns(n, q), out: Lesson[] = [{ title: "Pisahkan per angka", text: `Tulis ${angka(n)} per angka: ${cols.map(c => c.digit).join(", ")}. Kerjakan dari kolom paling kiri. Setiap ${q} garis nanti diikat menjadi satu.` }];
   cols.forEach((c, i) => {
     const next = cols[i + 1];
     out.push({ title: `Coret garis kolom ${c.place}`, text: c.carryIn ? `Sisa ${c.carryIn} garis dari kolom sebelumnya menjadi ${c.carryIn * 10} garis di sini. Ditambah ${c.digit}, jadi ada ${c.lines} garis.` : c.digit ? `Coret ${c.digit} garis.` : "Angkanya 0, jadi tidak ada garis." });
@@ -61,7 +70,7 @@ export function lesson(n: number, q: number): Lesson[] {
     out.push({ title: `Ikat per ${q}`, text: tie + (c.rem && next ? ` Sisa ${c.rem} garis pindah ke kolom ${next.place}.` : "") });
   });
   const lead = cols[0].groups === 0 ? " Angka 0 di depan tidak ditulis." : "";
-  out.push({ title: "Baca hasilnya", text: `Baca angka di bawah dari kiri.${lead} Jadi ${n} : ${q} = ${n / q}.` });
+  out.push({ title: "Baca hasilnya", text: `Baca angka di bawah dari kiri.${lead} Jadi ${angka(n)} : ${q} = ${angka(n / q)}.` });
   return out;
 }
 export const steps = (n: number, q: number): string[] => lesson(n, q).map(l => l.text);
