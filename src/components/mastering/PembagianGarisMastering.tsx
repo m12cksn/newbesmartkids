@@ -4,9 +4,10 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, ArrowRight, Divide } from "lucide-react";
 import { SaveResult } from "@/components/auth/SaveResult";
 import { BrandMark } from "@/components/home/BrandMark";
+import { AjakanBabGratis, type BabGratis } from "./AjakanBabGratis";
 import PembagianGarisLab from "./PembagianGarisLab";
 import PembagianGarisPractice from "./PembagianGarisPractice";
-import { correctAnswer, dailyQuestions, FIRST_PROBLEM, LEVELS, questionLabel, readPractice, storageKey, wibDate, type Level, type SavedPractice } from "@/lib/daily-pembagian-garis";
+import { correctAnswer, dailyQuestions, FIRST_PROBLEM, LEVELS, problemFromLink, questionLabel, readPractice, storageKey, wibDate, type Level, type SavedPractice } from "@/lib/daily-pembagian-garis";
 import "./DailyMastering.css";
 
 const s = (k: string) => `bsk-daily-${k}`;
@@ -21,13 +22,16 @@ function loadSave(level: Level): { save: SavedPractice; stored: boolean } {
 }
 
 /** Mastering Pembagian Garis: peraga coret dan ikat garis, lalu tujuh soal harian per level (paket baru setiap 00.00 WIB). */
-export default function PembagianGarisMastering({ level }: { level: Level }) {
+export default function PembagianGarisMastering({ level, freeChapters }: { level: Level; freeChapters: BabGratis[] }) {
   // Lembar soal dibuat setelah halaman berjalan di browser, karena jawaban tersimpan di perangkat.
   const ready = useSyncExternalStore(noop, () => true, () => false);
-  return ready ? <Sheet key={level} level={level} /> : <Sheet level={level} loading />;
+  return ready ? <Sheet key={level} level={level} freeChapters={freeChapters} /> : <Sheet level={level} freeChapters={freeChapters} loading />;
 }
-function Sheet({ level, loading = false }: { level: Level; loading?: boolean }) {
-  const [pair, setPair] = useState<[number, number]>(FIRST_PROBLEM[level]);
+function Sheet({ level, freeChapters, loading = false }: { level: Level; freeChapters: BabGratis[]; loading?: boolean }) {
+  // Tautan dari Instagram membawa soal videonya (?soal=2496-8), jadi peraga langsung terbuka di soal itu.
+  const [linked] = useState(() => (loading ? null : problemFromLink(window.location.search)));
+  const [pair, setPair] = useState<[number, number]>(linked ?? FIRST_PROBLEM[level]);
+  useEffect(() => { if (linked) document.getElementById("peraga")?.scrollIntoView({ block: "start" }); }, [linked]);
   const [init] = useState(() => (loading ? null : loadSave(level)));
   const [practice, setPractice] = useState<SavedPractice | null>(init?.save ?? null);
   const storageAvailable = init?.stored ?? true;
@@ -71,6 +75,7 @@ function Sheet({ level, loading = false }: { level: Level; loading?: boolean }) 
           {notice && <p role="status" className={s("notice")}>{notice}</p>}
         </section>
       </div>
+      {practice?.checked && <AjakanBabGratis chapters={freeChapters} />}
       <footer className={s("footer")}><Link href="/mastering-perkalian-pembagian/level-1" className="inline-flex items-center gap-1">Latihan perkalian dan pembagian<ArrowRight className="size-3" aria-hidden="true" /></Link><br />BeSmartKids. Belajar sedikit demi sedikit, paham lebih lama.</footer>
     </div>
   </main>;

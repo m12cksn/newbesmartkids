@@ -1,7 +1,7 @@
 // Verifikasi Mastering Pembagian Garis: langkah garis per kolom, batas garis, kolam soal dan paket harian.
 // Jalankan: node --experimental-strip-types scripts/verify-daily-pembagian-garis.mjs
 import assert from "node:assert/strict";
-import { checkProblem, columns, dailyQuestions, FIRST_PROBLEM, LEVELS, lesson, MAX_LINES, pool, steps, storageKey } from "../src/lib/daily-pembagian-garis.ts";
+import { angka, checkProblem, columns, dailyQuestions, FIRST_PROBLEM, LEVELS, lesson, MAX_LINES, pool, problemFromLink, steps, storageKey } from "../src/lib/daily-pembagian-garis.ts";
 
 // Contoh dari sumber: 756 : 3 = 252 dengan kolom 7 | 15 | 6.
 assert.deepEqual(columns(756, 3).map(c => [c.lines, c.groups, c.rem]), [[7, 2, 1], [15, 5, 0], [6, 2, 0]]);
@@ -9,16 +9,21 @@ assert.equal(lesson(756, 3).length, 8);
 
 // Setiap soal yang boleh diperagakan: garis diikat dengan benar dan hasil per kolom membentuk hasil bagi.
 let checked = 0;
-for (let q = 2; q <= 9; q++) for (let n = 10; n <= 999; n++) {
+for (let q = 2; q <= 9; q++) for (let n = 10; n <= 9999; n++) {
   if (checkProblem(n, q)) continue;
   const cols = columns(n, q);
   for (const c of cols) { assert.equal(c.groups * q + c.rem, c.lines); assert.ok(c.rem < q); assert.ok(c.lines <= MAX_LINES); }
   assert.equal(cols.at(-1).rem, 0, `${n}:${q} bersisa`);
   assert.equal(Number(cols.map(c => c.groups).join("")), n / q, `${n}:${q}`);
-  const st = steps(n, q); assert.equal(st.length, 2 + 2 * cols.length); assert.ok(st.at(-1).includes(`${n} : ${q} = ${n / q}`), `${n}:${q} langkah terakhir`);
+  const st = steps(n, q); assert.equal(st.length, 2 + 2 * cols.length); assert.ok(st.at(-1).includes(`${angka(n)} : ${q} = ${angka(n / q)}`), `${n}:${q} langkah terakhir`);
   checked++;
 }
-assert.ok(checkProblem(757, 3) && checkProblem(9, 3) && checkProblem(1000, 2) && checkProblem(96, 1));
+assert.ok(checkProblem(757, 3) && checkProblem(9, 3) && checkProblem(10000, 2) && checkProblem(96, 1));
+
+// Soal di reel "Belajar Pakai Garis": 2.496 : 8 = 312, dibuka lewat tautan.
+assert.deepEqual(columns(2496, 8).map(c => [c.lines, c.groups, c.rem]), [[2, 0, 2], [24, 3, 0], [9, 1, 1], [16, 2, 0]]);
+assert.deepEqual(problemFromLink("?soal=2496-8&utm_source=instagram"), [2496, 8]);
+for (const s of ["", "?soal=", "?soal=2497-8", "?soal=2496-1", "?soal=12345-5", "?soal=abc", "?soal=2496-8x"]) assert.equal(problemFromLink(s), null, s);
 
 // Kolam soal per level
 const p1 = pool(1), p2 = pool(2), p3 = pool(3);
