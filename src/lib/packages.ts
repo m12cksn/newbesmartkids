@@ -32,6 +32,9 @@ export function accessUrl(text = "Halo admin BeSmartKids, saya ingin mendapatkan
   return process.env.NEXT_PUBLIC_SCALEV_URL || adminWaLink(text);
 }
 
+/** Apakah jenjang kelas ini sedang dijual. Kelas 10–12 mengikuti `onSale` Paket Jenjang SMA. */
+export const classOnSale = (classId: number) => offers.some(o => o.onSale && Array.isArray(o.classes) && o.classes.includes(classId));
+
 /** Halaman Scalev "Per Kelas" dengan kelas sudah terpilih (?kelas=N), untuk bab terkunci di Kelas 1–9.
  *  Kalau tautan Scalev belum diisi, kembali ke accessUrl (WhatsApp admin). */
 export function classAccessUrl(classId: number) {

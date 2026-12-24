@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BrandMark } from "@/components/home/BrandMark";
-import { accessUrl, classAccessUrl } from "@/lib/packages";
+import { accessUrl, classAccessUrl, classOnSale } from "@/lib/packages";
 
 const messages: Record<string, string> = {
   invalid: "Username atau PIN tidak cocok. Periksa lagi pesan yang Anda terima.",
@@ -12,13 +12,15 @@ const messages: Record<string, string> = {
   disabled: "Login belum aktif di server ini.",
 };
 
-export function LoginForm({ next, reason, classId, product = null }: { next: string; reason: "paket" | "admin" | null; classId: number | null; product?: "tka" | "harian" | null }) {
+export function LoginForm({ next, reason, classId, product = null, trialHref = null }: { next: string; reason: "paket" | "admin" | null; classId: number | null; product?: "tka" | "harian" | null; trialHref?: string | null }) {
   // Bangunkan server login selagi pengguna mengetik, agar tombol Masuk tidak menunggu server menyala.
   useEffect(() => { fetch("/api/masuk", { method: "GET", cache: "no-store" }).catch(() => {}); }, []);
   const [username, setUsername] = useState("");
   const [pin, setPin] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Kelas yang paketnya belum dijual (sekarang Kelas 10–12): tanpa tombol beli, hanya ajakan mencoba bab gratis.
+  const closed = classId !== null && classId <= 12 && !classOnSale(classId);
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!/^\d{6}$/.test(pin)) { setError("PIN terdiri dari 6 angka."); return; }
@@ -39,9 +41,15 @@ export function LoginForm({ next, reason, classId, product = null }: { next: str
       <h1 className="mt-4 text-2xl font-extrabold sm:text-3xl">Halo, Ayo Belajar!</h1>
       <p className="mt-2 text-sm text-base-content/70">Masuk dengan username dan PIN dari admin.</p>
     </div>
-    {reason === "paket" && <p role="alert" className="mt-5 rounded-xl bg-warning/15 p-3 text-sm">Akun Anda belum memiliki paket {classId ? `Kelas ${classId}` : product === "tka" ? "Simulasi TKA" : product === "harian" ? "Latihan Soal Harian" : "untuk halaman ini"}. <a href={accessUrl()} target="_blank" rel="noopener noreferrer" className="link font-semibold">Dapatkan akses</a> untuk bagian ini, atau masuk dengan akun lain.</p>}
+    {closed && reason !== "admin" && <div role={reason === "paket" ? "alert" : undefined} className="mt-5 rounded-2xl border border-success/30 bg-success/5 p-4 text-center">
+      <p className="font-bold">Paket SMA belum dibuka.</p>
+      {trialHref && <><p className="mt-1 text-sm text-base-content/70">Bab 1 Kelas {classId} bisa dicoba gratis.</p>
+        <Link href={trialHref} className="btn btn-success mt-3 h-12 w-full rounded-xl text-base">Coba Bab 1 gratis</Link></>}
+      <p className="mt-3 text-xs text-base-content/60">{reason === "paket" ? "Akun Anda belum bisa membuka bab ini." : "Sudah punya akun? Masuk di bawah."}</p>
+    </div>}
+    {!closed && reason === "paket" && <p role="alert" className="mt-5 rounded-xl bg-warning/15 p-3 text-sm">Akun Anda belum memiliki paket {classId ? `Kelas ${classId}` : product === "tka" ? "Simulasi TKA" : product === "harian" ? "Latihan Soal Harian" : "untuk halaman ini"}. <a href={accessUrl()} target="_blank" rel="noopener noreferrer" className="link font-semibold">Dapatkan akses</a> untuk bagian ini, atau masuk dengan akun lain.</p>}
     {reason === "admin" && <p role="alert" className="mt-5 rounded-xl bg-warning/15 p-3 text-sm">Halaman ini hanya untuk admin.</p>}
-    {reason === null && classId && <div className="mt-5 rounded-2xl border border-success/30 bg-success/5 p-4 text-center">
+    {!closed && reason === null && classId && <div className="mt-5 rounded-2xl border border-success/30 bg-success/5 p-4 text-center">
       <p className="font-bold">Bab ini termasuk paket Kelas {classId}.</p>
       <p className="mt-1 text-sm text-base-content/70">Bab pertama setiap kelas bisa dicoba gratis. Buka semua bab dengan paket belajar: bayar sekali, akses 12 bulan.</p>
       <a href={classAccessUrl(classId)} target="_blank" rel="noopener noreferrer" className="btn btn-success mt-3 h-12 w-full rounded-xl text-base">Lihat paket Kelas {classId}</a>
@@ -60,7 +68,7 @@ export function LoginForm({ next, reason, classId, product = null }: { next: str
       {error && <p role="alert" className="text-sm font-semibold text-error">{error}</p>}
       <button type="submit" className="btn btn-success h-12 w-full rounded-xl text-base" disabled={busy}>{busy ? "Memeriksa…" : "Masuk Sekarang"}</button>
     </form>
-    <p className="mt-6 text-center text-sm text-base-content/70">Belum punya akun? <a href={accessUrl()} target="_blank" rel="noopener noreferrer" className="link text-success">Dapatkan akses</a>, lalu username dan PIN dikirim lewat WhatsApp. Bab pertama setiap kelas bisa <Link href="/#kelas" className="link text-success">dicoba gratis</Link>.</p>
+    {!closed && <p className="mt-6 text-center text-sm text-base-content/70">Belum punya akun? <a href={accessUrl()} target="_blank" rel="noopener noreferrer" className="link text-success">Dapatkan akses</a>, lalu username dan PIN dikirim lewat WhatsApp. Bab pertama setiap kelas bisa <Link href="/#kelas" className="link text-success">dicoba gratis</Link>.</p>}
     <p className="mt-3 text-center text-sm text-base-content/70">Belum tahu caranya? <Link href="/panduan" className="link text-success">Lihat panduan</Link>.</p>
   </section>;
 }
