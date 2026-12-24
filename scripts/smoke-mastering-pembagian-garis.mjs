@@ -14,7 +14,7 @@ const browser = await chromium.launch({ headless: true, executablePath: process.
 try {
   for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1280, 800]]) {
     const page = await browser.newPage({ viewport: { width, height } }); page.setDefaultTimeout(10000);
-    const errors = []; page.on("pageerror", e => errors.push(e.message)); page.on("console", m => { if (m.type() === "error" && !/401|Failed to load resource/.test(m.text())) errors.push(m.text()); });
+    const errors = []; page.on("pageerror", e => errors.push(e.message)); page.on("console", m => { if (m.type() === "error" && !/401|Failed to load resource|\/_vercel\/insights\/script\.js/.test(m.text())) errors.push(m.text()); });
     const button = name => page.getByRole("button", { name, exact: true });
     const divisor = n => page.getByRole("radiogroup", { name: "Pembagi", exact: true }).getByRole("radio", { name: String(n), exact: true });
     const dividend = () => page.getByRole("textbox", { name: "Bilangan yang dibagi" });

@@ -19,6 +19,7 @@
 - Paket harian dibandingkan dengan master untuk 1.200 paket: tidak ada yang berbeda.
 - Salinan `scripts/smoke-mastering-pembagian-garis.mjs` (impor playwright-core) lulus di 320, 390, 768, 1280 pada server pengembangan.
 - Uji browser tambahan: tautan soal, 312, garis tetap di dalam kolom, sembilan kelas, papan ketik, tanpa gulir mendatar.
+- CI pertama gagal hanya karena skrip Vercel Web Analytics tidak tersedia di `next start`; uji browser sekarang mengabaikan galat dari `/_vercel/insights/script.js` saja.
 
 ## Sisa
 - Build produksi tidak dijalankan lokal (node_modules berupa symlink); mengandalkan CI dan Vercel.
