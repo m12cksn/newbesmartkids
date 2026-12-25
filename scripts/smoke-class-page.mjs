@@ -42,9 +42,9 @@ try {
     // Klik nomor bab menggulir ke kartunya.
     await steps.nth(2).click(); await page.waitForTimeout(400);
     assert.ok(await page.locator(`#bab-${nums[2]}`).evaluate(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; }), "lompat ke kartu");
-    // Kelas tanpa bab tetap rapi.
+    // Kelas 11 lengkap delapan bab.
     await page.goto(`${origin}/kelas/penalaran-kuantitatif-kelas-11`);
-    await page.getByText("Bab Kelas 11 sedang disusun.").waitFor();
+    assert.equal(await page.locator("#daftar-bab a[id^='bab-']").count(), 8, "kartu bab Kelas 11");
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     // Kelas lain memakai gambar topik yang berbeda.
     await page.goto(`${origin}/kelas/strategi-matematika-kelas-9`);

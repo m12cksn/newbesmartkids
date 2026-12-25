@@ -17,8 +17,8 @@ export const classes = [
 
 export type Phase = (typeof phases)[number];
 
-/** Kelas yang ditampilkan dan dijual. Kelas 10–12 disembunyikan selama paket SMA tidak dijual;
- *  halamannya tetap bisa dibuka lewat tautan langsung untuk pemilik paket lama. */
-export const MAX_SHOWN_CLASS = 9;
+/** Kelas yang ditampilkan di beranda, materi terbaru, dan sitemap. Kelas 10–12 tampil lagi sejak Kelas 11 lengkap;
+ *  penjualan paket SMA diatur terpisah di src/lib/packages.ts. */
+export const MAX_SHOWN_CLASS = 12;
 export const shownClasses = classes.filter(c => c.id <= MAX_SHOWN_CLASS);
 export const shownPhases = phases.filter(p => p === "Semua kelas" || shownClasses.some(c => c.phase === p));
