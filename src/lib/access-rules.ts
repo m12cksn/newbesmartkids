@@ -23,6 +23,12 @@ export const freeMaterialSlugs: ReadonlySet<string> = (() => {
 })();
 
 
+/** Alamat bab gratis di satu kelas, atau null bila kelas itu belum punya bab. */
+export function freeChapterHref(classId: number) {
+  const slug = classes.find(c => c.id === classId)?.slug, free = materials.find(m => m.classId === classId && freeMaterialSlugs.has(m.slug));
+  return slug && free ? `/kelas/${slug}/materi/${free.slug}` : null;
+}
+
 export const classIdBySlug = (slug: string) => classes.find(c => c.slug === slug)?.id;
 
 export type Requirement =
