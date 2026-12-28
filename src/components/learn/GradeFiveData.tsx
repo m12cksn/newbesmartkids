@@ -2,6 +2,7 @@
 
 import { ArrowLeft, ArrowRight, Check, Minus, Plus, RotateCcw, Undo2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { ChapterVideo } from "./ChapterVideo";
 import GradeFourQuiz from "./GradeFourQuiz";
 import { QuizFitLayout } from "./QuizFitLayout";
 import { BarChart, PicSymbol, PictoChart, SymbolRow, Tally } from "./GradeFiveDataArt";
@@ -247,6 +248,7 @@ export default function GradeFiveData() {
         <a className="btn btn-success mt-4 self-start" href="#materi-data">Mulai belajar</a>
       </div>
     </div>
+    <ChapterVideo materialId="kelas-5-data" />
     <div id="materi-data" className="mt-8 scroll-mt-20">
       {mode === "learn" ? <>
         <nav aria-label="Subtopik" className="mb-4 flex flex-wrap gap-2">

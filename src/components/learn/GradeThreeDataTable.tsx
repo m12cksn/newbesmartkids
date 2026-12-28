@@ -2,6 +2,7 @@
 
 import { ArrowLeft, ArrowRight, Minus, Plus, RotateCcw, Shuffle, Undo2 } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
+import { ChapterVideo } from "./ChapterVideo";
 import GradeFourQuiz from "./GradeFourQuiz";
 import { ThingIcon as BaseIcon } from "./GradeOneCounting10Art";
 import { ThingIcon as BeadIcon } from "./GradeThreeWhole1000Art";
@@ -216,6 +217,7 @@ export default function GradeThreeDataTable() {
         <a className="btn btn-success mt-4 self-start" href="#materi-data-tabel">Mulai belajar</a>
       </div>
     </div>
+    <ChapterVideo materialId="kelas-3-penyajian-data" />
     <div id="materi-data-tabel" ref={area} className="mt-8 scroll-mt-20">
       {mode === "learn" ? <>
         <nav aria-label="Subtopik" className="mb-3 flex flex-wrap gap-2">

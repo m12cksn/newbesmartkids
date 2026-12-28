@@ -2,6 +2,7 @@
 
 import { ArrowLeft, ArrowRight, Footprints, Minus, Move, Plus, RotateCcw } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { ChapterVideo } from "./ChapterVideo";
 import GradeFourQuiz from "./GradeFourQuiz";
 import { Field, ShapeFig } from "./GradeFivePerimeterArt";
 import {
@@ -169,6 +170,7 @@ export default function GradeFivePerimeter() {
         <a className="btn btn-success mt-4 self-start" href="#materi-keliling">Mulai belajar</a>
       </div>
     </div>
+    <ChapterVideo materialId="kelas-5-keliling-bangun-datar" />
     <div id="materi-keliling" className="mt-8 scroll-mt-20">
       {mode === "learn" ? <>
         <nav aria-label="Subtopik" className="mb-4 flex flex-wrap gap-2">

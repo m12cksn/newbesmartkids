@@ -2,6 +2,7 @@
 
 import { ArrowLeft, ArrowRight, Minus, Plus, Undo2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { ChapterVideo } from "./ChapterVideo";
 import GradeFourQuiz from "./GradeFourQuiz";
 import { Frac, FracText, ModelFig, SceneView } from "./GradeFiveFractionsArt";
 import {
@@ -169,6 +170,7 @@ export default function GradeFiveFractions() {
         <a className="btn btn-success mt-4 self-start" href="#materi-pecahan">Mulai belajar</a>
       </div>
     </div>
+    <ChapterVideo materialId="kelas-5-bilangan-pecahan" />
     <div id="materi-pecahan" className="mt-8 scroll-mt-20">
       {mode === "learn" ? <>
         <nav aria-label="Subtopik" className="mb-4 flex flex-wrap gap-2">
